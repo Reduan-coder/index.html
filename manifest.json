@@ -1,24 +1,25 @@
 {
-  "name": "Buno Marketplace — Bedele City",
+  "name": "Buno Marketplace - Bedele City",
   "short_name": "Buno Market",
-  "description": "Shop local Bedele merchants, order delivery, or call independent service workers directly.",
-  "start_url": "./index.html",
+  "description": "Local marketplace, delivery, and services for Bedele City, Ethiopia.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF5EE",
+  "orientation": "portrait",
+  "background_color": "#FFFBF5",
   "theme_color": "#B84A27",
-  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
