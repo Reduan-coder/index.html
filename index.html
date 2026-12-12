@@ -7,7 +7,7 @@
 
   <!-- ==================== STATIC PWA META TAGS ==================== -->
   <meta name="theme-color" content="#B84A27" />
-  <meta name="description" content="Buno Marketplace — Connect with Bedele City merchants, order local delivery, or call independent service workers directly." />
+  <meta name="description" content="Buno Marketplace — Connect with every local merchant, shop, cafe, hotel, pharmacy, hardware store, and independent service worker in Bedele City, Ethiopia." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Buno Market" />
@@ -19,17 +19,17 @@
     /* ==================== DESIGN TOKENS & RESET ==================== */
     :root {
       --terracotta: #B84A27;
-      --terracotta-dark: #933619;
+      --terracotta-dark: #923618;
       --terracotta-soft: #FBECE6;
-      --emerald: #1B6B4A;
-      --emerald-dark: #135036;
-      --emerald-soft: #E5F4EC;
-      --amber: #E89B2D;
-      --amber-dark: #C47D18;
-      --amber-soft: #FDF3E1;
+      --emerald: #1B5E42;
+      --emerald-dark: #134630;
+      --emerald-soft: #E5F3EC;
+      --amber: #D9822B;
+      --amber-bright: #F2A84B;
+      --amber-soft: #FDF3E3;
+      --espresso: #1E1916;
       --cream: #FFFBF5;
       --surface: #FFFFFF;
-      --espresso: #1E1B18;
       --muted: #665E57;
       --border: #E8DFD5;
       --danger: #C62828;
@@ -37,9 +37,9 @@
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --shadow-sm: 0 2px 8px rgba(30, 27, 24, 0.06);
-      --shadow-md: 0 6px 20px rgba(30, 27, 24, 0.10);
-      --shadow-lg: 0 14px 36px rgba(30, 27, 24, 0.22);
+      --shadow-sm: 0 2px 8px rgba(30, 25, 22, 0.06);
+      --shadow-md: 0 6px 20px rgba(30, 25, 22, 0.10);
+      --shadow-lg: 0 14px 36px rgba(30, 25, 22, 0.24);
     }
 
     *, *::before, *::after {
@@ -94,10 +94,10 @@
 
     /* ==================== TOP STATUS STRIP ==================== */
     .status-strip {
-      background: #14110F;
-      color: #FFFBF5;
+      background: #14100E;
+      color: var(--cream);
       font-size: 12px;
-      border-bottom: 1px solid rgba(232, 155, 45, 0.22);
+      border-bottom: 1px solid rgba(217, 130, 43, 0.25);
       padding: 8px 0;
     }
 
@@ -128,25 +128,25 @@
     }
 
     .pill-online {
-      background: rgba(27, 107, 74, 0.28);
+      background: rgba(27, 94, 66, 0.35);
       color: #8CF0BE;
       border: 1px solid rgba(140, 240, 190, 0.3);
     }
 
     .pill-offline {
-      background: rgba(232, 155, 45, 0.28);
+      background: rgba(217, 130, 43, 0.3);
       color: #FFD27D;
       border: 1px solid rgba(255, 210, 125, 0.35);
     }
 
     .pill-cloud-live {
-      background: rgba(27, 107, 74, 0.35);
+      background: rgba(27, 94, 66, 0.4);
       color: #7DF5B9;
       border: 1px solid rgba(125, 245, 185, 0.35);
     }
 
     .pill-cloud-cache {
-      background: rgba(232, 155, 45, 0.25);
+      background: rgba(217, 130, 43, 0.28);
       color: #FFD27D;
       border: 1px solid rgba(255, 210, 125, 0.35);
     }
@@ -167,7 +167,7 @@
     }
 
     .demo-label {
-      color: rgba(255, 251, 245, 0.7);
+      color: rgba(255, 251, 245, 0.72);
       font-weight: 600;
       margin-right: 2px;
     }
@@ -175,15 +175,14 @@
     .btn-role {
       padding: 5px 9px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.11);
-      color: #FFFBF5;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream);
       font-size: 11px;
       font-weight: 700;
-      transition: background 0.15s;
     }
 
     .btn-role:hover, .btn-role.active {
-      background: var(--amber);
+      background: var(--amber-bright);
       color: var(--espresso);
     }
 
@@ -197,10 +196,6 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-    }
-
-    .btn-install-top:hover {
-      background: var(--terracotta-dark);
     }
 
     /* ==================== MAIN HEADER ==================== */
@@ -239,8 +234,6 @@
       align-items: center;
       justify-content: center;
       font-size: 20px;
-      font-weight: 900;
-      color: #FFFFFF;
       flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(184, 74, 39, 0.4);
     }
@@ -253,7 +246,7 @@
     }
 
     .brand-title span {
-      color: var(--amber);
+      color: var(--amber-bright);
     }
 
     .brand-sub {
@@ -271,15 +264,14 @@
     .nav-btn {
       padding: 8px 14px;
       border-radius: 10px;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       font-size: 13px;
       font-weight: 700;
-      transition: background 0.15s;
     }
 
     .nav-btn:hover, .nav-btn.active {
       background: rgba(255, 255, 255, 0.14);
-      color: var(--amber);
+      color: var(--amber-bright);
     }
 
     .header-actions {
@@ -291,7 +283,7 @@
     .lang-select {
       background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
       padding: 7px 8px;
       font-size: 12px;
@@ -305,7 +297,6 @@
     }
 
     .icon-btn {
-      position: relative;
       min-width: 38px;
       height: 38px;
       padding: 0 10px;
@@ -329,7 +320,7 @@
     }
 
     .badge-count {
-      background: var(--amber);
+      background: var(--amber-bright);
       color: var(--espresso);
       font-size: 11px;
       font-weight: 800;
@@ -348,20 +339,20 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--espresso) 0%, #34241D 55%, var(--emerald-dark) 100%);
+      background: linear-gradient(135deg, var(--espresso) 0%, #34231B 52%, var(--emerald-dark) 100%);
       color: #FFFFFF;
       border-radius: var(--radius-lg);
       padding: 22px 18px;
       box-shadow: var(--shadow-md);
-      margin-bottom: 18px;
-      border: 1px solid rgba(232, 155, 45, 0.25);
+      margin-bottom: 16px;
+      border: 1px solid rgba(217, 130, 43, 0.28);
     }
 
     .hero-tag {
       display: inline-block;
-      background: rgba(232, 155, 45, 0.2);
-      color: var(--amber);
-      border: 1px solid rgba(232, 155, 45, 0.45);
+      background: rgba(217, 130, 43, 0.22);
+      color: var(--amber-bright);
+      border: 1px solid rgba(242, 168, 75, 0.45);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 11px;
@@ -370,23 +361,23 @@
     }
 
     .hero h1 {
-      font-size: 24px;
-      line-height: 1.2;
+      font-size: 23px;
+      line-height: 1.22;
       font-weight: 900;
       margin-bottom: 8px;
     }
 
     .hero p {
       font-size: 13.5px;
-      color: rgba(255, 251, 245, 0.86);
-      max-width: 680px;
+      color: rgba(255, 251, 245, 0.88);
+      max-width: 720px;
       margin-bottom: 16px;
     }
 
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 16px;
     }
 
@@ -399,8 +390,8 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 800;
-      transition: transform 0.1s, opacity 0.15s;
       min-height: 44px;
+      transition: transform 0.1s;
     }
 
     .btn:active {
@@ -416,11 +407,11 @@
     .btn-emerald {
       background: var(--emerald);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(27, 107, 74, 0.3);
+      box-shadow: 0 4px 12px rgba(27, 94, 66, 0.3);
     }
 
     .btn-amber {
-      background: var(--amber);
+      background: var(--amber-bright);
       color: var(--espresso);
     }
 
@@ -454,7 +445,7 @@
     }
 
     .search-input {
-      flex: 1 1 220px;
+      flex: 1 1 210px;
       background: #FFFFFF;
       color: var(--espresso);
       border: none;
@@ -466,15 +457,23 @@
     }
 
     .search-input:focus {
-      outline: 2px solid var(--amber);
+      outline: 2px solid var(--amber-bright);
     }
 
-    /* ==================== CATEGORY PILLS ==================== */
+    /* ==================== CATEGORY BAR & DRAWER ==================== */
+    .cat-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .cat-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 4px 0 14px;
+      padding: 4px 0;
+      flex: 1;
       scrollbar-width: none;
     }
 
@@ -484,7 +483,7 @@
 
     .cat-pill {
       flex-shrink: 0;
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -492,6 +491,9 @@
       font-size: 12.5px;
       font-weight: 700;
       min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .cat-pill.active {
@@ -501,7 +503,60 @@
       box-shadow: 0 3px 10px rgba(184, 74, 39, 0.25);
     }
 
-    /* ==================== SECTIONS & GRIDS ==================== */
+    .btn-browse-cats {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--espresso);
+      color: var(--amber-bright);
+      font-size: 12px;
+      font-weight: 800;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .all-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .cat-drawer-item {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--espresso);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cat-drawer-item.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .cat-drawer-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(30, 25, 22, 0.08);
+    }
+
+    .cat-drawer-item.active .cat-drawer-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* ==================== SECTIONS & CARDS ==================== */
     .section-head {
       display: flex;
       align-items: center;
@@ -561,7 +616,7 @@
     }
 
     .product-banner {
-      height: 106px;
+      height: 104px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--cream), var(--amber-soft));
       display: flex;
@@ -711,7 +766,7 @@
     .stat-card .value {
       font-size: 22px;
       font-weight: 900;
-      color: var(--amber);
+      color: var(--amber-bright);
       margin-top: 2px;
     }
 
@@ -739,20 +794,20 @@
       font-weight: 800;
     }
 
-    /* ==================== MODALS (STRICT DISPLAY: NONE WHEN CLOSED) ==================== */
-    .modal-overlay {
+    /* ==================== STRICT MODAL ISOLATION ==================== */
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(20, 17, 15, 0.68);
+      background: rgba(20, 16, 14, 0.72);
       align-items: center;
       justify-content: center;
       padding: 14px;
       overflow-y: auto;
     }
 
-    .modal-overlay.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
@@ -761,7 +816,7 @@
       color: var(--espresso);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 20px;
@@ -820,7 +875,7 @@
       color: #FFFFFF;
     }
 
-    /* ==================== MOBILE BOTTOM NAV ==================== */
+    /* ==================== MOBILE BOTTOM NAVIGATION ==================== */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -840,7 +895,7 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      color: rgba(255, 251, 245, 0.75);
+      color: rgba(255, 251, 245, 0.76);
       font-size: 11px;
       font-weight: 700;
       min-height: 48px;
@@ -848,7 +903,7 @@
     }
 
     .bnav-btn.active {
-      color: var(--amber);
+      color: var(--amber-bright);
     }
 
     .bnav-icon {
@@ -883,7 +938,7 @@
       z-index: 200;
       background: var(--espresso);
       color: #FFFFFF;
-      border: 1.5px solid var(--amber);
+      border: 1.5px solid var(--amber-bright);
       padding: 11px 18px;
       border-radius: 12px;
       font-size: 13px;
@@ -906,7 +961,7 @@
         padding: 30px 28px;
       }
       .hero h1 {
-        font-size: 32px;
+        font-size: 31px;
       }
       .stats-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -999,10 +1054,10 @@
     <!-- ===== VIEW 1: EXPLORE MARKETPLACE ===== -->
     <section id="view-explore">
       <div class="hero">
-        <span class="hero-tag" data-i18n="heroBadge">📍 Bedele City • Buno Bedele Zone, Oromia</span>
-        <h1 data-i18n="heroTitle">Shop Bedele Merchants, Order Delivery or Call Directly</h1>
+        <span class="hero-tag" data-i18n="heroBadge">📍 Bedele City • Open to Every Local Business</span>
+        <h1 data-i18n="heroTitle">Every Bedele Business & Service in One Place</h1>
         <p data-i18n="heroSubtitle">
-          Connect with local coffee roasteries, hotels, groceries, boutiques, electronics, pharmacies, and independent service workers across Bedele City.
+          Shop cafes, restaurants, hotels, groceries, hardware, farms, pharmacies, printing, salons, electronics, auto shops, or ANY custom local business — order delivery or call directly.
         </p>
 
         <div class="hero-ctas">
@@ -1010,7 +1065,7 @@
             ✨ <span data-i18n="ctaAccount">Register Account</span>
           </button>
           <button type="button" class="btn btn-emerald" data-action="open-auth" data-mode="register" data-role="merchant">
-            🏪 <span data-i18n="ctaBusiness">Register Business</span>
+            🏪 <span data-i18n="ctaBusiness">Register Any Business</span>
           </button>
           <button type="button" class="btn btn-amber" data-action="open-auth" data-mode="register" data-role="worker">
             🛠️ <span data-i18n="ctaWorker">Join as Worker</span>
@@ -1018,7 +1073,7 @@
         </div>
 
         <div class="search-box">
-          <input id="search-input" type="search" class="search-input" placeholder="Search coffee, hotel, honey, solar, pharmacy, or Bedele merchants..." />
+          <input id="search-input" type="search" class="search-input" placeholder="Search coffee, hardware, honey, printing, salon, pharmacy, or any Bedele shop..." />
           <select id="sort-select" class="form-control" style="flex:0 0 auto;width:auto;background:#FFF;">
             <option value="featured">Featured</option>
             <option value="price-asc">Price: Low → High</option>
@@ -1027,8 +1082,13 @@
         </div>
       </div>
 
-      <!-- Category Pills -->
-      <div id="category-bar" class="cat-bar"></div>
+      <!-- Category Chip Bar + Browse All Button -->
+      <div class="cat-controls">
+        <div id="category-bar" class="cat-bar"></div>
+        <button type="button" class="btn-browse-cats" data-action="open-categories">
+          📂 <span data-i18n="browseAllCats">All Categories</span>
+        </button>
+      </div>
 
       <!-- Local Merchants -->
       <div class="section-head">
@@ -1051,7 +1111,7 @@
         <span class="hero-tag" data-i18n="servicesTag">📞 Direct Call • No Middleman</span>
         <h1 data-i18n="servicesTitle">Bedele Independent Service Workers</h1>
         <p data-i18n="servicesSub">
-          Need an electrician, plumber, Bajaj delivery rider, home tutor, or carpenter in Bedele? Call them directly to arrange service.
+          Electricians, plumbers, carpenters, masons, mechanics, Bajaj riders, tailors, barbers, tutors, solar techs, or any custom trade — call them directly.
         </p>
         <div class="hero-ctas" style="margin-bottom:12px;">
           <button type="button" class="btn btn-amber" data-action="open-auth" data-mode="register" data-role="worker">
@@ -1059,7 +1119,7 @@
           </button>
         </div>
         <div class="search-box">
-          <input id="worker-search" type="search" class="search-input" placeholder="Search electrician, plumber, Bajaj, tutor, carpenter..." />
+          <input id="worker-search" type="search" class="search-input" placeholder="Search electrician, plumber, mechanic, Bajaj, tailor, tutor, welder..." />
         </div>
       </div>
 
@@ -1098,8 +1158,19 @@
     </button>
   </nav>
 
+  <!-- ==================== BROWSE ALL CATEGORIES MODAL ==================== -->
+  <div id="modal-categories" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 data-i18n="browseAllCatsTitle">📂 Browse All Bedele Categories</h3>
+        <button type="button" class="close-btn" data-action="close-modals">✕</button>
+      </div>
+      <div id="all-categories-grid" class="all-cats-grid"></div>
+    </div>
+  </div>
+
   <!-- ==================== AUTH MODAL ==================== -->
-  <div id="modal-auth" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="modal-auth" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="auth-modal-title">Sign In / Register</h3>
@@ -1117,7 +1188,7 @@
             <label class="form-label" for="auth-role">Account Role</label>
             <select id="auth-role" class="form-control">
               <option value="customer">Customer / Buyer</option>
-              <option value="merchant">Merchant / Shop / Cafe / Hotel</option>
+              <option value="merchant">Merchant / Any Local Business</option>
               <option value="worker">Independent Service Worker</option>
               <option value="admin">Administrator</option>
             </select>
@@ -1130,9 +1201,33 @@
             <label class="form-label" for="auth-phone">Phone Number (Ethiopia)</label>
             <input id="auth-phone" type="tel" class="form-control" placeholder="+251 917 000 000" />
           </div>
-          <div id="auth-biz-group" class="form-group hidden">
-            <label class="form-label" for="auth-biz">Business Name or Trade Skill</label>
-            <input id="auth-biz" type="text" class="form-control" placeholder="e.g., Buno Cafe or Electrician" />
+
+          <!-- Merchant Registration Fields -->
+          <div id="auth-merchant-fields" class="hidden">
+            <div class="form-group">
+              <label class="form-label" for="auth-biz-name">Business Name</label>
+              <input id="auth-biz-name" type="text" class="form-control" placeholder="e.g., Buno Hardware or Bedele Bakery" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="auth-biz-cat">Business Category</label>
+              <select id="auth-biz-cat" class="form-control"></select>
+            </div>
+            <div id="auth-biz-custom-wrap" class="form-group hidden">
+              <label class="form-label" for="auth-biz-custom">Enter Your Custom Business Category *</label>
+              <input id="auth-biz-custom" type="text" class="form-control" placeholder="e.g., Veterinary Pharmacy, Goldsmith, Carpet Shop" />
+            </div>
+          </div>
+
+          <!-- Worker Registration Fields -->
+          <div id="auth-worker-fields" class="hidden">
+            <div class="form-group">
+              <label class="form-label" for="auth-worker-trade">Service Trade / Skill</label>
+              <select id="auth-worker-trade" class="form-control"></select>
+            </div>
+            <div id="auth-worker-custom-wrap" class="form-group hidden">
+              <label class="form-label" for="auth-worker-custom">Enter Your Custom Service *</label>
+              <input id="auth-worker-custom" type="text" class="form-control" placeholder="e.g., Satellite Dish Installer, Shoe Repair" />
+            </div>
           </div>
         </div>
 
@@ -1151,7 +1246,7 @@
   </div>
 
   <!-- ==================== CART & CHECKOUT MODAL ==================== -->
-  <div id="modal-cart" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="modal-cart" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
         <h3 data-i18n="cartTitle">🛒 Your Delivery Cart</h3>
@@ -1190,7 +1285,7 @@
   </div>
 
   <!-- ==================== NOTIFICATIONS MODAL ==================== -->
-  <div id="modal-notifications" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="modal-notifications" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🔔 Notifications</h3>
@@ -1200,8 +1295,8 @@
     </div>
   </div>
 
-  <!-- ==================== INSTALL GUIDE MODAL (ANDROID / IPHONE) ==================== -->
-  <div id="modal-install" class="modal-overlay" role="dialog" aria-modal="true">
+  <!-- ==================== INSTALL GUIDE MODAL ==================== -->
+  <div id="modal-install" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
         <h3 data-i18n="installModalTitle">📲 Install Buno Marketplace</h3>
@@ -1239,7 +1334,48 @@
     (function () {
       'use strict';
 
-      /* ==================== 1. TRILINGUAL TRANSLATIONS ==================== */
+      /* ==================== 1. COMPREHENSIVE 18 MERCHANT CATEGORIES (TRILINGUAL) ==================== */
+      var MERCHANT_CATEGORIES = [
+        { key: 'Cafes, Coffee & Bakeries', icon: '☕', en: 'Cafes, Coffee & Bakeries', am: 'ካፌዎች፣ ቡና እና ዳቦ ቤቶች', om: 'Kaafee, Buna fi Daabboo' },
+        { key: 'Restaurants & Traditional Food', icon: '🍲', en: 'Restaurants & Traditional Food', am: 'ሬስቶራንቶች እና ባህላዊ ምግብ', om: 'Mana Nyaataa fi Aadaa' },
+        { key: 'Hotels, Lodges & Guest Houses', icon: '🏨', en: 'Hotels, Lodges & Guest Houses', am: 'ሆቴሎች እና የእንግዳ ማረፊያዎች', om: 'Hoteelota fi Bultii' },
+        { key: 'Groceries, Supermarkets & Butcheries', icon: '🥬', en: 'Groceries, Supermarkets & Butcheries', am: 'ግሮሰሪ፣ ሱፐርማርኬት እና ስጋ ቤት', om: 'Suuqii Nyaataa fi Foonii' },
+        { key: 'Agriculture, Honey & Farm Supplies', icon: '🍯', en: 'Agriculture, Honey & Farm Supplies', am: 'ግብርና፣ ማር እና የእርሻ ግብዓቶች', om: 'Qonna, Damma fi Meeshaalee' },
+        { key: 'Fashion, Boutiques & Tailors', icon: '👗', en: 'Fashion, Boutiques & Tailors', am: 'ፋሽን፣ ቡቲክ እና ልብስ ስፌት', om: 'Uffata, Buutiikii fi Hodhaa' },
+        { key: 'Electronics, Phones & Solar', icon: '☀️', en: 'Electronics, Phones & Solar', am: 'ኤሌክትሮኒክስ፣ ስልክ እና ሶላር', om: 'Elektirooniksii, Bilbila fi Solaarii' },
+        { key: 'Pharmacies, Clinics & Health', icon: '💊', en: 'Pharmacies, Clinics & Health', am: 'ፋርማሲ፣ ክሊኒክ እና ጤና', om: 'Faarmaasii, Kilinika fi Fayyaa' },
+        { key: 'Hardware, Construction & Woodwork', icon: '🧱', en: 'Hardware, Construction & Woodwork', am: 'የህንጻ መሳሪያ እና እንጨት ስራ', om: 'Meeshaalee Ijaarsaa fi Mukaa' },
+        { key: 'Furniture & Home Goods', icon: '🛋️', en: 'Furniture & Home Goods', am: 'የቤት ዕቃዎች እና ፈርኒቸር', om: 'Meeshaalee Manaa' },
+        { key: 'Beauty, Salons & Cosmetics', icon: '💇', en: 'Beauty, Salons & Cosmetics', am: 'ውበት ሳሎን እና ኮስሞቲክስ', om: 'Mana Miidhaginaa fi Kosmootiksii' },
+        { key: 'Stationery, Printing & Bookshops', icon: '📚', en: 'Stationery, Printing & Bookshops', am: 'ጽህፈት መሳሪያ፣ ህትመት እና መጽሃፍት', om: 'Kitaaba, Maxxansa fi Barreeffamaa' },
+        { key: 'Auto Parts, Mechanics & Transport', icon: '🔧', en: 'Auto Parts, Mechanics & Transport', am: 'የመኪና መለዋወጫ እና ትራንስፖርት', om: 'Meeshaalee Konkolaataa fi Geejjibaa' },
+        { key: 'Wholesale, Mini-Markets & General Shops', icon: '🏪', en: 'Wholesale, Mini-Markets & General Shops', am: 'ጅምላ ንግድ እና ጠቅላላ ሱቆች', om: 'Daldala Jumlaa fi Suuqii Waliigalaa' },
+        { key: 'Beverages, Water & Juice Houses', icon: '🥤', en: 'Beverages, Water & Juice Houses', am: 'መጠጦች፣ ውሃ እና ጁስ ቤቶች', om: 'Dhugaatii, Bishaan fi Juusii' },
+        { key: 'Laundry & Dry Cleaning', icon: '🧺', en: 'Laundry & Dry Cleaning', am: 'የልብስ እጥበት (ላውንድሪ)', om: 'Dhiqannaa Uffataa' },
+        { key: 'Event Decor, Photography & Catering', icon: '📸', en: 'Event Decor, Photography & Catering', am: 'የዝግጅት ዲኮር፣ ፎቶ እና ኬተሪንግ', om: 'Miidhagina Qophii fi Suuraa' },
+        { key: 'Other / Custom Category', icon: '✨', en: 'Other / Custom Category', am: 'ሌላ / የራስዎን ምድብ ይጻፉ', om: 'Kan Biraa / Ramaddii Mataa Keetii' }
+      ];
+
+      var WORKER_TRADES = [
+        'Electrician',
+        'Plumber',
+        'Carpenter',
+        'Mason / Builder',
+        'Painter',
+        'Phone & TV Repair',
+        'Mechanic',
+        'Bajaj / Delivery Driver',
+        'Welder',
+        'Tailor',
+        'Barber / Hairstylist',
+        'Home Tutor',
+        'Photographer',
+        'Cleaner / Laundry',
+        'Solar Technician',
+        'Graphic / Print Designer',
+        'Other / Custom Service'
+      ];
+
       var I18N = {
         en: {
           quickDemo: 'Demo:',
@@ -1253,17 +1389,20 @@
           navAccount: 'Account',
           signIn: 'Sign In',
           signOut: 'Sign Out',
-          heroBadge: '📍 Bedele City • Buno Bedele Zone, Oromia',
-          heroTitle: 'Shop Bedele Merchants, Order Delivery or Call Directly',
-          heroSubtitle: 'Connect with local coffee roasteries, hotels, groceries, boutiques, electronics, pharmacies, and independent service workers across Bedele City.',
+          heroBadge: '📍 Bedele City • Open to Every Local Business',
+          heroTitle: 'Every Bedele Business & Service in One Place',
+          heroSubtitle: 'Shop cafes, restaurants, hotels, groceries, hardware, farms, pharmacies, printing, salons, electronics, auto shops, or ANY custom local business — order delivery or call directly.',
           ctaAccount: 'Register Account',
-          ctaBusiness: 'Register Business',
+          ctaBusiness: 'Register Any Business',
           ctaWorker: 'Join as Worker',
+          allCategories: 'All Categories',
+          browseAllCats: 'All Categories',
+          browseAllCatsTitle: '📂 Browse All Bedele Categories',
           merchantsHeading: '🏪 Local Bedele Merchants',
           productsHeading: '🛍️ Products & Local Offers',
           servicesTag: '📞 Direct Call • No Middleman',
           servicesTitle: 'Bedele Independent Service Workers',
-          servicesSub: 'Need an electrician, plumber, Bajaj delivery rider, home tutor, or carpenter in Bedele? Call them directly to arrange service.',
+          servicesSub: 'Electricians, plumbers, carpenters, masons, mechanics, Bajaj riders, tailors, barbers, tutors, solar techs, or any custom trade — call them directly.',
           workersListHeading: '🛠️ Available Service Workers',
           cartTitle: '🛒 Your Delivery Cart',
           installModalTitle: '📲 Install Buno Marketplace',
@@ -1283,17 +1422,20 @@
           navAccount: 'መለያ',
           signIn: 'ይግቡ',
           signOut: 'ውጣ',
-          heroBadge: '📍 በደሌ ከተማ • ቡኖ በደሌ ዞን፣ ኦሮሚያ',
-          heroTitle: 'ከበደሌ ነጋዴዎች ይግዙ፣ በዴሊቨሪ ይዘዙ ወይም በቀጥታ ይደውሉ',
-          heroSubtitle: 'የቡና ቤቶች፣ ሆቴሎች፣ ግሮሰሪዎች፣ ቡቲኮች፣ ኤሌክትሮኒክስ፣ ፋርማሲዎች እና የታመኑ የበደሌ ባለሙያዎችን ያግኙ።',
+          heroBadge: '📍 በደሌ ከተማ • ለሁሉም ንግዶች ክፍት',
+          heroTitle: 'ሁሉም የበደሌ ንግዶች እና አገልግሎቶች በአንድ ቦታ',
+          heroSubtitle: 'ካፌ፣ ሬስቶራንት፣ ሆቴል፣ ግሮሰሪ፣ የህንጻ መሳሪያ፣ ግብርና፣ ፋርማሲ፣ ህትመት፣ ሳሎን፣ ኤሌክትሮኒክስ ወይም ማንኛውንም የበደሌ ንግድ ያግኙ።',
           ctaAccount: 'መለያ ይፍጠሩ',
-          ctaBusiness: 'ንግድ ይመዝግቡ',
+          ctaBusiness: 'ማንኛውንም ንግድ ይመዝግቡ',
           ctaWorker: 'እንደ ባለሙያ ይቀላቀሉ',
+          allCategories: 'ሁሉም ምድቦች',
+          browseAllCats: 'ሁሉም ምድቦች',
+          browseAllCatsTitle: '📂 ሁሉንም የበደሌ ምድቦች ይመልከቱ',
           merchantsHeading: '🏪 የበደሌ አካባቢ ነጋዴዎች',
           productsHeading: '🛍️ ምርቶች እና ቅናሾች',
           servicesTag: '📞 ቀጥታ ጥሪ • ያለ ደላላ',
           servicesTitle: 'የበደሌ ነጻ የአገልግሎት ባለሙያዎች',
-          servicesSub: 'ኤሌክትሪሻን፣ ቧንቧ ሰራተኛ፣ የባጃጅ ዴሊቨሪ፣ አስጠኚ ወይም አናጺ ይፈልጋሉ? በቀጥታ ይደውሉላቸው።',
+          servicesSub: 'ኤሌክትሪሻን፣ ቧንቧ፣ አናጺ፣ ግንበኛ፣ መካኒክ፣ ባጃጅ፣ ልብስ ሰፊ፣ ፀጉር ቆራጭ፣ አስጠኚ ወይም ሌላ ባለሙያ — በቀጥታ ይደውሉ።',
           workersListHeading: '🛠️ ዝግጁ የአገልግሎት ባለሙያዎች',
           cartTitle: '🛒 የዴሊቨሪ ቅርጫትዎ',
           installModalTitle: '📲 ቡኖ ገበያን በስልክዎ ላይ ይጫኑ',
@@ -1313,17 +1455,20 @@
           navAccount: 'Herrega',
           signIn: 'Seeni',
           signOut: 'Ba\'i',
-          heroBadge: '📍 Magaalaa Beddellee • Godina Bunnoo Beddellee',
-          heroTitle: 'Daldaltoota Beddellee Irraa Bitaa, Geejjibaan Ajajaa Yookiin Bilbilaa',
-          heroSubtitle: 'Mana bunaa, hoteelota, suuqiiwwan, buutiikii, elektirooniksii, faarmaasii fi ogeeyyii amanamoo Beddellee quunnamaa.',
+          heroBadge: '📍 Magaalaa Beddellee • Daldala Hundaaf Banaa',
+          heroTitle: 'Daldalaa fi Tajaajila Beddellee Hunda Bakka Tokkotti',
+          heroSubtitle: 'Kaafee, mana nyaataa, hoteela, suuqii, meeshaalee ijaarsaa, qonna, faarmaasii, maxxansa, saaloonii, elektirooniksii ykn daldala kamiyyuu argadhaa.',
           ctaAccount: 'Herrega Bani',
-          ctaBusiness: 'Daldala Galmeessi',
+          ctaBusiness: 'Daldala Kamiyyuu Galmeessi',
           ctaWorker: 'Akka Ogeessaatti Makami',
+          allCategories: 'Ramaddii Hunda',
+          browseAllCats: 'Ramaddii Hunda',
+          browseAllCatsTitle: '📂 Ramaddii Beddellee Hunda Ilaali',
           merchantsHeading: '🏪 Daldaltoota Magaalaa Beddellee',
           productsHeading: '🛍️ Oomishaalee fi Dhiyeessii',
           servicesTag: '📞 Bilbila Kallattii',
           servicesTitle: 'Ogeeyyii Tajaajilaa Magaalaa Beddellee',
-          servicesSub: 'Ogeessa elektirikii, ujummoo bishaanii, baajajii geejjibaa, barsiisaa yookiin muka hojjetu barbaadduu? Kallattiin bilbilaa.',
+          servicesSub: 'Ogeessa elektirikii, ujummoo, muka, ijaarsaa, mekaanikii, baajajii, hodhaa uffataa, barsiisaa ykn ogummaa biraa — kallattiin bilbilaa.',
           workersListHeading: '🛠️ Ogeeyyii Qophii Ta\'an',
           cartTitle: '🛒 Kaartii Geejjibaa Keessan',
           installModalTitle: '📲 Buno Marketplace Bilbilatti Fe\'aa',
@@ -1333,20 +1478,9 @@
         }
       };
 
-      var CATEGORIES = [
-        'All',
-        'Cafes & Food',
-        'Hotels',
-        'Groceries',
-        'Boutiques',
-        'Electronics & Solar',
-        'Pharmacy',
-        'Services'
-      ];
-
-      /* ==================== 2. SEED DATA & LOCALSTORAGE ==================== */
-      var STORAGE_KEY = 'buno_marketplace_v2_data';
-      var SESSION_KEY = 'buno_marketplace_v2_uid';
+      /* ==================== 2. DIVERSE BEDELE SEED DATA ==================== */
+      var STORAGE_KEY = 'buno_marketplace_v3_data';
+      var SESSION_KEY = 'buno_marketplace_v3_uid';
 
       var SEED_DATA = {
         users: [
@@ -1356,32 +1490,37 @@
           { id: 'u_admin', name: 'Bedele Admin', email: 'admin@bedele.et', phone: '+251917000000', role: 'admin', status: 'active' }
         ],
         merchants: [
-          { id: 'm_1', ownerId: 'u_merch', name: 'Buno Coffee & Roastery', category: 'Cafes & Food', location: 'Kebele 01, Main Road', phone: '+251917112233', description: 'Freshly roasted Buno highland Arabica coffee, macchiato, and pastries.', open: true, icon: '☕' },
-          { id: 'm_2', ownerId: 'u_merch', name: 'Bedele Highland Hotel', category: 'Hotels', location: 'Stadium Area', phone: '+251917223344', description: 'Clean rooms, traditional Oromo & Ethiopian dishes, and meeting hall.', open: true, icon: '🏨' },
-          { id: 'm_3', ownerId: 'u_merch', name: 'Sor Valley Fresh Mart', category: 'Groceries', location: 'Bus Station', phone: '+251917334455', description: 'Fresh vegetables, forest honey, teff flour, oil, and family groceries.', open: true, icon: '🥬' },
-          { id: 'm_4', ownerId: 'u_merch', name: 'Abba Gadaa Fashion Boutique', category: 'Boutiques', location: 'Main Road', phone: '+251917445566', description: 'Cultural Oromo & Habesha outfits, modern wear, and quality footwear.', open: true, icon: '👗' },
-          { id: 'm_5', ownerId: 'u_merch', name: 'Bedele Tech & Solar', category: 'Electronics & Solar', location: 'Kebele 01', phone: '+251917556677', description: 'Smartphones, solar home lighting kits, power banks, and chargers.', open: true, icon: '☀️' },
-          { id: 'm_6', ownerId: 'u_merch', name: 'Tena Pharmacy', category: 'Pharmacy', location: 'Hospital Road', phone: '+251917667788', description: 'Trusted pharmacy, baby care, first aid kits, and health essentials.', open: true, icon: '💊' }
+          { id: 'm_1', ownerId: 'u_merch', name: 'Buno Coffee & Roastery', category: 'Cafes, Coffee & Bakeries', location: 'Kebele 01, Main Road', phone: '+251917112233', description: 'Freshly roasted Buno highland Arabica coffee, macchiato, and pastries.', open: true, icon: '☕' },
+          { id: 'm_2', ownerId: 'u_merch', name: 'Bedele Highland Hotel', category: 'Hotels, Lodges & Guest Houses', location: 'Stadium Area', phone: '+251917223344', description: 'Clean rooms, traditional Oromo & Ethiopian dishes, and meeting hall.', open: true, icon: '🏨' },
+          { id: 'm_3', ownerId: 'u_merch', name: 'Sor Valley Fresh Mart', category: 'Groceries, Supermarkets & Butcheries', location: 'Bus Station', phone: '+251917334455', description: 'Fresh vegetables, teff flour, cooking oil, and family groceries.', open: true, icon: '🥬' },
+          { id: 'm_4', ownerId: 'u_merch', name: 'Abba Gadaa Fashion Boutique', category: 'Fashion, Boutiques & Tailors', location: 'Main Road', phone: '+251917445566', description: 'Cultural Oromo & Habesha outfits, tailoring, and quality footwear.', open: true, icon: '👗' },
+          { id: 'm_5', ownerId: 'u_merch', name: 'Bedele Tech & Solar', category: 'Electronics, Phones & Solar', location: 'Kebele 01', phone: '+251917556677', description: 'Smartphones, solar home lighting kits, power banks, and chargers.', open: true, icon: '☀️' },
+          { id: 'm_6', ownerId: 'u_merch', name: 'Tena Pharmacy', category: 'Pharmacies, Clinics & Health', location: 'Hospital Road', phone: '+251917667788', description: 'Trusted pharmacy, baby care, first aid kits, and health essentials.', open: true, icon: '💊' },
+          { id: 'm_7', ownerId: 'u_merch', name: 'Buno Hardware & Building Supply', category: 'Hardware, Construction & Woodwork', location: 'Kebele 02, Industrial', phone: '+251917778899', description: 'Cement, iron sheets, nails, paint, plumbing pipes, and power tools.', open: true, icon: '🧱' },
+          { id: 'm_8', ownerId: 'u_merch', name: 'Illubabor Honey & Farm Mart', category: 'Agriculture, Honey & Farm Supplies', location: 'Market Square', phone: '+251917889900', description: 'Pure Buno forest honey, coffee seedlings, farm tools, and seeds.', open: true, icon: '🍯' },
+          { id: 'm_9', ownerId: 'u_merch', name: 'Bedele Printing & Stationery', category: 'Stationery, Printing & Bookshops', location: 'Near High School', phone: '+251917990011', description: 'Photocopy, color printing, school notebooks, office supplies, and banners.', open: true, icon: '📚' }
         ],
         listings: [
-          { id: 'l_1', merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', location: 'Kebele 01', title: '1kg Roasted Buno Highland Coffee', category: 'Cafes & Food', price: 850, available: true, emoji: '☕', description: 'Single-origin organic Arabica beans roasted fresh in Bedele.' },
-          { id: 'l_2', merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', location: 'Kebele 01', title: 'Breakfast Combo (Chechebsa + Coffee)', category: 'Cafes & Food', price: 280, available: true, emoji: '🥞', description: 'Warm spiced chechebsa with pure Buno honey and macchiato.' },
-          { id: 'l_3', merchantId: 'm_2', merchantName: 'Bedele Highland Hotel', merchantPhone: '+251917223344', location: 'Stadium Area', title: 'Deluxe Double Room (1 Night)', category: 'Hotels', price: 2400, available: true, emoji: '🛏️', description: 'Hot shower, Wi-Fi, and complimentary breakfast included.' },
-          { id: 'l_4', merchantId: 'm_3', merchantName: 'Sor Valley Fresh Mart', merchantPhone: '+251917334455', location: 'Bus Station', title: 'Pure Buno Forest Honey (1kg)', category: 'Groceries', price: 950, available: true, emoji: '🍯', description: 'Natural unfiltered forest honey harvested in Buno Bedele.' },
-          { id: 'l_5', merchantId: 'm_4', merchantName: 'Abba Gadaa Fashion Boutique', merchantPhone: '+251917445566', location: 'Main Road', title: 'Handwoven Traditional Scarf (Netela)', category: 'Boutiques', price: 1350, available: true, emoji: '🧣', description: 'Soft handwoven cotton shawl with vibrant border.' },
-          { id: 'l_6', merchantId: 'm_5', merchantName: 'Bedele Tech & Solar', merchantPhone: '+251917556677', location: 'Kebele 01', title: 'Solar Home Lighting Kit (3 Bulbs + USB)', category: 'Electronics & Solar', price: 3200, available: true, emoji: '☀️', description: 'Solar panel, battery, 3 LED bulbs, and phone charging port.' },
-          { id: 'l_7', merchantId: 'm_6', merchantName: 'Tena Pharmacy', merchantPhone: '+251917667788', location: 'Hospital Road', title: 'Family First Aid & Care Kit', category: 'Pharmacy', price: 720, available: true, emoji: '🩹', description: 'Complete home first aid essentials and antiseptic supplies.' }
+          { id: 'l_1', merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', location: 'Kebele 01', title: '1kg Roasted Buno Highland Coffee', category: 'Cafes, Coffee & Bakeries', price: 850, available: true, emoji: '☕', description: 'Single-origin organic Arabica beans roasted fresh in Bedele.' },
+          { id: 'l_2', merchantId: 'm_2', merchantName: 'Bedele Highland Hotel', merchantPhone: '+251917223344', location: 'Stadium Area', title: 'Deluxe Double Room (1 Night)', category: 'Hotels, Lodges & Guest Houses', price: 2400, available: true, emoji: '🛏️', description: 'Hot shower, Wi-Fi, and complimentary breakfast included.' },
+          { id: 'l_3', merchantId: 'm_8', merchantName: 'Illubabor Honey & Farm Mart', merchantPhone: '+251917889900', location: 'Market Square', title: 'Pure Buno Forest Honey (1kg)', category: 'Agriculture, Honey & Farm Supplies', price: 950, available: true, emoji: '🍯', description: 'Natural unfiltered forest honey harvested in Buno Bedele.' },
+          { id: 'l_4', merchantId: 'm_4', merchantName: 'Abba Gadaa Fashion Boutique', merchantPhone: '+251917445566', location: 'Main Road', title: 'Handwoven Traditional Scarf (Netela)', category: 'Fashion, Boutiques & Tailors', price: 1350, available: true, emoji: '🧣', description: 'Soft handwoven cotton shawl with vibrant border.' },
+          { id: 'l_5', merchantId: 'm_5', merchantName: 'Bedele Tech & Solar', merchantPhone: '+251917556677', location: 'Kebele 01', title: 'Solar Home Lighting Kit (3 Bulbs + USB)', category: 'Electronics, Phones & Solar', price: 3200, available: true, emoji: '☀️', description: 'Solar panel, battery, 3 LED bulbs, and phone charging port.' },
+          { id: 'l_6', merchantId: 'm_7', merchantName: 'Buno Hardware & Building Supply', merchantPhone: '+251917778899', location: 'Kebele 02', title: 'Exterior Wall Paint (4L Bucket)', category: 'Hardware, Construction & Woodwork', price: 1450, available: true, emoji: '🪣', description: 'Weather-resistant washable paint for homes and shops.' },
+          { id: 'l_7', merchantId: 'm_9', merchantName: 'Bedele Printing & Stationery', merchantPhone: '+251917990011', location: 'Near High School', title: 'A4 Printing Paper Ream (500 Sheets)', category: 'Stationery, Printing & Bookshops', price: 620, available: true, emoji: '📄', description: '80gsm bright white office and school printing paper.' },
+          { id: 'l_8', merchantId: 'm_6', merchantName: 'Tena Pharmacy', merchantPhone: '+251917667788', location: 'Hospital Road', title: 'Family First Aid & Care Kit', category: 'Pharmacies, Clinics & Health', price: 720, available: true, emoji: '🩹', description: 'Complete home first aid essentials and antiseptic supplies.' }
         ],
         workers: [
           { id: 'w_1', ownerId: 'u_work', name: 'Gemechu Tadesse', trade: 'Electrician', rate: 400, location: 'Kebele 01', phone: '+251921112233', available: true, bio: 'Home wiring, breaker repair, and solar inverter installation across Bedele.' },
           { id: 'w_2', ownerId: 'w_o2', name: 'Birhanu Alemu', trade: 'Plumber', rate: 450, location: 'Hospital Road', phone: '+251923334455', available: true, bio: 'Pipe leak repair, water tank setup, and bathroom fittings.' },
-          { id: 'w_3', ownerId: 'w_o3', name: 'Tola Dibaba', trade: 'Bajaj Delivery & Errands', rate: 100, location: 'Bus Station', phone: '+251924445566', available: true, bio: 'Fast package pickup, market errands, and city-wide Bedele delivery.' },
+          { id: 'w_3', ownerId: 'w_o3', name: 'Tola Dibaba', trade: 'Bajaj / Delivery Driver', rate: 100, location: 'Bus Station', phone: '+251924445566', available: true, bio: 'Fast package pickup, market errands, and city-wide Bedele delivery.' },
           { id: 'w_4', ownerId: 'w_o4', name: 'Hana Tesfaye', trade: 'Home Tutor', rate: 300, location: 'Kebele 01', phone: '+251926667788', available: true, bio: 'Experienced tutor for Grades 5–12 in Math, Physics, and English.' },
-          { id: 'w_5', ownerId: 'w_o5', name: 'Bekele Regassa', trade: 'Carpenter', rate: 500, location: 'Stadium Area', phone: '+251927778899', available: true, bio: 'Custom wooden doors, beds, shelves, and furniture repair.' }
+          { id: 'w_5', ownerId: 'w_o5', name: 'Bekele Regassa', trade: 'Carpenter', rate: 500, location: 'Stadium Area', phone: '+251927778899', available: true, bio: 'Custom wooden doors, beds, shelves, and furniture repair.' },
+          { id: 'w_6', ownerId: 'w_o6', name: 'Dawit Kebede', trade: 'Phone & TV Repair', rate: 250, location: 'Main Road', phone: '+251928889900', available: true, bio: 'Smartphone screen replacement, charging ports, and satellite/TV repair.' }
         ],
         orders: [],
         notifications: [
-          { id: 'n_1', title: 'Welcome to Buno Marketplace!', message: 'Browse Bedele merchants, order delivery, or call local workers directly.', createdAt: Date.now() }
+          { id: 'n_1', title: 'Welcome to Buno Marketplace!', message: 'Now supporting 18+ Bedele business categories and custom categories.', createdAt: Date.now() }
         ]
       };
 
@@ -1433,13 +1572,69 @@
         } catch (e) {}
       }
 
-      /* ==================== 3. HELPERS ==================== */
+      /* ==================== 3. HELPERS & CATEGORY TRANSLATION ==================== */
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      function getCategoryLabel(catKey) {
+        if (catKey === 'All') return (I18N[state.lang] || I18N.en).allCategories;
+        var found = MERCHANT_CATEGORIES.find(function (c) { return c.key === catKey; });
+        if (found) return found[state.lang] || found.en;
+        return catKey; // Custom category displays as typed
+      }
+
+      function getCategoryIcon(catKey) {
+        var found = MERCHANT_CATEGORIES.find(function (c) { return c.key === catKey; });
+        return found ? found.icon : '🏷️';
+      }
+
+      function getAllActiveCategories() {
+        var baseKeys = MERCHANT_CATEGORIES.filter(function (c) { return c.key !== 'Other / Custom Category'; }).map(function (c) { return c.key; });
+        var customSet = {};
+        state.merchants.forEach(function (m) {
+          if (m.category && baseKeys.indexOf(m.category) === -1) customSet[m.category] = true;
+        });
+        state.listings.forEach(function (l) {
+          if (l.category && baseKeys.indexOf(l.category) === -1) customSet[l.category] = true;
+        });
+        return baseKeys.concat(Object.keys(customSet));
+      }
+
+      function buildCategoryOptionsHTML(selectedKey) {
+        var customCategories = getAllActiveCategories().filter(function (k) {
+          return !MERCHANT_CATEGORIES.some(function (c) { return c.key === k; });
+        });
+        var html = '';
+        MERCHANT_CATEGORIES.forEach(function (c) {
+          if (c.key === 'Other / Custom Category') return;
+          var sel = selectedKey === c.key ? ' selected' : '';
+          html += '<option value="' + esc(c.key) + '"' + sel + '>' + esc(c.icon + ' ' + (c[state.lang] || c.en)) + '</option>';
+        });
+        customCategories.forEach(function (ck) {
+          var sel = selectedKey === ck ? ' selected' : '';
+          html += '<option value="' + esc(ck) + '"' + sel + '>🏷️ ' + esc(ck) + '</option>';
+        });
+        var otherObj = MERCHANT_CATEGORIES[MERCHANT_CATEGORIES.length - 1];
+        var selOther = selectedKey === 'Other / Custom Category' ? ' selected' : '';
+        html += '<option value="Other / Custom Category"' + selOther + '>' + esc(otherObj.icon + ' ' + (otherObj[state.lang] || otherObj.en)) + '</option>';
+        return html;
+      }
+
+      function buildTradeOptionsHTML(selectedTrade) {
+        var hasPreset = WORKER_TRADES.indexOf(selectedTrade) !== -1;
+        var html = WORKER_TRADES.map(function (t) {
+          var sel = (selectedTrade === t) ? ' selected' : '';
+          return '<option value="' + esc(t) + '"' + sel + '>' + esc(t) + '</option>';
+        }).join('');
+        if (selectedTrade && !hasPreset) {
+          html = '<option value="' + esc(selectedTrade) + '" selected>🏷️ ' + esc(selectedTrade) + '</option>' + html;
+        }
+        return html;
       }
 
       var toastTimer = null;
@@ -1471,7 +1666,7 @@
       }
 
       function closeAllModals() {
-        var modals = document.querySelectorAll('.modal-overlay');
+        var modals = document.querySelectorAll('.modal-backdrop');
         for (var i = 0; i < modals.length; i++) {
           modals[i].classList.remove('open');
         }
@@ -1483,7 +1678,7 @@
         if (el) el.classList.add('open');
       }
 
-      /* ==================== 4. CLOUD SYNC HELPERS (ASYNC NON-BLOCKING) ==================== */
+      /* ==================== 4. NON-BLOCKING ASYNC FIREBASE SYNC ==================== */
       function setCloudBadge(live) {
         var badge = document.getElementById('cloud-badge');
         var txt = document.getElementById('cloud-text');
@@ -1600,7 +1795,8 @@
             }
           }
         }
-        updateHeaderAuthUI();
+        populateAuthSelects();
+        renderAll();
       }
 
       function switchView(viewName) {
@@ -1623,7 +1819,7 @@
 
       /* ==================== 6. RENDERERS ==================== */
       function renderAll() {
-        renderCategories();
+        renderCategoryBar();
         renderMerchantsAndListings();
         renderWorkers();
         renderBadges();
@@ -1631,11 +1827,43 @@
         if (state.view === 'dashboard') renderDashboard();
       }
 
-      function renderCategories() {
+      function renderCategoryBar() {
         var bar = document.getElementById('category-bar');
-        bar.innerHTML = CATEGORIES.map(function (cat) {
-          var act = state.category === cat ? ' active' : '';
-          return '<button type="button" class="cat-pill' + act + '" data-action="select-cat" data-cat="' + esc(cat) + '">' + esc(cat) + '</button>';
+        var allCats = getAllActiveCategories();
+        // Show "All", selected category if not in top 7, plus popular & custom categories
+        var chips = ['All'].concat(allCats.slice(0, 7));
+        // Always include any custom categories in the quick bar
+        allCats.slice(7).forEach(function (k) {
+          if (!MERCHANT_CATEGORIES.some(function (c) { return c.key === k; })) {
+            chips.push(k);
+          }
+        });
+        if (state.category !== 'All' && chips.indexOf(state.category) === -1) {
+          chips.splice(1, 0, state.category);
+        }
+
+        bar.innerHTML = chips.map(function (catKey) {
+          var act = state.category === catKey ? ' active' : '';
+          var icon = catKey === 'All' ? '✨' : getCategoryIcon(catKey);
+          return '<button type="button" class="cat-pill' + act + '" data-action="select-cat" data-cat="' + esc(catKey) + '">' +
+            icon + ' ' + esc(getCategoryLabel(catKey)) +
+          '</button>';
+        }).join('');
+      }
+
+      function renderAllCategoriesModal() {
+        var grid = document.getElementById('all-categories-grid');
+        var allCats = ['All'].concat(getAllActiveCategories());
+        grid.innerHTML = allCats.map(function (catKey) {
+          var count = catKey === 'All'
+            ? state.merchants.length
+            : state.merchants.filter(function (m) { return m.category === catKey; }).length;
+          var act = state.category === catKey ? ' active' : '';
+          var icon = catKey === 'All' ? '✨' : getCategoryIcon(catKey);
+          return '<button type="button" class="cat-drawer-item' + act + '" data-action="select-cat-modal" data-cat="' + esc(catKey) + '">' +
+            '<span>' + icon + ' ' + esc(getCategoryLabel(catKey)) + '</span>' +
+            '<span class="cat-drawer-count">' + count + '</span>' +
+          '</button>';
         }).join('');
       }
 
@@ -1645,7 +1873,8 @@
 
         var merchants = state.merchants.filter(function (m) {
           var catOk = state.category === 'All' || m.category === state.category;
-          var qOk = !q || m.name.toLowerCase().indexOf(q) !== -1 || m.location.toLowerCase().indexOf(q) !== -1 || m.category.toLowerCase().indexOf(q) !== -1;
+          var catLabel = getCategoryLabel(m.category).toLowerCase();
+          var qOk = !q || m.name.toLowerCase().indexOf(q) !== -1 || m.location.toLowerCase().indexOf(q) !== -1 || (m.category || '').toLowerCase().indexOf(q) !== -1 || catLabel.indexOf(q) !== -1 || (m.description || '').toLowerCase().indexOf(q) !== -1;
           return catOk && qOk;
         });
 
@@ -1653,10 +1882,10 @@
         document.getElementById('merchants-grid').innerHTML = merchants.length ? merchants.map(function (m) {
           return '<div class="card">' +
             '<div class="card-top">' +
-              '<div class="emoji-box">' + esc(m.icon || '🏪') + '</div>' +
+              '<div class="emoji-box">' + esc(m.icon || getCategoryIcon(m.category)) + '</div>' +
               '<div style="flex:1;min-width:0;">' +
                 '<div class="card-title">' + esc(m.name) + '</div>' +
-                '<div class="card-meta">📍 ' + esc(m.location) + ' • ' + esc(m.category) + '</div>' +
+                '<div class="card-meta">📍 ' + esc(m.location) + ' • ' + esc(getCategoryLabel(m.category)) + '</div>' +
                 '<div class="card-desc">' + esc(m.description || '') + '</div>' +
               '</div>' +
             '</div>' +
@@ -1668,11 +1897,12 @@
               '</div>' +
             '</div>' +
           '</div>';
-        }).join('') : '<div class="panel" style="grid-column:1/-1;text-align:center;">No matching merchants found in Bedele.</div>';
+        }).join('') : '<div class="panel" style="grid-column:1/-1;text-align:center;">No merchants in this category yet. Register your business to be the first!</div>';
 
         var listings = state.listings.filter(function (l) {
           var catOk = state.category === 'All' || l.category === state.category;
-          var qOk = !q || l.title.toLowerCase().indexOf(q) !== -1 || l.merchantName.toLowerCase().indexOf(q) !== -1 || (l.description || '').toLowerCase().indexOf(q) !== -1;
+          var catLabel = getCategoryLabel(l.category).toLowerCase();
+          var qOk = !q || l.title.toLowerCase().indexOf(q) !== -1 || l.merchantName.toLowerCase().indexOf(q) !== -1 || (l.category || '').toLowerCase().indexOf(q) !== -1 || catLabel.indexOf(q) !== -1 || (l.description || '').toLowerCase().indexOf(q) !== -1;
           return catOk && qOk;
         });
 
@@ -1683,11 +1913,11 @@
         document.getElementById('listings-grid').innerHTML = listings.length ? listings.map(function (l) {
           return '<div class="card">' +
             '<div class="product-banner">' +
-              esc(l.emoji || '🛍️') +
+              esc(l.emoji || getCategoryIcon(l.category)) +
               '<span class="stock-badge ' + (l.available ? 'stock-in' : 'stock-out') + '">' + (l.available ? 'In Stock' : 'Sold Out') + '</span>' +
             '</div>' +
             '<div>' +
-              '<div class="card-meta" style="color:var(--terracotta);">' + esc(l.category) + '</div>' +
+              '<div class="card-meta" style="color:var(--terracotta);">' + esc(getCategoryLabel(l.category)) + '</div>' +
               '<div class="card-title">' + esc(l.title) + '</div>' +
               '<div class="card-desc">' + esc(l.description || '') + '</div>' +
               '<div class="card-meta" style="margin-top:6px;">🏪 ' + esc(l.merchantName) + '</div>' +
@@ -1703,13 +1933,13 @@
               '</div>' +
             '</div>' +
           '</div>';
-        }).join('') : '<div class="panel" style="grid-column:1/-1;text-align:center;">No products match your search.</div>';
+        }).join('') : '<div class="panel" style="grid-column:1/-1;text-align:center;">No products match your filter.</div>';
       }
 
       function renderWorkers() {
         var q = (document.getElementById('worker-search').value || '').trim().toLowerCase();
         var list = state.workers.filter(function (w) {
-          return !q || w.name.toLowerCase().indexOf(q) !== -1 || w.trade.toLowerCase().indexOf(q) !== -1 || w.location.toLowerCase().indexOf(q) !== -1;
+          return !q || w.name.toLowerCase().indexOf(q) !== -1 || w.trade.toLowerCase().indexOf(q) !== -1 || w.location.toLowerCase().indexOf(q) !== -1 || (w.bio || '').toLowerCase().indexOf(q) !== -1;
         });
 
         document.getElementById('workers-count').textContent = list.length + ' Workers';
@@ -1729,7 +1959,7 @@
               '<button type="button" class="btn btn-sm btn-outline" data-action="copy-phone" data-phone="' + esc(w.phone) + '">📋</button>' +
             '</div>' +
           '</div>';
-        }).join('') : '<div class="panel" style="grid-column:1/-1;text-align:center;">No service workers found.</div>';
+        }).join('') : '<div class="panel" style="grid-column:1/-1;text-align:center;">No service workers match your search.</div>';
       }
 
       function renderBadges() {
@@ -1825,7 +2055,7 @@
       function renderCustomerDash(root) {
         var myOrders = state.orders.filter(function (o) { return o.customerId === state.currentUser.id; });
         root.innerHTML = '<div class="panel" style="background:var(--espresso);color:#FFF;">' +
-            '<div class="card-meta" style="color:var(--amber);">CUSTOMER DASHBOARD</div>' +
+            '<div class="card-meta" style="color:var(--amber-bright);">CUSTOMER DASHBOARD</div>' +
             '<h2 style="margin:4px 0;">Welcome, ' + esc(state.currentUser.name) + '</h2>' +
             '<div class="card-meta" style="color:rgba(255,255,255,0.75);">' + esc(state.currentUser.phone || '') + ' • ' + esc(state.currentUser.address || 'Bedele City') + '</div>' +
           '</div>' +
@@ -1850,15 +2080,17 @@
         var myOrders = state.orders.filter(function (o) { return m && o.merchantId === m.id; });
 
         root.innerHTML = '<div class="panel" style="background:linear-gradient(135deg,var(--terracotta),var(--terracotta-dark));color:#FFF;">' +
-            '<div class="card-meta" style="color:var(--amber);">MERCHANT DASHBOARD</div>' +
+            '<div class="card-meta" style="color:var(--amber-bright);">MERCHANT DASHBOARD</div>' +
             '<h2 style="margin:4px 0;">' + esc(m.name) + '</h2>' +
-            '<div class="card-meta" style="color:rgba(255,255,255,0.85);">📍 ' + esc(m.location) + ' • 📞 ' + esc(m.phone) + '</div>' +
+            '<div class="card-meta" style="color:rgba(255,255,255,0.88);">🏷️ ' + esc(getCategoryLabel(m.category)) + ' • 📍 ' + esc(m.location) + '</div>' +
           '</div>' +
           '<div class="grid-cards">' +
             '<div class="panel">' +
               '<h3>🏪 Edit Business Profile</h3>' +
               '<form id="merchant-profile-form" data-merchant-id="' + esc(m.id) + '">' +
                 '<div class="form-group"><label class="form-label">Business Name</label><input id="mp-name" class="form-control" required value="' + esc(m.name) + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Business Category</label><select id="mp-cat" class="form-control">' + buildCategoryOptionsHTML(m.category) + '</select></div>' +
+                '<div id="mp-custom-wrap" class="form-group hidden"><label class="form-label">Custom Business Category *</label><input id="mp-custom-cat" class="form-control" placeholder="e.g., Veterinary Pharmacy, Goldsmith" /></div>' +
                 '<div class="form-group"><label class="form-label">Location in Bedele</label><input id="mp-loc" class="form-control" required value="' + esc(m.location) + '" /></div>' +
                 '<div class="form-group"><label class="form-label">Phone Number</label><input id="mp-phone" class="form-control" required value="' + esc(m.phone) + '" /></div>' +
                 '<button type="submit" class="btn btn-primary" style="width:100%;">Save Profile</button>' +
@@ -1867,11 +2099,10 @@
             '<div class="panel">' +
               '<h3>➕ Add New Product Listing</h3>' +
               '<form id="add-listing-form" data-merchant-id="' + esc(m.id) + '">' +
-                '<div class="form-group"><label class="form-label">Product Title</label><input id="nl-title" class="form-control" required placeholder="e.g., 1kg Buno Coffee" /></div>' +
+                '<div class="form-group"><label class="form-label">Product Title</label><input id="nl-title" class="form-control" required placeholder="e.g., 1kg Buno Coffee or Cement Bag" /></div>' +
                 '<div class="form-group"><label class="form-label">Price (ETB)</label><input id="nl-price" type="number" class="form-control" required placeholder="850" /></div>' +
-                '<div class="form-group"><label class="form-label">Category</label><select id="nl-cat" class="form-control">' +
-                  CATEGORIES.slice(1).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') +
-                '</select></div>' +
+                '<div class="form-group"><label class="form-label">Category</label><select id="nl-cat" class="form-control">' + buildCategoryOptionsHTML(m.category) + '</select></div>' +
+                '<div id="nl-custom-wrap" class="form-group hidden"><label class="form-label">Custom Category *</label><input id="nl-custom-cat" class="form-control" placeholder="Enter any custom category" /></div>' +
                 '<div class="form-group"><label class="form-label">Description</label><input id="nl-desc" class="form-control" placeholder="Short description" /></div>' +
                 '<button type="submit" class="btn btn-emerald" style="width:100%;">Publish Product</button>' +
               '</form>' +
@@ -1881,7 +2112,7 @@
             '<h3>🛍️ Your Products (' + myListings.length + ')</h3>' +
             myListings.map(function (l) {
               return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--cream);">' +
-                '<div><strong>' + esc(l.title) + '</strong><div class="card-meta">' + l.price + ' ETB</div></div>' +
+                '<div><strong>' + esc(l.title) + '</strong><div class="card-meta">' + l.price + ' ETB • ' + esc(getCategoryLabel(l.category)) + '</div></div>' +
                 '<div class="card-actions-flex">' +
                   '<button type="button" class="btn btn-sm ' + (l.available ? 'btn-emerald' : 'btn-outline') + '" data-action="toggle-listing" data-id="' + esc(l.id) + '">' + (l.available ? 'In Stock' : 'Sold Out') + '</button>' +
                   '<button type="button" class="btn btn-sm btn-danger" data-action="delete-listing" data-id="' + esc(l.id) + '">🗑️</button>' +
@@ -1907,14 +2138,15 @@
       function renderWorkerDash(root) {
         var w = state.workers.find(function (x) { return x.ownerId === state.currentUser.id; }) || state.workers[0];
         root.innerHTML = '<div class="panel" style="background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));color:#FFF;">' +
-            '<div class="card-meta" style="color:var(--amber);">SERVICE WORKER DASHBOARD</div>' +
+            '<div class="card-meta" style="color:var(--amber-bright);">SERVICE WORKER DASHBOARD</div>' +
             '<h2 style="margin:4px 0;">' + esc(w.name) + ' — ' + esc(w.trade) + '</h2>' +
-            '<div class="card-meta" style="color:rgba(255,255,255,0.85);">📞 ' + esc(w.phone) + ' • 📍 ' + esc(w.location) + '</div>' +
+            '<div class="card-meta" style="color:rgba(255,255,255,0.88);">📞 ' + esc(w.phone) + ' • 📍 ' + esc(w.location) + '</div>' +
           '</div>' +
           '<div class="panel">' +
             '<h3>🛠️ Update Your Service Profile</h3>' +
             '<form id="worker-profile-form" data-worker-id="' + esc(w.id) + '">' +
-              '<div class="form-group"><label class="form-label">Trade / Skill</label><input id="wp-trade" class="form-control" required value="' + esc(w.trade) + '" /></div>' +
+              '<div class="form-group"><label class="form-label">Trade / Skill</label><select id="wp-trade" class="form-control">' + buildTradeOptionsHTML(w.trade) + '</select></div>' +
+              '<div id="wp-custom-wrap" class="form-group hidden"><label class="form-label">Custom Service Trade *</label><input id="wp-custom-trade" class="form-control" placeholder="Enter your custom service" /></div>' +
               '<div class="form-group"><label class="form-label">Starting Rate (ETB)</label><input id="wp-rate" type="number" class="form-control" required value="' + esc(w.rate) + '" /></div>' +
               '<div class="form-group"><label class="form-label">Phone Number (Customers Call Directly)</label><input id="wp-phone" class="form-control" required value="' + esc(w.phone) + '" /></div>' +
               '<div class="form-group"><label class="form-label">Area in Bedele</label><input id="wp-loc" class="form-control" required value="' + esc(w.location) + '" /></div>' +
@@ -1948,7 +2180,7 @@
         } else if (state.adminTab === 'merchants') {
           bodyHtml = '<table><thead><tr><th>Business</th><th>Category</th><th>Location</th><th>Phone</th></tr></thead><tbody>' +
             state.merchants.map(function (m) {
-              return '<tr><td><strong>' + esc(m.name) + '</strong></td><td>' + esc(m.category) + '</td><td>' + esc(m.location) + '</td><td>' + esc(m.phone) + '</td></tr>';
+              return '<tr><td><strong>' + esc(m.name) + '</strong></td><td>' + esc(getCategoryLabel(m.category)) + '</td><td>' + esc(m.location) + '</td><td>' + esc(m.phone) + '</td></tr>';
             }).join('') + '</tbody></table>';
         } else if (state.adminTab === 'workers') {
           bodyHtml = '<table><thead><tr><th>Name</th><th>Trade</th><th>Rate</th><th>Phone</th></tr></thead><tbody>' +
@@ -1956,9 +2188,9 @@
               return '<tr><td><strong>' + esc(w.name) + '</strong></td><td>' + esc(w.trade) + '</td><td>' + w.rate + ' ETB</td><td>' + esc(w.phone) + '</td></tr>';
             }).join('') + '</tbody></table>';
         } else if (state.adminTab === 'listings') {
-          bodyHtml = '<table><thead><tr><th>Product</th><th>Merchant</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
+          bodyHtml = '<table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
             state.listings.map(function (l) {
-              return '<tr><td><strong>' + esc(l.title) + '</strong></td><td>' + esc(l.merchantName) + '</td><td>' + l.price + ' ETB</td>' +
+              return '<tr><td><strong>' + esc(l.title) + '</strong></td><td>' + esc(getCategoryLabel(l.category)) + '</td><td>' + l.price + ' ETB</td>' +
                 '<td><button type="button" class="btn btn-sm btn-danger" data-action="delete-listing" data-id="' + esc(l.id) + '">Delete</button></td></tr>';
             }).join('') + '</tbody></table>';
         } else {
@@ -1979,7 +2211,7 @@
               '<h3 style="margin:0;">🛡️ Admin Control Panel</h3>' +
               '<button type="button" class="btn btn-sm btn-danger" data-action="reset-demo">🔄 Reset Demo Data</button>' +
             '</div>' +
-            '<div class="cat-bar">' +
+            '<div class="cat-bar" style="margin-bottom:10px;">' +
               tabs.map(function (t) {
                 return '<button type="button" class="cat-pill' + (state.adminTab === t.id ? ' active' : '') + '" data-action="admin-tab" data-tab="' + t.id + '">' + t.label + '</button>';
               }).join('') +
@@ -1988,7 +2220,20 @@
           '</div>';
       }
 
-      /* ==================== 9. AUTH HELPERS ==================== */
+      /* ==================== 9. AUTH MODAL HELPERS ==================== */
+      function populateAuthSelects() {
+        var bizCat = document.getElementById('auth-biz-cat');
+        var workerTrade = document.getElementById('auth-worker-trade');
+        if (bizCat) bizCat.innerHTML = buildCategoryOptionsHTML(bizCat.value || 'Cafes, Coffee & Bakeries');
+        if (workerTrade) workerTrade.innerHTML = buildTradeOptionsHTML(workerTrade.value || 'Electrician');
+      }
+
+      function toggleAuthRoleFields() {
+        var role = document.getElementById('auth-role').value;
+        document.getElementById('auth-merchant-fields').classList.toggle('hidden', role !== 'merchant');
+        document.getElementById('auth-worker-fields').classList.toggle('hidden', role !== 'worker');
+      }
+
       function setAuthMode(mode, defaultRole) {
         state.authMode = mode;
         var isReg = mode === 'register';
@@ -1999,8 +2244,8 @@
         if (defaultRole) {
           document.getElementById('auth-role').value = defaultRole;
         }
-        var roleVal = document.getElementById('auth-role').value;
-        document.getElementById('auth-biz-group').classList.toggle('hidden', !(roleVal === 'merchant' || roleVal === 'worker'));
+        populateAuthSelects();
+        toggleAuthRoleFields();
       }
 
       function setCurrentUser(user) {
@@ -2014,8 +2259,7 @@
 
       /* ==================== 10. GLOBAL EVENT DELEGATION ==================== */
       document.addEventListener('click', function (e) {
-        // Close modal if clicking dark backdrop directly
-        if (e.target.classList && e.target.classList.contains('modal-overlay')) {
+        if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
           closeAllModals();
           return;
         }
@@ -2029,7 +2273,15 @@
           switchView(btn.getAttribute('data-view'));
         } else if (action === 'select-cat') {
           state.category = btn.getAttribute('data-cat');
-          renderCategories();
+          renderCategoryBar();
+          renderMerchantsAndListings();
+        } else if (action === 'open-categories') {
+          renderAllCategoriesModal();
+          openModal('modal-categories');
+        } else if (action === 'select-cat-modal') {
+          state.category = btn.getAttribute('data-cat');
+          closeAllModals();
+          renderCategoryBar();
           renderMerchantsAndListings();
         } else if (action === 'copy-phone') {
           copyText(btn.getAttribute('data-phone'));
@@ -2128,19 +2380,39 @@
       });
 
       document.addEventListener('change', function (e) {
-        if (e.target.id === 'lang-select') {
-          applyLanguage(e.target.value);
+        var t = e.target;
+        if (t.id === 'lang-select') {
+          applyLanguage(t.value);
           showToast('Language updated');
-        } else if (e.target.id === 'sort-select') {
+        } else if (t.id === 'sort-select') {
           renderMerchantsAndListings();
-        } else if (e.target.id === 'auth-role') {
-          var val = e.target.value;
-          document.getElementById('auth-biz-group').classList.toggle('hidden', !(val === 'merchant' || val === 'worker'));
-        } else if (e.target.getAttribute('data-action') === 'order-status') {
-          var oid = e.target.getAttribute('data-id');
+        } else if (t.id === 'auth-role') {
+          toggleAuthRoleFields();
+        } else if (t.id === 'auth-biz-cat') {
+          var isOther = t.value === 'Other / Custom Category';
+          document.getElementById('auth-biz-custom-wrap').classList.toggle('hidden', !isOther);
+          document.getElementById('auth-biz-custom').required = isOther;
+        } else if (t.id === 'auth-worker-trade') {
+          var isOtherW = t.value === 'Other / Custom Service';
+          document.getElementById('auth-worker-custom-wrap').classList.toggle('hidden', !isOtherW);
+          document.getElementById('auth-worker-custom').required = isOtherW;
+        } else if (t.id === 'mp-cat') {
+          var isOtherMP = t.value === 'Other / Custom Category';
+          document.getElementById('mp-custom-wrap').classList.toggle('hidden', !isOtherMP);
+          document.getElementById('mp-custom-cat').required = isOtherMP;
+        } else if (t.id === 'nl-cat') {
+          var isOtherNL = t.value === 'Other / Custom Category';
+          document.getElementById('nl-custom-wrap').classList.toggle('hidden', !isOtherNL);
+          document.getElementById('nl-custom-cat').required = isOtherNL;
+        } else if (t.id === 'wp-trade') {
+          var isOtherWP = t.value === 'Other / Custom Service';
+          document.getElementById('wp-custom-wrap').classList.toggle('hidden', !isOtherWP);
+          document.getElementById('wp-custom-trade').required = isOtherWP;
+        } else if (t.getAttribute('data-action') === 'order-status') {
+          var oid = t.getAttribute('data-id');
           var ord = state.orders.find(function (o) { return o.id === oid; });
           if (ord) {
-            ord.status = e.target.value;
+            ord.status = t.value;
             syncSet('orders', ord.id, ord);
             showToast('Order updated to ' + ord.status);
           }
@@ -2176,7 +2448,7 @@
             var role = document.getElementById('auth-role').value;
             var name = document.getElementById('auth-name').value.trim() || 'Bedele User';
             var phone = document.getElementById('auth-phone').value.trim() || '+251917000000';
-            var biz = document.getElementById('auth-biz').value.trim();
+
             var newUser = {
               id: 'u_' + Date.now(),
               name: name,
@@ -2184,37 +2456,45 @@
               phone: phone,
               role: role,
               status: 'active',
-              businessName: biz,
               address: 'Kebele 01, Bedele'
             };
             state.users.push(newUser);
             syncSet('users', newUser.id, newUser);
 
             if (role === 'merchant') {
+              var bizName = document.getElementById('auth-biz-name').value.trim() || (name + '\'s Shop');
+              var chosenCat = document.getElementById('auth-biz-cat').value;
+              if (chosenCat === 'Other / Custom Category') {
+                chosenCat = document.getElementById('auth-biz-custom').value.trim() || 'General Shop';
+              }
               var newM = {
                 id: 'm_' + Date.now(),
                 ownerId: newUser.id,
-                name: biz || (name + '\'s Shop'),
-                category: 'Groceries',
+                name: bizName,
+                category: chosenCat,
                 location: 'Kebele 01, Bedele',
                 phone: phone,
-                description: 'Local merchant in Bedele City.',
+                description: 'Local ' + chosenCat + ' business in Bedele City.',
                 open: true,
-                icon: '🏪'
+                icon: getCategoryIcon(chosenCat)
               };
               state.merchants.unshift(newM);
               syncSet('merchants', newM.id, newM);
             } else if (role === 'worker') {
+              var chosenTrade = document.getElementById('auth-worker-trade').value;
+              if (chosenTrade === 'Other / Custom Service') {
+                chosenTrade = document.getElementById('auth-worker-custom').value.trim() || 'Local Service';
+              }
               var newW = {
                 id: 'w_' + Date.now(),
                 ownerId: newUser.id,
                 name: name,
-                trade: biz || 'General Technician',
+                trade: chosenTrade,
                 rate: 300,
                 location: 'Kebele 01, Bedele',
                 phone: phone,
                 available: true,
-                bio: 'Available for local service across Bedele City.'
+                bio: 'Available for ' + chosenTrade + ' across Bedele City.'
               };
               state.workers.unshift(newW);
               syncSet('workers', newW.id, newW);
@@ -2223,7 +2503,7 @@
             setCurrentUser(newUser);
             closeAllModals();
             renderAll();
-            showToast('Account registered as ' + role.toUpperCase() + '!');
+            showToast('Registered as ' + role.toUpperCase() + '!');
             switchView('dashboard');
           }
         } else if (form.id === 'checkout-form') {
@@ -2272,7 +2552,13 @@
           var mid = form.getAttribute('data-merchant-id');
           var mObj = state.merchants.find(function (x) { return x.id === mid; });
           if (mObj) {
+            var mpCat = document.getElementById('mp-cat').value;
+            if (mpCat === 'Other / Custom Category') {
+              mpCat = document.getElementById('mp-custom-cat').value.trim() || mObj.category;
+            }
             mObj.name = document.getElementById('mp-name').value.trim();
+            mObj.category = mpCat;
+            mObj.icon = getCategoryIcon(mpCat);
             mObj.location = document.getElementById('mp-loc').value.trim();
             mObj.phone = document.getElementById('mp-phone').value.trim();
             syncSet('merchants', mObj.id, mObj);
@@ -2282,6 +2568,10 @@
         } else if (form.id === 'add-listing-form') {
           var mid2 = form.getAttribute('data-merchant-id');
           var mObj2 = state.merchants.find(function (x) { return x.id === mid2; }) || state.merchants[0];
+          var nlCat = document.getElementById('nl-cat').value;
+          if (nlCat === 'Other / Custom Category') {
+            nlCat = document.getElementById('nl-custom-cat').value.trim() || mObj2.category;
+          }
           var newL = {
             id: 'l_' + Date.now(),
             merchantId: mObj2.id,
@@ -2290,21 +2580,25 @@
             location: mObj2.location,
             title: document.getElementById('nl-title').value.trim(),
             price: Number(document.getElementById('nl-price').value),
-            category: document.getElementById('nl-cat').value,
+            category: nlCat,
             description: document.getElementById('nl-desc').value.trim(),
             available: true,
-            emoji: '🛍️'
+            emoji: getCategoryIcon(nlCat)
           };
           state.listings.unshift(newL);
           syncSet('listings', newL.id, newL);
           form.reset();
           renderAll();
-          showToast('Product published!');
+          showToast('Product published in "' + getCategoryLabel(nlCat) + '"!');
         } else if (form.id === 'worker-profile-form') {
           var wid = form.getAttribute('data-worker-id');
           var wObj = state.workers.find(function (x) { return x.id === wid; });
           if (wObj) {
-            wObj.trade = document.getElementById('wp-trade').value.trim();
+            var wpTrade = document.getElementById('wp-trade').value;
+            if (wpTrade === 'Other / Custom Service') {
+              wpTrade = document.getElementById('wp-custom-trade').value.trim() || wObj.trade;
+            }
+            wObj.trade = wpTrade;
             wObj.rate = Number(document.getElementById('wp-rate').value);
             wObj.phone = document.getElementById('wp-phone').value.trim();
             wObj.location = document.getElementById('wp-loc').value.trim();
@@ -2346,6 +2640,7 @@
       /* ==================== 12. BOOTSTRAP ==================== */
       document.addEventListener('DOMContentLoaded', function () {
         updateNetworkBadge();
+        populateAuthSelects();
         try {
           var savedUid = localStorage.getItem(SESSION_KEY);
           if (savedUid) {
@@ -2355,7 +2650,6 @@
         } catch (e) {}
 
         renderAll();
-        // Start Firebase asynchronously AFTER the UI is fully interactive
         setTimeout(initFirebaseAsync, 100);
       });
     })();
