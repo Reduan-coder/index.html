@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buno Marketplace — Bedele City, Ethiopia</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Latin + Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for clean UI & category icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            terracotta: '#D94F2A',
+            terracottaDark: '#B83D1D',
+            emeraldHighland: '#157A4B',
+            emeraldDark: '#0F5C38',
+            amberSun: '#F4A825',
+            espresso: '#1E1A18',
+            creamSurface: '#FFFDF9',
+            warmBg: '#FAF5EE',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background-color: #FAF5EE;
+      color: #1E1A18;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6C7B2;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-espresso text-white shadow-lg border-b border-amberSun/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Logo -->
+        <button onclick="switchView('marketplace')" class="flex items-center gap-2.5 text-left group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta to-amberSun flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-mug-hot text-white text-lg"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight leading-none block">
+              Buno<span class="text-amberSun">Market</span>
+            </span>
+            <span class="text-[11px] text-amberSun/90 font-medium tracking-wide block" data-i18n="cityTag">Bedele City, Oromia</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button onclick="switchView('marketplace')" id="nav-marketplace" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition hover:bg-white/10">
+            <i class="fa-solid fa-store mr-1.5 text-amberSun"></i><span data-i18n="navMarket">Marketplace</span>
+          </button>
+          <button onclick="switchView('workers')" id="nav-workers" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition hover:bg-white/10">
+            <i class="fa-solid fa-screwdriver-wrench mr-1.5 text-emeraldHighland"></i><span data-i18n="navWorkers">Service Workers</span>
+          </button>
+          <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition hover:bg-white/10">
+            <i class="fa-solid fa-gauge-high mr-1.5 text-terracotta"></i><span data-i18n="navDashboard">Dashboard</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls: Language, Notifications, Cart, Auth -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Trilingual Language Switcher -->
+          <div class="relative">
+            <select id="lang-switcher" onchange="setLanguage(this.value)" aria-label="Language"
+              class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl px-2.5 py-2 border border-white/15 focus:outline-none focus:ring-2 focus:ring-amberSun cursor-pointer">
+              <option value="en" class="text-espresso">EN</option>
+              <option value="am" class="text-espresso">አማርኛ</option>
+              <option value="om" class="text-espresso">Afaan Oromoo</option>
+            </select>
+          </div>
+
+          <!-- Notifications Bell -->
+          <button onclick="openNotificationsModal()" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition" title="Notifications">
+            <i class="fa-solid fa-bell text-sm sm:text-base"></i>
+            <span id="notif-badge" class="hidden absolute -top-1 -right-1 bg-terracotta text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-emeraldHighland hover:bg-emeraldDark transition flex items-center gap-1.5 shadow" title="Cart">
+            <i class="fa-solid fa-basket-shopping text-sm sm:text-base"></i>
+            <span id="cart-badge" class="bg-amberSun text-espresso text-xs font-extrabold px-1.5 py-0.5 rounded-lg">0</span>
+          </button>
+
+          <!-- Auth / User Menu Button -->
+          <button id="auth-header-btn" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-plus"></i>
+            <span class="hidden sm:inline" data-i18n="signInUp">Sign In / Join</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DEMO / ROLE QUICK BAR ==================== -->
+  <div class="bg-amberSun/15 border-b border-amberSun/30 py-2 px-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 font-bold text-espresso">
+          <i class="fa-solid fa-circle-user text-terracotta"></i>
+          <span id="active-user-label">Guest Visitor</span>
+        </span>
+        <span id="active-role-badge" class="px-2 py-0.5 rounded-full bg-espresso text-amberSun font-bold uppercase text-[10px]">Guest</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-espresso/70 font-medium hidden sm:inline" data-i18n="quickDemo">Quick Role Demo:</span>
+        <button onclick="quickSwitchRole('customer')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-terracotta hover:text-white text-espresso font-semibold border border-espresso/15 transition">Customer</button>
+        <button onclick="quickSwitchRole('merchant')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emeraldHighland hover:text-white text-espresso font-semibold border border-espresso/15 transition">Merchant</button>
+        <button onclick="quickSwitchRole('worker')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amberSun hover:text-espresso text-espresso font-semibold border border-espresso/15 transition">Worker</button>
+        <button onclick="quickSwitchRole('admin')" class="px-2.5 py-1 rounded-lg bg-espresso hover:bg-espresso/80 text-amberSun font-semibold transition">Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-6">
+
+    <!-- ===== VIEW 1: MARKETPLACE (HERO + SEARCH + PRODUCTS + MERCHANTS) ===== -->
+    <section id="view-marketplace" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-espresso via-[#2E241F] to-emeraldDark text-white p-6 sm:p-10 shadow-xl border border-amberSun/20">
+        <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-terracotta/25 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-56 h-56 rounded-full bg-amberSun/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberSun/20 border border-amberSun/40 text-amberSun text-xs font-bold">
+            <i class="fa-solid fa-location-dot"></i>
+            <span data-i18n="heroBadge">Bedele City • Buno Bedele Zone, Oromia</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
+            Shop Local Bedele Merchants, Order Delivery or Call Directly
+          </h1>
+          <p class="text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+            Discover coffee roasteries, fresh groceries, hotels, boutiques, electronics, and trusted local service workers across Bedele City. Pay with Telebirr, CBE Birr, or Cash on Delivery.
+          </p>
+
+          <!-- Prominent Registration CTAs -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="openAuthModal('register', 'merchant')" class="px-5 py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-store"></i>
+              <span data-i18n="ctaMerchant">Register as Merchant</span>
+            </button>
+            <button onclick="openAuthModal('register', 'worker')" class="px-5 py-3 rounded-2xl bg-emeraldHighland hover:bg-emeraldDark text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-helmet-safety"></i>
+              <span data-i18n="ctaWorker">Join as Service Worker</span>
+            </button>
+            <button onclick="openAuthModal('register', 'customer')" class="px-5 py-3 rounded-2xl bg-amberSun hover:bg-amber-400 text-espresso font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-user-check"></i>
+              <span data-i18n="ctaCustomer">Create Buyer Account</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-creamSurface rounded-2xl p-4 shadow-sm border border-espresso/10 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-espresso/40"></i>
+            <input id="search-input" type="text" oninput="renderMarketplace()"
+              placeholder="Search coffee, groceries, hotels, phones, or merchants in Bedele..."
+              data-i18n-placeholder="searchPlaceholder"
+              class="w-full pl-11 pr-4 py-3 rounded-xl bg-warmBg border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-terracotta text-sm font-medium" />
+          </div>
+          <select id="sort-select" onchange="renderMarketplace()" class="px-4 py-3 rounded-xl bg-warmBg border border-espresso/15 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta">
+            <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+            <option value="price-asc" data-i18n="sortLow">Price: Low to High</option>
+            <option value="price-desc" data-i18n="sortHigh">Price: High to Low</option>
+          </select>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Featured Bedele Merchants Strip -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-extrabold text-espresso flex items-center gap-2">
+            <i class="fa-solid fa-shop text-terracotta"></i>
+            <span data-i18n="featuredMerchants">Local Bedele Merchants</span>
+          </h2>
+          <span id="merchant-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emeraldHighland/15 text-emeraldHighland">0 Active</span>
+        </div>
+        <div id="merchants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Products & Listings Grid -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-extrabold text-espresso flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-emeraldHighland"></i>
+            <span data-i18n="browseListings">Products & Local Offers</span>
+          </h2>
+          <span id="listing-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-terracotta/15 text-terracotta">0 Items</span>
+        </div>
+        <div id="listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 2: INDEPENDENT SERVICE WORKERS DIRECTORY ===== -->
+    <section id="view-workers" class="hidden space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-emeraldHighland to-emeraldDark text-white p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider" data-i18n="workersBadge">Direct Local Hire</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="workersTitle">Bedele Independent Service Workers</h2>
+          <p class="text-sm text-white/85 max-w-xl" data-i18n="workersSubtitle">
+            Find trusted electricians, plumbers, carpenters, tailors, Bajaj riders, and technicians. Call them directly to arrange service—no middleman fees.
+          </p>
+        </div>
+        <button onclick="openAuthModal('register', 'worker')" class="shrink-0 px-5 py-3 rounded-2xl bg-amberSun hover:bg-amber-400 text-espresso font-extrabold text-sm shadow-md transition">
+          <i class="fa-solid fa-plus mr-1.5"></i><span data-i18n="ctaWorker">Join as Service Worker</span>
+        </button>
+      </div>
+
+      <!-- Worker Search -->
+      <div class="bg-creamSurface rounded-2xl p-4 shadow-sm border border-espresso/10 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-espresso/40"></i>
+          <input id="worker-search-input" type="text" oninput="renderWorkers()"
+            placeholder="Search electrician, plumber, Bajaj rider, tailor, Kebele 01..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-warmBg border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-emeraldHighland text-sm font-medium" />
+        </div>
+        <select id="worker-status-filter" onchange="renderWorkers()" class="px-4 py-3 rounded-xl bg-warmBg border border-espresso/15 text-sm font-semibold">
+          <option value="all">All Availability</option>
+          <option value="available">Available Now</option>
+        </select>
+      </div>
+
+      <div id="workers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ===== VIEW 3: ROLE-BASED DASHBOARDS ===== -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <div id="dashboard-container">
+        <!-- Dynamically rendered based on current user role (Customer, Merchant, Worker, Admin, or Guest prompt) -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-espresso text-white border-t border-white/15 px-2 py-2 flex items-center justify-around shadow-2xl">
+    <button onclick="switchView('marketplace')" class="flex flex-col items-center gap-0.5 text-xs font-semibold text-white/80 hover:text-amberSun p-1.5">
+      <i class="fa-solid fa-store text-lg"></i>
+      <span data-i18n="navMarket">Market</span>
+    </button>
+    <button onclick="switchView('workers')" class="flex flex-col items-center gap-0.5 text-xs font-semibold text-white/80 hover:text-amberSun p-1.5">
+      <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+      <span data-i18n="navWorkers">Workers</span>
+    </button>
+    <button onclick="openCartModal()" class="flex flex-col items-center gap-0.5 text-xs font-semibold text-white/80 hover:text-amberSun p-1.5 relative">
+      <i class="fa-solid fa-basket-shopping text-lg"></i>
+      <span data-i18n="navCart">Cart</span>
+    </button>
+    <button onclick="switchView('dashboard')" class="flex flex-col items-center gap-0.5 text-xs font-semibold text-white/80 hover:text-amberSun p-1.5">
+      <i class="fa-solid fa-gauge-high text-lg"></i>
+      <span data-i18n="navDashboard">Dashboard</span>
+    </button>
+  </nav>
+
+  <!-- ==================== AUTHENTICATION & REGISTRATION MODAL ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-creamSurface rounded-3xl max-w-md w-full p-6 shadow-2xl border border-espresso/10 relative my-auto">
+      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-warmBg hover:bg-espresso/10 flex items-center justify-center text-espresso">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex gap-2 mb-5 bg-warmBg p-1 rounded-2xl">
+        <button id="tab-login" onclick="setAuthMode('login')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition">Sign In</button>
+        <button id="tab-register" onclick="setAuthMode('register')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition">Register Account</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="register-fields" class="space-y-3.5 hidden">
+          <div>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">Select Your Role</label>
+            <select id="auth-role" onchange="toggleRoleExtraFields()" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm font-semibold">
+              <option value="customer">Customer / Buyer</option>
+              <option value="merchant">Merchant / Shop / Cafe / Hotel</option>
+              <option value="worker">Independent Service Worker</option>
+              <option value="admin">Administrator (Demo Access)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">Full Name</label>
+            <input id="auth-name" type="text" placeholder="e.g., Dawit Bekele" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">Phone Number (Ethiopia)</label>
+            <input id="auth-phone" type="tel" placeholder="+251 911 234 567" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+          </div>
+          <div id="auth-business-wrap" class="hidden">
+            <label class="block text-xs font-bold text-espresso/80 mb-1">Business Name (or Trade)</label>
+            <input id="auth-business" type="text" placeholder="e.g., Buno Coffee House / Electrician" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="you@bedele.et" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">Password</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-lg transition">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CART & CHECKOUT MODAL ==================== -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-creamSurface rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-espresso/10">
+      <div class="p-5 border-b border-espresso/10 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-basket-shopping text-emeraldHighland"></i>
+          <span data-i18n="cartTitle">Your Delivery Cart</span>
+        </h3>
+        <button onclick="closeModal('cart-modal')" class="w-9 h-9 rounded-full bg-warmBg hover:bg-espresso/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="p-5 overflow-y-auto space-y-3 flex-1">
+        <!-- Cart items rendered here -->
+      </div>
+
+      <form id="checkout-form" onsubmit="handleCheckout(event)" class="p-5 border-t border-espresso/10 bg-warmBg/70 space-y-3 rounded-b-3xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">Bedele Delivery Address</label>
+            <input id="checkout-address" type="text" required placeholder="e.g., Kebele 01, near Stadium" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">Your Phone Number</label>
+            <input id="checkout-phone" type="tel" required placeholder="+251 9XX XXX XXX" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">Payment Method (ETB)</label>
+          <select id="checkout-payment" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm font-semibold">
+            <option value="Telebirr">Telebirr (Mobile Money)</option>
+            <option value="CBE Birr">CBE Birr</option>
+            <option value="Bank Transfer">Bank Transfer (CBE / Awash / CoopBank)</option>
+            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-sm font-bold text-espresso/70">Total (+50 ETB Delivery):</span>
+          <span id="cart-total-display" class="text-xl font-extrabold text-terracotta">0 ETB</span>
+        </div>
+        <button type="submit" id="checkout-btn" class="w-full py-3 rounded-xl bg-emeraldHighland hover:bg-emeraldDark text-white font-extrabold text-sm shadow-lg transition">
+          Place Delivery Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICATIONS MODAL ==================== -->
+  <div id="notifications-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-creamSurface rounded-3xl max-w-md w-full max-h-[80vh] flex flex-col shadow-2xl border border-espresso/10">
+      <div class="p-5 border-b border-espresso/10 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-bell text-terracotta"></i>
+          <span>Notifications</span>
+        </h3>
+        <button onclick="closeModal('notifications-modal')" class="w-9 h-9 rounded-full bg-warmBg hover:bg-espresso/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="notifications-list" class="p-4 overflow-y-auto space-y-2.5 flex-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-24 md:bottom-6 right-4 z-50 bg-espresso text-white px-4 py-3 rounded-2xl shadow-2xl border border-amberSun/40 flex items-center gap-2.5 text-sm font-semibold max-w-sm">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-amberSun"></i>
+    <span id="toast-msg">Action completed</span>
+  </div>
+
+  <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== 1. FIREBASE INITIALIZATION ====================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'buno-marketplace-bedele';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : { apiKey: "demo-key", authDomain: "demo.firebaseapp.com", projectId: "demo-project" };
+
+    let app, auth, db;
+    let firebaseReady = false;
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      firebaseReady = true;
+    } catch (err) {
+      console.error("Firebase init error:", err);
+    }
+
+    // Helper for strict Rule 1 public collection paths
+    const pubCol = (name) => collection(db, 'artifacts', appId, 'public', 'data', name);
+    const pubDoc = (name, id) => doc(db, 'artifacts', appId, 'public', 'data', name, id);
+
+    // ==================== 2. TRILINGUAL DICTIONARY (EN / AM / OM) ====================
+    const i18n = {
+      en: {
+        cityTag: "Bedele City, Oromia",
+        navMarket: "Marketplace",
+        navWorkers: "Service Workers",
+        navDashboard: "Dashboard",
+        navCart: "Cart",
+        signInUp: "Sign In / Join",
+        quickDemo: "Quick Role Demo:",
+        heroBadge: "Bedele City • Buno Bedele Zone, Oromia",
+        heroTitle: "Shop Local Bedele Merchants, Order Delivery or Call Directly",
+        heroSubtitle: "Discover coffee roasteries, fresh groceries, hotels, boutiques, electronics, and trusted local service workers across Bedele City. Pay with Telebirr, CBE Birr, or Cash on Delivery.",
+        ctaMerchant: "Register as Merchant",
+        ctaWorker: "Join as Service Worker",
+        ctaCustomer: "Create Buyer Account",
+        searchPlaceholder: "Search coffee, groceries, hotels, phones, or merchants in Bedele...",
+        sortFeatured: "Sort: Featured",
+        sortLow: "Price: Low to High",
+        sortHigh: "Price: High to Low",
+        featuredMerchants: "Local Bedele Merchants",
+        browseListings: "Products & Local Offers",
+        workersBadge: "Direct Local Hire",
+        workersTitle: "Bedele Independent Service Workers",
+        workersSubtitle: "Find trusted electricians, plumbers, carpenters, tailors, Bajaj riders, and technicians. Call them directly to arrange service—no middleman fees.",
+        cartTitle: "Your Delivery Cart",
+        catAll: "All",
+        catShops: "Shops & Groceries",
+        catCafes: "Cafes & Food",
+        catHotels: "Hotels & Stays",
+        catBoutiques: "Boutiques",
+        catElectronics: "Electronics",
+      },
+      am: {
+        cityTag: "በደሌ ከተማ፣ ኦሮሚያ",
+        navMarket: "ገበያ",
+        navWorkers: "የአገልግሎት ባለሙያዎች",
+        navDashboard: "ዳሽቦርድ",
+        navCart: "ቅርጫት",
+        signInUp: "ይግቡ / ይመዝገቡ",
+        quickDemo: "ፈጣን ሙከራ:",
+        heroBadge: "በደሌ ከተማ • ቡኖ በደሌ ዞን፣ ኦሮሚያ",
+        heroTitle: "ከበደሌ ነጋዴዎች ይግዙ፣ በዴሊቨሪ ይዘዙ ወይም በቀጥታ ይደውሉ",
+        heroSubtitle: "የቡና ቤቶች፣ ግሮሰሪዎች፣ ሆቴሎች፣ ቡቲኮች፣ ኤሌክትሮኒክስ እና የታመኑ የበደሌ ባለሙያዎችን ያግኙ። በቴሌብር፣ CBE ብር ወይም በጥሬ ገንዘብ ይክፈሉ።",
+        ctaMerchant: "እንደ ነጋዴ ይመዝገቡ",
+        ctaWorker: "እንደ ባለሙያ ይቀላቀሉ",
+        ctaCustomer: "የገዢ መለያ ይፍጠሩ",
+        searchPlaceholder: "ቡና፣ ግሮሰሪ፣ ሆቴል፣ ስልክ ወይም ነጋዴ በበደሌ ይፈልጉ...",
+        sortFeatured: "ደርድር: ተወዳጅ",
+        sortLow: "ዋጋ: ከዝቅተኛ ወደ ከፍተኛ",
+        sortHigh: "ዋጋ: ከፍተኛ ወደ ዝቅተኛ",
+        featuredMerchants: "የበደሌ አካባቢ ነጋዴዎች",
+        browseListings: "ምርቶች እና ቅናሾች",
+        workersBadge: "ቀጥታ የባለሙያ ጥሪ",
+        workersTitle: "የበደሌ ነጻ የአገልግሎት ባለሙያዎች",
+        workersSubtitle: "የታመኑ ኤሌክትሪሻኖች፣ ቧንቧ ሰራተኞች፣ አናጢዎች፣ ልብስ ሰፊዎች እና የባጃጅ ሹፌሮችን በቀጥታ በስልክ ያግኙ።",
+        cartTitle: "የዴሊቨሪ ቅርጫትዎ",
+        catAll: "ሁሉም",
+        catShops: "ሱቆች እና ግሮሰሪ",
+        catCafes: "ካፌ እና ምግብ",
+        catHotels: "ሆቴሎች",
+        catBoutiques: "ቡቲኮች",
+        catElectronics: "ኤሌክትሮኒክስ",
+      },
+      om: {
+        cityTag: "Magaalaa Beddellee, Oromiyaa",
+        navMarket: "Gabaa",
+        navWorkers: "Ogeeyyii Tajaajilaa",
+        navDashboard: "Daashboordii",
+        navCart: "Kaartii",
+        signInUp: "Seeni / Galmaa'i",
+        quickDemo: "Yaalii Saffisaa:",
+        heroBadge: "Magaalaa Beddellee • Godina Bunnoo Beddellee, Oromiyaa",
+        heroTitle: "Daldaltoota Beddellee Irraa Bitaa, Geejjibaan Ajajaa Yookiin Kallattiin Bilbilaa",
+        heroSubtitle: "Mana bunaa, suuqiiwwan, hoteelota, buutiikii, elektirooniksii fi ogeeyyii amanamoo Beddellee argadhaa. Telebirr, CBE Birr yookiin yeroo geejjibaa kaffalaa.",
+        ctaMerchant: "Akka Daldalaatti Galmaa'i",
+        ctaWorker: "Akka Ogeessaatti Makami",
+        ctaCustomer: "Herrega Bitaa Bani",
+        searchPlaceholder: "Buna, suuqii, hoteela, bilbila yookiin daldalaa Beddellee barbaadi...",
+        sortFeatured: "Tartiiba: Filatamaa",
+        sortLow: "Gatii: Xiqqaa gara Guddaa",
+        sortHigh: "Gatii: Guddaa gara Xiqqaa",
+        featuredMerchants: "Daldaltoota Magaalaa Beddellee",
+        browseListings: "Oomishaalee fi Dhiyeessii",
+        workersBadge: "Quunnamtii Kallattii",
+        workersTitle: "Ogeeyyii Tajaajilaa Magaalaa Beddellee",
+        workersSubtitle: "Ogeeyyii elektirikii, ujummoo bishaanii, mukaa, hodhaa uffataa fi baajajii kallattiin bilbilaan quunnamaa.",
+        cartTitle: "Kaartii Geejjibaa Keessan",
+        catAll: "Hunda",
+        catShops: "Suuqii fi Nyaata",
+        catCafes: "Kaaffee fi Nyaata",
+        catHotels: "Hoteelota",
+        catBoutiques: "Buutiikii",
+        catElectronics: "Elektirooniksii",
+      }
+    };
+
+    // ==================== 3. APPLICATION STATE ====================
+    const state = {
+      lang: 'en',
+      view: 'marketplace',
+      selectedCategory: 'All',
+      firebaseUser: null,
+      currentUser: null, // { id, name, email, phone, role, status, businessName }
+      users: [],
+      merchants: [],
+      workers: [],
+      listings: [],
+      orders: [],
+      notifications: [],
+      cart: [],
+      adminTab: 'users',
+      authMode: 'login',
+      seeded: false,
+    };
+
+    // ==================== 4. REALISTIC BEDELE SEED DATA ====================
+    const SEED_MERCHANTS = [
+      { id: 'm_buno_coffee', ownerId: 'demo_merchant', name: 'Buno Coffee & Roastery', category: 'Cafes & Food', location: 'Kebele 01, Main Road', phone: '+251917112233', description: 'Freshly roasted Buno highland Arabica coffee, macchiato, and traditional pastries.', open: true, verified: true, icon: '☕' },
+      { id: 'm_highland_hotel', ownerId: 'demo_merchant', name: 'Bedele Highland Hotel', category: 'Hotels & Stays', location: 'Stadium Area', phone: '+251917223344', description: 'Comfortable rooms, traditional Oromo & Ethiopian cuisine, and conference hall.', open: true, verified: true, icon: '🏨' },
+      { id: 'm_sor_mart', ownerId: 'demo_merchant', name: 'Sor Valley Fresh Mart', category: 'Shops & Groceries', location: 'Bus Station', phone: '+251917334455', description: 'Daily fresh vegetables, teff flour, cooking oil, honey, and household essentials.', open: true, verified: true, icon: '🛒' },
+      { id: 'm_abba_gadaa', ownerId: 'demo_merchant', name: 'Abba Gadaa Fashion Boutique', category: 'Boutiques', location: 'Main Road', phone: '+251917445566', description: 'Modern Ethiopian attire, cultural Habesha & Oromo outfits, and quality shoes.', open: true, verified: true, icon: '👗' },
+      { id: 'm_bedele_tech', ownerId: 'demo_merchant', name: 'Bedele Tech & Solar', category: 'Electronics', location: 'Kebele 01', phone: '+251917556677', description: 'Smartphones, solar home kits, power banks, and accessories with warranty.', open: true, verified: true, icon: '📱' },
+      { id: 'm_tena_pharmacy', ownerId: 'demo_merchant', name: 'Tena Pharmacy & Care', category: 'Shops & Groceries', location: 'Hospital Road', phone: '+251917667788', description: 'Trusted pharmacy, baby care products, vitamins, and health essentials.', open: true, verified: true, icon: '💊' },
+    ];
+
+    const SEED_LISTINGS = [
+      { id: 'l_1', merchantId: 'm_buno_coffee', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', location: 'Kebele 01, Main Road', title: '1kg Roasted Buno Highland Coffee', category: 'Cafes & Food', price: 850, available: true, emoji: '☕', description: 'Single-origin organic Arabica beans roasted fresh in Bedele.' },
+      { id: 'l_2', merchantId: 'm_buno_coffee', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', location: 'Kebele 01, Main Road', title: 'Breakfast Combo (Chechebsa + Coffee)', category: 'Cafes & Food', price: 280, available: true, emoji: '🥞', description: 'Warm spiced chechebsa with pure Buno honey and macchiato.' },
+      { id: 'l_3', merchantId: 'm_highland_hotel', merchantName: 'Bedele Highland Hotel', merchantPhone: '+251917223344', location: 'Stadium Area', title: 'Deluxe Double Room (1 Night)', category: 'Hotels & Stays', price: 2400, available: true, emoji: '🛏️', description: 'Hot shower, Wi-Fi, and complimentary breakfast included.' },
+      { id: 'l_4', merchantId: 'm_sor_mart', merchantName: 'Sor Valley Fresh Mart', merchantPhone: '+251917334455', location: 'Bus Station', title: 'Pure Buno Forest Honey (1kg Jar)', category: 'Shops & Groceries', price: 950, available: true, emoji: '🍯', description: 'Unfiltered natural forest honey harvested in Buno Bedele.' },
+      { id: 'l_5', merchantId: 'm_sor_mart', merchantName: 'Sor Valley Fresh Mart', merchantPhone: '+251917334455', location: 'Bus Station', title: 'Family Grocery Basket (Oil, Sugar, Pasta)', category: 'Shops & Groceries', price: 1650, available: true, emoji: '🧺', description: 'Essential weekly household pack with fast Bedele delivery.' },
+      { id: 'l_6', merchantId: 'm_abba_gadaa', merchantName: 'Abba Gadaa Fashion Boutique', merchantPhone: '+251917445566', location: 'Main Road', title: 'Handwoven Traditional Scarf (Netela)', category: 'Boutiques', price: 1350, available: true, emoji: '🧣', description: 'Soft cotton handwoven traditional shawl with colorful border.' },
+      { id: 'l_7', merchantId: 'm_bedele_tech', merchantName: 'Bedele Tech & Solar', merchantPhone: '+251917556677', location: 'Kebele 01', title: 'Solar Home Lighting Kit (3 Bulbs + USB)', category: 'Electronics', price: 3200, available: true, emoji: '☀️', description: 'Reliable solar panel with battery and phone charging port.' },
+      { id: 'l_8', merchantId: 'm_tena_pharmacy', merchantName: 'Tena Pharmacy & Care', merchantPhone: '+251917667788', location: 'Hospital Road', title: 'First Aid & Family Care Kit', category: 'Shops & Groceries', price: 720, available: true, emoji: '🩹', description: 'Complete home first aid essentials and antiseptic supplies.' },
+    ];
+
+    const SEED_WORKERS = [
+      { id: 'w_1', ownerId: 'demo_worker', name: 'Gemechu Tadesse', trade: 'Electrician', rate: 400, location: 'Kebele 01', phone: '+251921112233', available: true, verified: true, bio: 'Residential wiring, breaker repair, and solar inverter installation across Bedele.' },
+      { id: 'w_2', ownerId: 'w_owner_2', name: 'Chaltu Merga', trade: 'Tailor & Dressmaker', rate: 350, location: 'Main Road', phone: '+251922223344', available: true, verified: true, bio: 'Custom traditional Oromo/Habesha attire, school uniforms, and quick alterations.' },
+      { id: 'w_3', ownerId: 'w_owner_3', name: 'Birhanu Alemu', trade: 'Plumber', rate: 450, location: 'Hospital Road', phone: '+251923334455', available: true, verified: true, bio: 'Pipe leak repair, water tank setup, and bathroom fittings with same-day service.' },
+      { id: 'w_4', ownerId: 'w_owner_4', name: 'Tola Dibaba', trade: 'Bajaj & Motorbike Delivery', rate: 100, location: 'Bus Station', phone: '+251924445566', available: true, verified: true, bio: 'Fast package pickup, market errands, and city-wide Bedele delivery.' },
+      { id: 'w_5', ownerId: 'w_owner_5', name: 'Kiros Gebre', trade: 'Carpenter', rate: 500, location: 'Stadium Area', phone: '+251925556677', available: true, verified: false, bio: 'Custom wooden doors, beds, shelves, and furniture repair.' },
+      { id: 'w_6', ownerId: 'w_owner_6', name: 'Hana Tesfaye', trade: 'Home Tutor (Math & English)', rate: 300, location: 'Kebele 01', phone: '+251926667788', available: true, verified: true, bio: 'Experienced tutor for Grades 5–12 in Mathematics, Physics, and English.' },
+    ];
+
+    // ==================== 5. INITIALIZE AUTH & REALTIME LISTENERS ====================
+    async function bootApp() {
+      if (!firebaseReady) {
+        loadFallbackLocal();
+        return;
+      }
+
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error("Auth error:", err);
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) return;
+        state.firebaseUser = user;
+        attachListeners();
+      });
+    }
+
+    function loadFallbackLocal() {
+      state.merchants = [...SEED_MERCHANTS];
+      state.listings = [...SEED_LISTINGS];
+      state.workers = [...SEED_WORKERS];
+      renderAll();
+    }
+
+    function attachListeners() {
+      if (!state.firebaseUser) return;
+
+      onSnapshot(pubCol('merchants'), (snap) => {
+        state.merchants = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (state.merchants.length === 0 && !state.seeded) seedDatabase();
+        renderAll();
+      }, (err) => console.error("Merchants listener error:", err));
+
+      onSnapshot(pubCol('listings'), (snap) => {
+        state.listings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error("Listings listener error:", err));
+
+      onSnapshot(pubCol('workers'), (snap) => {
+        state.workers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error("Workers listener error:", err));
+
+      onSnapshot(pubCol('users'), (snap) => {
+        state.users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderDashboard();
+      }, (err) => console.error("Users listener error:", err));
+
+      onSnapshot(pubCol('orders'), (snap) => {
+        state.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderDashboard();
+      }, (err) => console.error("Orders listener error:", err));
+
+      onSnapshot(pubCol('notifications'), (snap) => {
+        state.notifications = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderNotificationsBadge();
+      }, (err) => console.error("Notifications listener error:", err));
+    }
+
+    async function seedDatabase() {
+      if (!state.firebaseUser || state.seeded) return;
+      state.seeded = true;
+      try {
+        for (const m of SEED_MERCHANTS) await setDoc(pubDoc('merchants', m.id), m);
+        for (const l of SEED_LISTINGS) await setDoc(pubDoc('listings', l.id), l);
+        for (const w of SEED_WORKERS) await setDoc(pubDoc('workers', w.id), w);
+        // Seed demo users
+        const demoUsers = [
+          { id: 'demo_customer', name: 'Abebe Bikila', email: 'customer@bedele.et', phone: '+251911000111', role: 'customer', status: 'active', address: 'Kebele 01, Main Road' },
+          { id: 'demo_merchant', name: 'Buno Coffee Owner', email: 'merchant@bedele.et', phone: '+251917112233', role: 'merchant', status: 'active', businessName: 'Buno Coffee & Roastery' },
+          { id: 'demo_worker', name: 'Gemechu Tadesse', email: 'worker@bedele.et', phone: '+251921112233', role: 'worker', status: 'active', businessName: 'Electrician' },
+          { id: 'demo_admin', name: 'Bedele Admin', email: 'admin@bedele.et', phone: '+251917000000', role: 'admin', status: 'active' },
+        ];
+        for (const u of demoUsers) await setDoc(pubDoc('users', u.id), u);
+      } catch (err) {
+        console.error("Seeding error:", err);
+      }
+    }
+
+    // ==================== 6. UI HELPERS & NAVIGATION ====================
+    window.switchView = function(viewName) {
+      state.view = viewName;
+      ['marketplace', 'workers', 'dashboard'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'workers') renderWorkers();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setLanguage = function(lang) {
+      state.lang = lang;
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+      renderCategoryPills();
+      showToast(`Language switched to ${lang === 'en' ? 'English' : lang === 'am' ? 'አማርኛ' : 'Afaan Oromoo'}`);
+    };
+
+    window.showToast = function(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-msg').textContent = msg;
+      icon.className = isError ? 'fa-solid fa-circle-exclamation text-terracotta' : 'fa-solid fa-circle-check text-amberSun';
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    };
+
+    window.copyPhone = function(phone) {
+      const ta = document.createElement('textarea');
+      ta.value = phone;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Phone copied: ${phone}`);
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    // ==================== 7. AUTHENTICATION & QUICK ROLE DEMO ====================
+    window.openAuthModal = function(mode = 'login', defaultRole = 'customer') {
+      state.authMode = mode;
+      document.getElementById('auth-modal').classList.remove('hidden');
+      setAuthMode(mode);
+      if (mode === 'register') {
+        document.getElementById('auth-role').value = defaultRole;
+        toggleRoleExtraFields();
+      }
+    };
+
+    window.setAuthMode = function(mode) {
+      state.authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('register-fields').classList.toggle('hidden', !isReg);
+      document.getElementById('tab-login').className = `flex-1 py-2.5 rounded-xl text-sm font-bold transition ${!isReg ? 'bg-espresso text-white shadow' : 'text-espresso/70'}`;
+      document.getElementById('tab-register').className = `flex-1 py-2.5 rounded-xl text-sm font-bold transition ${isReg ? 'bg-terracotta text-white shadow' : 'text-espresso/70'}`;
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Create Account' : 'Sign In';
+    };
+
+    window.toggleRoleExtraFields = function() {
+      const role = document.getElementById('auth-role').value;
+      document.getElementById('auth-business-wrap').classList.toggle('hidden', !(role === 'merchant' || role === 'worker'));
+    };
+
+    window.handleAuthSubmit = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      if (state.authMode === 'login') {
+        const found = state.users.find(u => u.email?.toLowerCase() === email);
+        if (found) {
+          if (found.status === 'suspended') {
+            showToast('Account is suspended. Contact Admin.', true);
+            return;
+          }
+          setCurrentUser(found);
+          closeModal('auth-modal');
+          showToast(`Welcome back, ${found.name}!`);
+          switchView('dashboard');
+        } else {
+          showToast('Account not found. Please register or use Quick Role Demo.', true);
+        }
+      } else {
+        const name = document.getElementById('auth-name').value.trim() || 'Bedele User';
+        const phone = document.getElementById('auth-phone').value.trim() || '+251917000000';
+        const role = document.getElementById('auth-role').value;
+        const businessName = document.getElementById('auth-business').value.trim();
+        const newId = 'u_' + Date.now();
+        const newUser = { id: newId, name, email, phone, role, status: 'active', businessName, address: 'Kebele 01, Bedele', createdAt: Date.now() };
+
+        if (state.firebaseUser) {
+          await setDoc(pubDoc('users', newId), newUser);
+          if (role === 'merchant') {
+            const mId = 'm_' + Date.now();
+            await setDoc(pubDoc('merchants', mId), {
+              id: mId, ownerId: newId, name: businessName || `${name}'s Shop`, category: 'Shops & Groceries',
+              location: 'Kebele 01, Bedele', phone, description: 'New local merchant in Bedele City.', open: true, verified: false, icon: '🏪'
+            });
+          } else if (role === 'worker') {
+            const wId = 'w_' + Date.now();
+            await setDoc(pubDoc('workers', wId), {
+              id: wId, ownerId: newId, name, trade: businessName || 'General Technician', rate: 300,
+              location: 'Kebele 01, Bedele', phone, available: true, verified: false, bio: 'Ready to serve customers across Bedele City.'
+            });
+          }
+        }
+        setCurrentUser(newUser);
+        closeModal('auth-modal');
+        showToast(`Registered as ${role.toUpperCase()}!`);
+        switchView('dashboard');
+      }
+    };
+
+    window.quickSwitchRole = function(role) {
+      const demoMap = {
+        customer: { id: 'demo_customer', name: 'Abebe Bikila', email: 'customer@bedele.et', phone: '+251911000111', role: 'customer', status: 'active', address: 'Kebele 01, Main Road' },
+        merchant: { id: 'demo_merchant', name: 'Buno Coffee Owner', email: 'merchant@bedele.et', phone: '+251917112233', role: 'merchant', status: 'active', businessName: 'Buno Coffee & Roastery' },
+        worker: { id: 'demo_worker', name: 'Gemechu Tadesse', email: 'worker@bedele.et', phone: '+251921112233', role: 'worker', status: 'active', businessName: 'Electrician' },
+        admin: { id: 'demo_admin', name: 'Bedele Admin', email: 'admin@bedele.et', phone: '+251917000000', role: 'admin', status: 'active' },
+      };
+      setCurrentUser(demoMap[role]);
+      showToast(`Switched to ${role.toUpperCase()} demo account`);
+      switchView('dashboard');
+    };
+
+    function setCurrentUser(user) {
+      state.currentUser = user;
+      document.getElementById('active-user-label').textContent = user ? user.name : 'Guest Visitor';
+      document.getElementById('active-role-badge').textContent = user ? user.role : 'Guest';
+      const btn = document.getElementById('auth-header-btn');
+      if (user) {
+        btn.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">Sign Out</span>`;
+        btn.onclick = () => {
+          setCurrentUser(null);
+          showToast('Signed out');
+          switchView('marketplace');
+        };
+      } else {
+        btn.innerHTML = `<i class="fa-solid fa-user-plus"></i><span class="hidden sm:inline">${i18n[state.lang].signInUp}</span>`;
+        btn.onclick = () => openAuthModal('login');
+      }
+      renderNotificationsBadge();
+      renderDashboard();
+    }
+
+    // ==================== 8. MARKETPLACE RENDERING ====================
+    function renderAll() {
+      renderCategoryPills();
+      renderMarketplace();
+      renderWorkers();
+      renderDashboard();
+      renderNotificationsBadge();
+    }
+
+    function renderCategoryPills() {
+      const dict = i18n[state.lang];
+      const cats = [
+        { key: 'All', label: dict.catAll, icon: 'fa-border-all' },
+        { key: 'Shops & Groceries', label: dict.catShops, icon: 'fa-basket-shopping' },
+        { key: 'Cafes & Food', label: dict.catCafes, icon: 'fa-mug-hot' },
+        { key: 'Hotels & Stays', label: dict.catHotels, icon: 'fa-bed' },
+        { key: 'Boutiques', label: dict.catBoutiques, icon: 'fa-shirt' },
+        { key: 'Electronics', label: dict.catElectronics, icon: 'fa-mobile-screen' },
+      ];
+      document.getElementById('category-pills').innerHTML = cats.map(c => `
+        <button onclick="selectCategory('${c.key}')"
+          class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
+            state.selectedCategory === c.key
+              ? 'bg-terracotta text-white border-terracotta shadow'
+              : 'bg-warmBg text-espresso/80 border-espresso/10 hover:border-terracotta/50'
+          }">
+          <i class="fa-solid ${c.icon}"></i>
+          <span>${c.label}</span>
+        </button>
+      `).join('');
+    }
+
+    window.selectCategory = function(cat) {
+      state.selectedCategory = cat;
+      renderCategoryPills();
+      renderMarketplace();
+    };
+
+    window.renderMarketplace = function() {
+      const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+      const sort = document.getElementById('sort-select')?.value || 'featured';
+
+      // Filter Merchants
+      const filteredMerchants = state.merchants.filter(m => {
+        const matchCat = state.selectedCategory === 'All' || m.category === state.selectedCategory;
+        const matchQ = !q || m.name.toLowerCase().includes(q) || m.location.toLowerCase().includes(q) || m.category.toLowerCase().includes(q);
+        return matchCat && matchQ && m.status !== 'suspended';
+      });
+
+      document.getElementById('merchant-count-badge').textContent = `${filteredMerchants.length} Active`;
+      document.getElementById('merchants-grid').innerHTML = filteredMerchants.length ? filteredMerchants.map(m => `
+        <div class="bg-creamSurface rounded-2xl p-4 shadow-sm border border-espresso/10 hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amberSun/20 flex items-center justify-center text-2xl shrink-0">${m.icon || '🏪'}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <h3 class="font-extrabold text-sm sm:text-base text-espresso truncate">${m.name}</h3>
+                ${m.verified ? '<i class="fa-solid fa-circle-check text-emeraldHighland text-xs" title="Verified Bedele Merchant"></i>' : ''}
+              </div>
+              <p class="text-xs text-espresso/60 font-medium"><i class="fa-solid fa-location-dot text-terracotta mr-1"></i>${m.location}</p>
+              <p class="text-xs text-espresso/75 mt-1 line-clamp-2">${m.description || ''}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-espresso/10 gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${m.open ? 'bg-emeraldHighland/15 text-emeraldHighland' : 'bg-espresso/10 text-espresso/60'}">
+              ${m.open ? 'Open Now' : 'Closed'}
+            </span>
+            <div class="flex items-center gap-1.5">
+              <a href="tel:${m.phone}" class="px-3 py-1.5 rounded-xl bg-espresso text-white text-xs font-bold hover:bg-terracotta transition flex items-center gap-1">
+                <i class="fa-solid fa-phone"></i> Call
+              </a>
+              <button onclick="copyPhone('${m.phone}')" class="p-1.5 rounded-xl bg-warmBg hover:bg-amberSun/30 text-espresso text-xs" title="Copy phone">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('') : `<p class="text-sm text-espresso/60 col-span-full py-4 text-center">No matching merchants found in Bedele.</p>`;
+
+      // Filter Listings
+      let filteredListings = state.listings.filter(l => {
+        const matchCat = state.selectedCategory === 'All' || l.category === state.selectedCategory;
+        const matchQ = !q || l.title.toLowerCase().includes(q) || l.merchantName.toLowerCase().includes(q) || (l.description || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sort === 'price-asc') filteredListings.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') filteredListings.sort((a, b) => b.price - a.price);
+
+      document.getElementById('listing-count-badge').textContent = `${filteredListings.length} Items`;
+      document.getElementById('listings-grid').innerHTML = filteredListings.length ? filteredListings.map(l => `
+        <div class="bg-creamSurface rounded-2xl p-4 shadow-sm border border-espresso/10 hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div>
+            <div class="h-28 rounded-xl bg-gradient-to-br from-warmBg to-amberSun/15 flex items-center justify-center text-5xl relative mb-3">
+              ${l.emoji || '🛍️'}
+              <span class="absolute top-2 right-2 text-[10px] font-extrabold px-2 py-0.5 rounded-full ${l.available ? 'bg-emeraldHighland text-white' : 'bg-espresso/50 text-white'}">
+                ${l.available ? 'In Stock' : 'Sold Out'}
+              </span>
+            </div>
+            <span class="text-[11px] font-bold text-terracotta uppercase tracking-wide">${l.category}</span>
+            <h3 class="font-extrabold text-sm sm:text-base text-espresso leading-snug mt-0.5">${l.title}</h3>
+            <p class="text-xs text-espresso/65 mt-1 line-clamp-2">${l.description || ''}</p>
+            <div class="mt-2 text-xs text-espresso/70 flex items-center gap-1">
+              <i class="fa-solid fa-store text-emeraldHighland"></i>
+              <span class="font-semibold truncate">${l.merchantName}</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-espresso/10 space-y-2.5">
+            <div class="flex items-baseline justify-between">
+              <span class="text-lg font-extrabold text-espresso">${Number(l.price).toLocaleString()} <span class="text-xs font-bold text-terracotta">ETB</span></span>
+              <span class="text-[11px] text-espresso/50">${l.location || 'Bedele'}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="addToCart('${l.id}')" ${!l.available ? 'disabled' : ''}
+                class="py-2 px-2.5 rounded-xl bg-emeraldHighland hover:bg-emeraldDark disabled:opacity-40 text-white text-xs font-bold transition flex items-center justify-center gap-1">
+                <i class="fa-solid fa-cart-plus"></i> Delivery
+              </button>
+              <a href="tel:${l.merchantPhone}" class="py-2 px-2.5 rounded-xl bg-amberSun/25 hover:bg-amberSun text-espresso text-xs font-bold transition flex items-center justify-center gap-1">
+                <i class="fa-solid fa-phone"></i> Call Seller
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('') : `<p class="text-sm text-espresso/60 col-span-full py-8 text-center">No products match your search.</p>`;
+    };
+
+    // ==================== 9. SERVICE WORKERS DIRECTORY ====================
+    window.renderWorkers = function() {
+      const q = (document.getElementById('worker-search-input')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('worker-status-filter')?.value || 'all';
+
+      const list = state.workers.filter(w => {
+        const matchQ = !q || w.name.toLowerCase().includes(q) || w.trade.toLowerCase().includes(q) || w.location.toLowerCase().includes(q);
+        const matchStatus = statusFilter === 'all' || w.available;
+        return matchQ && matchStatus;
+      });
+
+      document.getElementById('workers-grid').innerHTML = list.length ? list.map(w => `
+        <div class="bg-creamSurface rounded-2xl p-5 shadow-sm border border-espresso/10 hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emeraldHighland/15 text-emeraldHighland flex items-center justify-center font-extrabold text-lg">
+                  ${w.name.charAt(0)}
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base text-espresso flex items-center gap-1.5">
+                    ${w.name}
+                    ${w.verified ? '<i class="fa-solid fa-circle-check text-emeraldHighland text-xs"></i>' : ''}
+                  </h3>
+                  <span class="text-xs font-bold text-terracotta">${w.trade}</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${w.available ? 'bg-emeraldHighland/15 text-emeraldHighland' : 'bg-espresso/10 text-espresso/60'}">
+                ${w.available ? 'Available' : 'Busy'}
+              </span>
+            </div>
+            <p class="text-xs text-espresso/75 leading-relaxed">${w.bio || ''}</p>
+            <div class="flex items-center justify-between text-xs pt-1">
+              <span class="text-espresso/70"><i class="fa-solid fa-location-dot text-terracotta mr-1"></i>${w.location}</span>
+              <span class="font-extrabold text-espresso">From ${Number(w.rate).toLocaleString()} ETB</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-3 border-t border-espresso/10">
+            <a href="tel:${w.phone}" class="flex-1 py-2.5 rounded-xl bg-emeraldHighland hover:bg-emeraldDark text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5 shadow">
+              <i class="fa-solid fa-phone-volume"></i> Call Worker (${w.phone})
+            </a>
+            <button onclick="copyPhone('${w.phone}')" class="p-2.5 rounded-xl bg-warmBg hover:bg-amberSun/30 text-espresso text-xs" title="Copy phone">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+      `).join('') : `<p class="text-sm text-espresso/60 col-span-full py-8 text-center">No service workers found.</p>`;
+    };
+
+    // ==================== 10. CART, CHECKOUT & NOTIFICATIONS ====================
+    window.addToCart = function(listingId) {
+      const item = state.listings.find(l => l.id === listingId);
+      if (!item) return;
+      const existing = state.cart.find(c => c.id === listingId);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...item, qty: 1 });
+      updateCartBadge();
+      showToast(`Added "${item.title}" to cart`);
+    };
+
+    function updateCartBadge() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-badge').textContent = count;
+    }
+
+    window.openCartModal = function() {
+      document.getElementById('cart-modal').classList.remove('hidden');
+      if (state.currentUser) {
+        document.getElementById('checkout-address').value = state.currentUser.address || '';
+        document.getElementById('checkout-phone').value = state.currentUser.phone || '';
+      }
+      renderCartItems();
+    };
+
+    function renderCartItems() {
+      const container = document.getElementById('cart-items-container');
+      if (!state.cart.length) {
+        container.innerHTML = `<div class="text-center py-8 text-espresso/60 text-sm">Your cart is empty. Browse Bedele merchants to add items!</div>`;
+        document.getElementById('cart-total-display').textContent = '0 ETB';
+        return;
+      }
+      container.innerHTML = state.cart.map(c => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-warmBg border border-espresso/10">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-2xl">${c.emoji || '🛍️'}</span>
+            <div class="min-w-0">
+              <p class="font-bold text-sm truncate">${c.title}</p>
+              <p class="text-xs text-espresso/60">${c.merchantName} • ${c.price} ETB</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="updateCartQty('${c.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-espresso/15 font-bold">-</button>
+            <span class="w-6 text-center text-xs font-extrabold">${c.qty}</span>
+            <button onclick="updateCartQty('${c.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-espresso/15 font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      document.getElementById('cart-total-display').textContent = `${(subtotal + 50).toLocaleString()} ETB`;
+    }
+
+    window.updateCartQty = function(id, delta) {
+      const idx = state.cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      updateCartBadge();
+      renderCartItems();
+    };
+
+    window.handleCheckout = async function(e) {
+      e.preventDefault();
+      if (!state.cart.length) {
+        showToast('Your cart is empty!', true);
+        return;
+      }
+      const address = document.getElementById('checkout-address').value.trim();
+      const phone = document.getElementById('checkout-phone').value.trim();
+      const paymentMethod = document.getElementById('checkout-payment').value;
+      const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const total = subtotal + 50;
+      const receiptRef = 'BUNO-' + Math.floor(100000 + Math.random() * 900000);
+      const customerId = state.currentUser ? state.currentUser.id : 'guest_' + Date.now();
+      const customerName = state.currentUser ? state.currentUser.name : 'Bedele Guest';
+
+      const orderData = {
+        receiptRef,
+        customerId,
+        customerName,
+        customerPhone: phone,
+        deliveryAddress: address,
+        paymentMethod,
+        paymentStatus: paymentMethod === 'Cash on Delivery' ? 'Pending COD' : 'Paid',
+        status: 'Pending',
+        total,
+        items: state.cart.map(c => ({ id: c.id, title: c.title, qty: c.qty, price: c.price, merchantId: c.merchantId, merchantName: c.merchantName })),
+        merchantId: state.cart[0].merchantId,
+        merchantName: state.cart[0].merchantName,
+        createdAt: Date.now(),
+      };
+
+      if (state.firebaseUser) {
+        await addDoc(pubCol('orders'), orderData);
+        await addDoc(pubCol('notifications'), {
+          userId: customerId,
+          title: `Order ${receiptRef} Placed`,
+          message: `Your order (${total} ETB via ${paymentMethod}) is Pending confirmation.`,
+          read: false,
+          createdAt: Date.now(),
+        });
+        await addDoc(pubCol('notifications'), {
+          userId: 'demo_merchant',
+          title: `New Delivery Order ${receiptRef}`,
+          message: `${customerName} ordered ${state.cart.length} item(s) to ${address}.`,
+          read: false,
+          createdAt: Date.now(),
+        });
+      }
+
+      state.cart = [];
+      updateCartBadge();
+      closeModal('cart-modal');
+      showToast(`Order ${receiptRef} confirmed! (${paymentMethod})`);
+      if (state.currentUser) switchView('dashboard');
+    };
+
+    function renderNotificationsBadge() {
+      const uid = state.currentUser?.id;
+      const myNotifs = uid ? state.notifications.filter(n => n.userId === uid || state.currentUser.role === 'admin') : state.notifications.slice(0, 5);
+      const badge = document.getElementById('notif-badge');
+      if (myNotifs.length > 0) {
+        badge.textContent = myNotifs.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    window.openNotificationsModal = function() {
+      document.getElementById('notifications-modal').classList.remove('hidden');
+      const uid = state.currentUser?.id;
+      const list = uid ? state.notifications.filter(n => n.userId === uid || state.currentUser.role === 'admin') : state.notifications.slice(0, 6);
+      document.getElementById('notifications-list').innerHTML = list.length ? list.map(n => `
+        <div class="p-3.5 rounded-2xl bg-warmBg border border-espresso/10">
+          <p class="font-bold text-sm text-espresso">${n.title}</p>
+          <p class="text-xs text-espresso/70 mt-0.5">${n.message}</p>
+        </div>
+      `).join('') : `<p class="text-sm text-espresso/60 text-center py-6">No notifications yet.</p>`;
+    };
+
+    // ==================== 11. ROLE-BASED DASHBOARDS ====================
+    function renderDashboard() {
+      const container = document.getElementById('dashboard-container');
+      if (!state.currentUser) {
+        container.innerHTML = `
+          <div class="bg-creamSurface rounded-3xl p-8 text-center max-w-lg mx-auto shadow-sm border border-espresso/10 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-3xl mx-auto">
+              <i class="fa-solid fa-user-lock"></i>
+            </div>
+            <h2 class="text-xl font-extrabold">Sign In to Access Your Dashboard</h2>
+            <p class="text-sm text-espresso/70">Manage your orders, merchant store, service worker profile, or administrator panel.</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-terracotta text-white font-bold text-sm">Sign In</button>
+              <button onclick="openAuthModal('register', 'merchant')" class="px-5 py-2.5 rounded-xl bg-emeraldHighland text-white font-bold text-sm">Register Now</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const role = state.currentUser.role;
+      if (role === 'customer') renderCustomerDashboard(container);
+      else if (role === 'merchant') renderMerchantDashboard(container);
+      else if (role === 'worker') renderWorkerDashboard(container);
+      else if (role === 'admin') renderAdminDashboard(container);
+    }
+
+    // --- CUSTOMER DASHBOARD ---
+    function renderCustomerDashboard(container) {
+      const myOrders = state.orders.filter(o => o.customerId === state.currentUser.id);
+      const steps = ['Pending', 'Confirmed', 'Out for Delivery', 'Delivered'];
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="bg-espresso text-white rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-amberSun uppercase">Customer Dashboard</span>
+              <h2 class="text-2xl font-extrabold mt-0.5">Welcome, ${state.currentUser.name}</h2>
+              <p class="text-xs text-white/75 mt-1">${state.currentUser.phone} • ${state.currentUser.address || 'Bedele City'}</p>
+            </div>
+            <button onclick="switchView('marketplace')" class="px-4 py-2.5 rounded-xl bg-terracotta text-white text-xs font-bold">Browse Marketplace</button>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-lg font-extrabold">Your Orders & Delivery Tracker (${myOrders.length})</h3>
+            ${myOrders.length ? myOrders.map(o => {
+              const stepIdx = Math.max(0, steps.indexOf(o.status));
+              return `
+                <div class="bg-creamSurface rounded-2xl p-5 shadow-sm border border-espresso/10 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-extrabold text-terracotta">${o.receiptRef}</span>
+                      <p class="font-bold text-sm">${o.merchantName} • ${o.total.toLocaleString()} ETB</p>
+                      <p class="text-xs text-espresso/60">${o.paymentMethod} (${o.paymentStatus}) • ${o.deliveryAddress}</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emeraldHighland/15 text-emeraldHighland">${o.status}</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5 pt-2">
+                    ${steps.map((st, idx) => `
+                      <div class="text-center">
+                        <div class="h-2 rounded-full ${idx <= stepIdx ? 'bg-emeraldHighland' : 'bg-espresso/10'}"></div>
+                        <span class="text-[10px] font-bold mt-1 block ${idx <= stepIdx ? 'text-emeraldHighland' : 'text-espresso/40'}">${st}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="bg-creamSurface rounded-2xl p-8 text-center text-sm text-espresso/60 border border-espresso/10">No orders yet. Add products to your cart to place a Bedele delivery order!</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MERCHANT DASHBOARD ---
+    function renderMerchantDashboard(container) {
+      const myMerchant = state.merchants.find(m => m.ownerId === state.currentUser.id) || state.merchants[0];
+      const myListings = state.listings.filter(l => myMerchant && l.merchantId === myMerchant.id);
+      const myOrders = state.orders.filter(o => myMerchant && o.merchantId === myMerchant.id);
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-r from-terracotta to-terracottaDark text-white rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-amberSun uppercase">Merchant Dashboard</span>
+              <h2 class="text-2xl font-extrabold mt-0.5">${myMerchant ? myMerchant.name : state.currentUser.businessName}</h2>
+              <p class="text-xs text-white/85 mt-1">${myMerchant?.location || 'Bedele City'} • ${myMerchant?.phone || state.currentUser.phone}</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white/20 text-xs font-bold">${myListings.length} Listings • ${myOrders.length} Orders</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Add New Product Listing -->
+            <div class="bg-creamSurface rounded-2xl p-5 shadow-sm border border-espresso/10 space-y-3">
+              <h3 class="font-extrabold text-base flex items-center gap-2"><i class="fa-solid fa-plus-circle text-emeraldHighland"></i> Add Product Listing</h3>
+              <form onsubmit="handleAddListing(event, '${myMerchant?.id || 'm_buno_coffee'}')" class="space-y-3">
+                <input id="new-l-title" required placeholder="Product Title (e.g., 1kg Buno Coffee)" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input id="new-l-price" type="number" required placeholder="Price (ETB)" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+                  <select id="new-l-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm font-semibold">
+                    <option>Cafes & Food</option>
+                    <option>Shops & Groceries</option>
+                    <option>Hotels & Stays</option>
+                    <option>Boutiques</option>
+                    <option>Electronics</option>
+                  </select>
+                </div>
+                <input id="new-l-desc" placeholder="Short description" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldHighland hover:bg-emeraldDark text-white font-bold text-sm">Publish Listing</button>
+              </form>
+            </div>
+
+            <!-- Incoming Orders -->
+            <div class="bg-creamSurface rounded-2xl p-5 shadow-sm border border-espresso/10 space-y-3">
+              <h3 class="font-extrabold text-base flex items-center gap-2"><i class="fa-solid fa-truck-fast text-terracotta"></i> Incoming Customer Orders</h3>
+              <div class="space-y-2.5 max-h-72 overflow-y-auto">
+                ${myOrders.length ? myOrders.map(o => `
+                  <div class="p-3 rounded-xl bg-warmBg border border-espresso/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-xs text-terracotta">${o.receiptRef} • ${o.total} ETB (${o.paymentMethod})</p>
+                      <p class="text-xs font-semibold">${o.customerName} (${o.customerPhone})</p>
+                      <p class="text-[11px] text-espresso/60">${o.deliveryAddress}</p>
+                    </div>
+                    <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-white border border-espresso/15 text-xs font-bold">
+                      ${['Pending', 'Confirmed', 'Out for Delivery', 'Delivered', 'Cancelled'].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                `).join('') : `<p class="text-xs text-espresso/60 py-4 text-center">No incoming orders yet.</p>`}
+              </div>
+            </div>
+          </div>
+
+          <!-- Manage Existing Listings -->
+          <div class="bg-creamSurface rounded-2xl p-5 shadow-sm border border-espresso/10 space-y-3">
+            <h3 class="font-extrabold text-base">Your Active Listings</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${myListings.map(l => `
+                <div class="p-3.5 rounded-xl bg-warmBg border border-espresso/10 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm truncate">${l.title}</p>
+                    <p class="text-xs text-terracotta font-extrabold">${l.price} ETB</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleListingAvail('${l.id}', ${!l.available})" class="px-2 py-1 rounded-lg text-[11px] font-bold ${l.available ? 'bg-emeraldHighland text-white' : 'bg-espresso/20 text-espresso'}">
+                      ${l.available ? 'In Stock' : 'Out'}
+                    </button>
+                    <button onclick="deleteListing('${l.id}')" class="p-1.5 rounded-lg bg-red-100 text-red-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.handleAddListing = async function(e, merchantId) {
+      e.preventDefault();
+      const merchant = state.merchants.find(m => m.id === merchantId) || state.merchants[0];
+      const newListing = {
+        merchantId: merchant.id,
+        merchantName: merchant.name,
+        merchantPhone: merchant.phone,
+        location: merchant.location,
+        title: document.getElementById('new-l-title').value.trim(),
+        price: Number(document.getElementById('new-l-price').value),
+        category: document.getElementById('new-l-cat').value,
+        description: document.getElementById('new-l-desc').value.trim(),
+        available: true,
+        emoji: '🛍️',
+        createdAt: Date.now(),
+      };
+      if (state.firebaseUser) await addDoc(pubCol('listings'), newListing);
+      e.target.reset();
+      showToast('New product listing published!');
+    };
+
+    window.toggleListingAvail = async function(id, nextVal) {
+      if (state.firebaseUser) await updateDoc(pubDoc('listings', id), { available: nextVal });
+      showToast('Listing availability updated');
+    };
+
+    window.deleteListing = async function(id) {
+      if (state.firebaseUser) await deleteDoc(pubDoc('listings', id));
+      showToast('Listing deleted');
+    };
+
+    window.updateOrderStatus = async function(orderId, status) {
+      if (state.firebaseUser) await updateDoc(pubDoc('orders', orderId), { status });
+      showToast(`Order status updated to ${status}`);
+    };
+
+    // --- WORKER DASHBOARD ---
+    function renderWorkerDashboard(container) {
+      const myProfile = state.workers.find(w => w.ownerId === state.currentUser.id) || state.workers[0];
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6">
+          <div class="bg-emeraldHighland text-white rounded-3xl p-6">
+            <span class="text-xs font-bold text-amberSun uppercase">Independent Worker Dashboard</span>
+            <h2 class="text-2xl font-extrabold mt-0.5">${myProfile.name}</h2>
+            <p class="text-xs text-white/85 mt-1">Customers in Bedele can call you directly at ${myProfile.phone}</p>
+          </div>
+
+          <form onsubmit="handleUpdateWorker(event, '${myProfile.id}')" class="bg-creamSurface rounded-2xl p-6 shadow-sm border border-espresso/10 space-y-4">
+            <h3 class="font-extrabold text-base">Update Your Service Profile</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">Service / Trade</label>
+                <input id="w-trade" value="${myProfile.trade}" required class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Starting Rate (ETB)</label>
+                <input id="w-rate" type="number" value="${myProfile.rate}" required class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Bedele Area / Kebele</label>
+                <input id="w-loc" value="${myProfile.location}" required class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Direct Phone Number</label>
+                <input id="w-phone" value="${myProfile.phone}" required class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Services Description</label>
+              <textarea id="w-bio" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-warmBg border border-espresso/15 text-sm">${myProfile.bio || ''}</textarea>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <label class="flex items-center gap-2 text-sm font-bold cursor-pointer">
+                <input id="w-avail" type="checkbox" ${myProfile.available ? 'checked' : ''} class="w-4 h-4 accent-emeraldHighland" />
+                Available for Direct Calls
+              </label>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldHighland hover:bg-emeraldDark text-white font-bold text-sm">Save Profile</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    window.handleUpdateWorker = async function(e, workerId) {
+      e.preventDefault();
+      if (state.firebaseUser) {
+        await updateDoc(pubDoc('workers', workerId), {
+          trade: document.getElementById('w-trade').value.trim(),
+          rate: Number(document.getElementById('w-rate').value),
+          location: document.getElementById('w-loc').value.trim(),
+          phone: document.getElementById('w-phone').value.trim(),
+          bio: document.getElementById('w-bio').value.trim(),
+          available: document.getElementById('w-avail').checked,
+        });
+      }
+      showToast('Worker profile updated!');
+    };
+
+    // --- ADMINISTRATOR PANEL ---
+    function renderAdminDashboard(container) {
+      const totalRev = state.orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+      const tabs = [
+        { id: 'users', label: `Users (${state.users.length})` },
+        { id: 'merchants', label: `Merchants (${state.merchants.length})` },
+        { id: 'workers', label: `Workers (${state.workers.length})` },
+        { id: 'listings', label: `Listings (${state.listings.length})` },
+        { id: 'orders', label: `Orders & Transactions (${state.orders.length})` },
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="bg-espresso text-white rounded-3xl p-6">
+            <span class="text-xs font-bold text-amberSun uppercase">Buno Marketplace Administration</span>
+            <h2 class="text-2xl font-extrabold mt-0.5">Platform Control Panel</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-xs text-white/70">Users</p><p class="text-xl font-extrabold">${state.users.length}</p></div>
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-xs text-white/70">Merchants</p><p class="text-xl font-extrabold">${state.merchants.length}</p></div>
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-xs text-white/70">Workers</p><p class="text-xl font-extrabold">${state.workers.length}</p></div>
+              <div class="bg-white/10 rounded-2xl p-3"><p class="text-xs text-white/70">Listings</p><p class="text-xl font-extrabold">${state.listings.length}</p></div>
+              <div class="bg-amberSun/20 rounded-2xl p-3 col-span-2 sm:col-span-1"><p class="text-xs text-amberSun">Revenue</p><p class="text-xl font-extrabold text-amberSun">${totalRev.toLocaleString()} ETB</p></div>
+            </div>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            ${tabs.map(t => `
+              <button onclick="setAdminTab('${t.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${state.adminTab === t.id ? 'bg-terracotta text-white shadow' : 'bg-creamSurface text-espresso border border-espresso/10'}">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="bg-creamSurface rounded-2xl p-4 shadow-sm border border-espresso/10 overflow-x-auto">
+            ${renderAdminTabContent()}
+          </div>
+        </div>
+      `;
+    }
+
+    window.setAdminTab = function(tab) {
+      state.adminTab = tab;
+      renderDashboard();
+    };
+
+    function renderAdminTabContent() {
+      if (state.adminTab === 'users') {
+        return `<table class="w-full text-left text-xs">
+          <thead><tr class="border-b border-espresso/10 text-espresso/60"><th class="py-2">Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody class="divide-y divide-espresso/10">
+            ${state.users.map(u => `
+              <tr>
+                <td class="py-2.5 font-bold">${u.name}</td>
+                <td>${u.email}</td>
+                <td class="uppercase font-bold text-terracotta">${u.role}</td>
+                <td><span class="px-2 py-0.5 rounded-full ${u.status === 'suspended' ? 'bg-red-100 text-red-700' : 'bg-emeraldHighland/15 text-emeraldHighland'}">${u.status || 'active'}</span></td>
+                <td><button onclick="adminToggleUser('${u.id}', '${u.status === 'suspended' ? 'active' : 'suspended'}')" class="px-2.5 py-1 rounded-lg bg-warmBg hover:bg-espresso hover:text-white font-bold">${u.status === 'suspended' ? 'Activate' : 'Suspend'}</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+      }
+      if (state.adminTab === 'merchants') {
+        return `<table class="w-full text-left text-xs">
+          <thead><tr class="border-b border-espresso/10 text-espresso/60"><th class="py-2">Business</th><th>Category</th><th>Location</th><th>Verified</th><th>Action</th></tr></thead>
+          <tbody class="divide-y divide-espresso/10">
+            ${state.merchants.map(m => `
+              <tr>
+                <td class="py-2.5 font-bold">${m.name}</td>
+                <td>${m.category}</td>
+                <td>${m.location}</td>
+                <td>${m.verified ? '✅ Verified' : '⏳ Pending'}</td>
+                <td><button onclick="adminVerifyDoc('merchants', '${m.id}', ${!m.verified})" class="px-2.5 py-1 rounded-lg bg-emeraldHighland/15 text-emeraldHighland font-bold">${m.verified ? 'Revoke' : 'Verify'}</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+      }
+      if (state.adminTab === 'workers') {
+        return `<table class="w-full text-left text-xs">
+          <thead><tr class="border-b border-espresso/10 text-espresso/60"><th class="py-2">Worker</th><th>Trade</th><th>Phone</th><th>Verified</th><th>Action</th></tr></thead>
+          <tbody class="divide-y divide-espresso/10">
+            ${state.workers.map(w => `
+              <tr>
+                <td class="py-2.5 font-bold">${w.name}</td>
+                <td>${w.trade}</td>
+                <td>${w.phone}</td>
+                <td>${w.verified ? '✅ Verified' : '⏳ Pending'}</td>
+                <td><button onclick="adminVerifyDoc('workers', '${w.id}', ${!w.verified})" class="px-2.5 py-1 rounded-lg bg-emeraldHighland/15 text-emeraldHighland font-bold">${w.verified ? 'Revoke' : 'Verify'}</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+      }
+      if (state.adminTab === 'listings') {
+        return `<table class="w-full text-left text-xs">
+          <thead><tr class="border-b border-espresso/10 text-espresso/60"><th class="py-2">Product</th><th>Merchant</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody class="divide-y divide-espresso/10">
+            ${state.listings.map(l => `
+              <tr>
+                <td class="py-2.5 font-bold">${l.title}</td>
+                <td>${l.merchantName}</td>
+                <td class="font-bold">${l.price} ETB</td>
+                <td>${l.available ? 'In Stock' : 'Hidden'}</td>
+                <td><button onclick="deleteListing('${l.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold">Delete</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+      }
+      return `<table class="w-full text-left text-xs">
+        <thead><tr class="border-b border-espresso/10 text-espresso/60"><th class="py-2">Receipt</th><th>Customer</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody class="divide-y divide-espresso/10">
+          ${state.orders.length ? state.orders.map(o => `
+            <tr>
+              <td class="py-2.5 font-bold text-terracotta">${o.receiptRef}</td>
+              <td>${o.customerName}</td>
+              <td>${o.paymentMethod} (${o.paymentStatus})</td>
+              <td class="font-bold">${o.total} ETB</td>
+              <td>
+                <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2 py-1 rounded-lg bg-warmBg border border-espresso/15 font-bold">
+                  ${['Pending', 'Confirmed', 'Out for Delivery', 'Delivered', 'Cancelled'].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </td>
+            </tr>
+          `).join('') : `<tr><td colspan="5" class="py-6 text-center text-espresso/60">No transactions recorded yet.</td></tr>`}
+        </tbody>
+      </table>`;
+    }
+
+    window.adminToggleUser = async function(id, status) {
+      if (state.firebaseUser) await updateDoc(pubDoc('users', id), { status });
+      showToast(`User status set to ${status}`);
+    };
+
+    window.adminVerifyDoc = async function(col, id, verified) {
+      if (state.firebaseUser) await updateDoc(pubDoc(col, id), { verified });
+      showToast(`Verification updated`);
+    };
+
+    // Start the application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryPills();
+      bootApp();
+    });
+  </script>
+</body>
+</html>
