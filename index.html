@@ -1,1180 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Buno Marketplace — Bedele City, Ethiopia</title>
-
-  <!-- ==================== STATIC PWA META TAGS (NO JS OVERRIDE) ==================== -->
-  <meta name="theme-color" content="#B84A27" />
-  <meta name="description" content="Buno Marketplace — Connect with every local merchant, shop, cafe, hotel, pharmacy, hardware store, and independent service worker in Bedele City, Ethiopia." />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Buno Market" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-
-  <style>
-    /* ==================== DESIGN TOKENS & RESET ==================== */
-    :root {
-      --terracotta: #B84A27;
-      --terracotta-dark: #923618;
-      --terracotta-soft: #FBECE6;
-      --emerald: #1B6B4F;
-      --emerald-dark: #134E39;
-      --emerald-soft: #E4F4EE;
-      --amber: #E09F3E;
-      --amber-bright: #F4B956;
-      --amber-soft: #FDF3E2;
-      --espresso: #231B16;
-      --espresso-deep: #17110E;
-      --cream: #FFFBF5;
-      --surface: #FFFFFF;
-      --muted: #695F58;
-      --border: #E8DFD5;
-      --danger: #C62828;
-      --danger-soft: #FDECEC;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-sm: 0 2px 8px rgba(35, 27, 22, 0.06);
-      --shadow-md: 0 6px 20px rgba(35, 27, 22, 0.11);
-      --shadow-lg: 0 14px 36px rgba(35, 27, 22, 0.26);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", "Nyala", Helvetica, Arial, sans-serif;
-      background-color: var(--cream);
-      color: var(--espresso);
-      line-height: 1.45;
-      min-height: 100vh;
-      padding-bottom: 86px;
-      overflow-x: hidden;
-    }
-
-    button, input, select, textarea, a {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      touch-action: manipulation;
-    }
-
-    a {
-      text-decoration: none;
-      touch-action: manipulation;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    /* ==================== TOP STATUS & DEMO STRIP ==================== */
-    .status-strip {
-      background: var(--espresso-deep);
-      color: var(--cream);
-      font-size: 12px;
-      border-bottom: 1px solid rgba(224, 159, 62, 0.28);
-      padding: 8px 0;
-    }
-
-    .status-strip-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .status-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .pill-online {
-      background: rgba(27, 107, 79, 0.35);
-      color: #8CF0BE;
-      border: 1px solid rgba(140, 240, 190, 0.3);
-    }
-
-    .pill-offline {
-      background: rgba(224, 159, 62, 0.3);
-      color: #FFD27D;
-      border: 1px solid rgba(255, 210, 125, 0.35);
-    }
-
-    .pill-cloud-live {
-      background: rgba(27, 107, 79, 0.42);
-      color: #7DF5B9;
-      border: 1px solid rgba(125, 245, 185, 0.35);
-    }
-
-    .pill-cloud-cache {
-      background: rgba(224, 159, 62, 0.28);
-      color: #FFD27D;
-      border: 1px solid rgba(255, 210, 125, 0.35);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      display: inline-block;
-    }
-
-    .demo-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .demo-label {
-      color: rgba(255, 251, 245, 0.72);
-      font-weight: 600;
-      margin-right: 2px;
-    }
-
-    .btn-role {
-      padding: 5px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--cream);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .btn-role:hover, .btn-role.active {
-      background: var(--amber-bright);
-      color: var(--espresso);
-    }
-
-    .btn-install-top {
-      padding: 5px 11px;
-      border-radius: 8px;
-      background: var(--terracotta);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* ==================== MAIN HEADER ==================== */
-    .main-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--espresso);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-md);
-      border-bottom: 2px solid var(--amber);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 62px;
-      padding: 8px 0;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-align: left;
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--terracotta), var(--amber));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(184, 74, 39, 0.4);
-    }
-
-    .brand-title {
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .brand-title span {
-      color: var(--amber-bright);
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: rgba(255, 251, 245, 0.78);
-      font-weight: 600;
-    }
-
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-btn {
-      padding: 8px 13px;
-      border-radius: 10px;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-btn:hover, .nav-btn.active {
-      background: rgba(255, 255, 255, 0.15);
-      color: var(--amber-bright);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .lang-select {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 10px;
-      padding: 7px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .lang-select option {
-      color: var(--espresso);
-      background: #FFFFFF;
-    }
-
-    .icon-btn {
-      min-width: 38px;
-      height: 38px;
-      padding: 0 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-weight: 800;
-      font-size: 12.5px;
-    }
-
-    .icon-btn-amber {
-      background: var(--amber);
-      color: var(--espresso);
-    }
-
-    .icon-btn-emerald {
-      background: var(--emerald);
-    }
-
-    .icon-btn-terracotta {
-      background: var(--terracotta);
-    }
-
-    .badge-count {
-      background: var(--amber-bright);
-      color: var(--espresso);
-      font-size: 11px;
-      font-weight: 900;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 5px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .badge-count-red {
-      background: #E53935;
-      color: #FFFFFF;
-    }
-
-    .hide-xs {
-      display: none;
-    }
-
-    /* ==================== HERO & SEARCH ==================== */
-    main {
-      padding: 16px 0 24px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, var(--espresso) 0%, #38241A 52%, var(--emerald-dark) 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 16px;
-      border: 1px solid rgba(224, 159, 62, 0.28);
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: rgba(224, 159, 62, 0.22);
-      color: var(--amber-bright);
-      border: 1px solid rgba(244, 185, 86, 0.45);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      font-size: 23px;
-      line-height: 1.22;
-      font-weight: 900;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      font-size: 13.5px;
-      color: rgba(255, 251, 245, 0.88);
-      max-width: 720px;
-      margin-bottom: 16px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-bottom: 16px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      min-height: 44px;
-      transition: transform 0.1s;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--terracotta);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(184, 74, 39, 0.35);
-    }
-
-    .btn-emerald {
-      background: var(--emerald);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(27, 107, 79, 0.3);
-    }
-
-    .btn-amber {
-      background: var(--amber-bright);
-      color: var(--espresso);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--espresso);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid rgba(198, 40, 40, 0.25);
-    }
-
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 12px;
-      min-height: 36px;
-      border-radius: 10px;
-    }
-
-    .search-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 8px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .search-input {
-      flex: 1 1 210px;
-      background: #FFFFFF;
-      color: var(--espresso);
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 500;
-      min-height: 44px;
-    }
-
-    .search-input:focus {
-      outline: 2px solid var(--amber-bright);
-    }
-
-    /* ==================== CATEGORY BAR & DRAWER ==================== */
-    .cat-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .cat-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 0;
-      flex: 1;
-      scrollbar-width: none;
-    }
-
-    .cat-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-pill {
-      flex-shrink: 0;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      color: var(--espresso);
-      font-size: 12.5px;
-      font-weight: 700;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cat-pill.active {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(184, 74, 39, 0.25);
-    }
-
-    .btn-browse-cats {
-      flex-shrink: 0;
-      padding: 8px 13px;
-      border-radius: 999px;
-      background: var(--espresso);
-      color: var(--amber-bright);
-      font-size: 12px;
-      font-weight: 800;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .all-cats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 8px;
-    }
-
-    .cat-drawer-item {
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: var(--cream);
-      border: 1.5px solid var(--border);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--espresso);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .cat-drawer-item.active {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-      color: #FFFFFF;
-    }
-
-    .cat-drawer-count {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(35, 27, 22, 0.08);
-    }
-
-    .cat-drawer-item.active .cat-drawer-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-    }
-
-    /* ==================== SECTIONS & CARDS ==================== */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 18px 0 12px;
-    }
-
-    .section-head h2 {
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .count-tag {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-    }
-
-    .grid-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-top {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .emoji-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--amber-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      flex-shrink: 0;
-    }
-
-    .product-banner {
-      height: 104px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--cream), var(--amber-soft));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 46px;
-      position: relative;
-    }
-
-    .stock-badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .stock-in {
-      background: var(--emerald);
-      color: #FFFFFF;
-    }
-
+<!-- ... existing code ... -->
     .stock-out {
       background: var(--muted);
       color: #FFFFFF;
     }
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--espresso);
-      margin-bottom: 3px;
-    }
-
-    .card-meta {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .card-desc {
-      font-size: 12.5px;
-      color: #4A433D;
-      margin-top: 4px;
-    }
-
-    .price-row {
+    /* ==================== MONETIZATION: BADGES & AD BANNER ==================== */
+    .badge-row {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 4px;
     }
 
-    .price-val {
-      font-size: 18px;
+    .badge-featured {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #17110E;
+      font-size: 10.5px;
       font-weight: 900;
-      color: var(--espresso);
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.28);
     }
 
-    .price-val span {
-      font-size: 12px;
-      color: var(--terracotta);
-      font-weight: 800;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .card-actions-flex {
-      display: flex;
+    .badge-verified {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* ==================== ORDER TRACKER & BANNERS ==================== */
-    .order-confirm-banner {
-      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      gap: 3px;
+      background: var(--emerald);
       color: #FFFFFF;
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .order-card {
-      background: var(--cream);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      margin-bottom: 12px;
-    }
-
-    .tracker-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 12px 0;
-    }
-
-    .tracker-step {
-      text-align: center;
-      padding: 7px 4px;
-      border-radius: 10px;
-      background: #EFE7DE;
-      color: var(--muted);
       font-size: 10.5px;
       font-weight: 800;
-      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
-    .tracker-step.done {
-      background: var(--emerald-soft);
-      color: var(--emerald-dark);
-      border-color: rgba(27, 107, 79, 0.35);
-    }
-
-    .tracker-step.current {
-      background: var(--terracotta);
-      color: #FFFFFF;
-      border-color: var(--terracotta);
-    }
-
-    .payment-info-box {
-      background: var(--amber-soft);
-      border: 1.5px solid rgba(224, 159, 62, 0.5);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-    }
-
-    .payment-setup-card {
-      background: var(--cream);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    /* ==================== FORMS & DASHBOARDS ==================== */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .ad-banner {
+      background: linear-gradient(135deg, #FFF3D6 0%, #FDE4B2 55%, #FBECE6 100%);
+      border: 2px solid var(--amber);
       border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .panel h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+    .ad-pill {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--amber-bright);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
       margin-bottom: 5px;
     }
 
-    .form-control {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--cream);
-      color: var(--espresso);
-      font-size: 14px;
-      min-height: 44px;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--terracotta);
-      background: #FFFFFF;
-    }
-
-    .stats-grid {
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
 
-    .stat-card {
+    .kpi-card {
       background: var(--espresso);
       color: #FFFFFF;
       border-radius: 14px;
       padding: 14px;
+      border: 1px solid rgba(224, 159, 62, 0.25);
     }
 
-    .stat-card .label {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
-      font-weight: 700;
+    .kpi-card.highlight {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+    }
+
+    .kpi-card .label {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 800;
       text-transform: uppercase;
     }
 
-    .stat-card .value {
-      font-size: 22px;
+    .kpi-card .value {
+      font-size: 20px;
       font-weight: 900;
       color: var(--amber-bright);
+      margin-top: 4px;
+    }
+
+    .kpi-card .sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
       margin-top: 2px;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      min-width: 520px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 800;
-    }
-
-    /* ==================== STRICT MODAL ISOLATION ==================== */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(23, 17, 14, 0.74);
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      color: var(--espresso);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-header h3 {
-      font-size: 17px;
-      font-weight: 900;
-    }
-
-    .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tab-row {
-      display: flex;
-      gap: 6px;
-      background: var(--cream);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 9px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--muted);
-    }
-
-    .tab-btn.active {
-      background: var(--terracotta);
-      color: #FFFFFF;
-    }
-
-    /* ==================== 5-ITEM MOBILE BOTTOM NAVIGATION ==================== */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background: var(--espresso);
-      border-top: 2px solid var(--amber);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
-    }
-
-    .bnav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      color: rgba(255, 251, 245, 0.78);
-      font-size: 10.5px;
-      font-weight: 700;
-      min-height: 48px;
-      position: relative;
-      text-align: center;
-    }
-
-    .bnav-btn.active {
-      color: var(--amber-bright);
-    }
-
-    .bnav-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .bnav-badge {
-      position: absolute;
-      top: 1px;
-      right: 12%;
-      background: #E53935;
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 900;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-    }
-
-    /* ==================== TOAST ==================== */
-    .toast {
-      display: none;
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 200;
-      background: var(--espresso);
-      color: #FFFFFF;
-      border: 1.5px solid var(--amber-bright);
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      max-width: 92vw;
-      text-align: center;
-    }
-
-    .toast.show {
-      display: block;
-    }
-
-    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
-    @media (min-width: 520px) {
-      .hide-xs {
-        display: inline;
-      }
-    }
-
-    @media (min-width: 640px) {
-      .grid-cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .hero {
-        padding: 30px 28px;
-      }
-      .hero h1 {
-        font-size: 31px;
-      }
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    @media (min-width: 940px) {
-      body {
-        padding-bottom: 24px;
-      }
-      .desktop-nav {
-        display: flex;
-      }
-      .bottom-nav {
-        display: none;
-      }
-      .grid-cards {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .toast {
-        bottom: 24px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ==================== TOP STATUS & QUICK ROLE STRIP ==================== -->
-  <div class="status-strip">
-    <div class="container status-strip-inner">
-      <div class="status-badges">
-        <span id="net-badge" class="pill pill-online"><span class="dot"></span> <span id="net-text">Online</span></span>
-        <span id="cloud-badge" class="pill pill-cloud-cache"><span class="dot"></span> <span id="cloud-text">Offline Cache</span></span>
-        <span id="user-status-pill" class="pill" style="background:rgba(255,255,255,0.1);color:#FFFBF5;">Guest</span>
-      </div>
-
-      <div class="demo-switcher">
-        <span class="demo-label" data-i18n="quickDemo">Demo:</span>
-        <button type="button" class="btn-role" data-action="quick-role" data-role="customer">Customer</button>
-        <button type="button" class="btn-role" data-action="quick-role" data-role="merchant">Merchant</button>
-        <button type="button" class="btn-role" data-action="quick-role" data-role="worker">Worker</button>
-        <button type="button" class="btn-role" data-action="quick-role" data-role="admin">Admin</button>
-        <button type="button" class="btn-install-top" data-action="install-app">📲 <span data-i18n="installApp">Install App</span></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== STICKY HEADER ==================== -->
-  <header class="main-header">
-    <div class="container header-inner">
-      <button type="button" class="brand" data-action="nav" data-view="explore">
-        <div class="brand-icon">☕</div>
-        <div>
-          <div class="brand-title">Buno<span>Market</span></div>
-          <div class="brand-sub" data-i18n="cityTag">Bedele City, Oromia</div>
-        </div>
-      </button>
-
-      <nav class="desktop-nav">
-        <button type="button" class="nav-btn active" data-action="nav" data-view="explore" data-i18n="navExplore">Explore</button>
-        <button type="button" class="nav-btn" data-action="nav" data-view="services" data-i18n="navServices">Service Workers</button>
-      </nav>
-
-      <div class="header-actions">
-        <!-- Prominent Dashboard & Orders Button with Live Order Count Badge -->
-        <button type="button" class="icon-btn icon-btn-amber" data-action="nav" data-view="dashboard">
-          📊 <span class="hide-xs" data-i18n="dashOrdersBtn">Dashboard &amp; Orders</span>
-          <span id="header-orders-badge" class="badge-count badge-count-red hidden">0</span>
-        </button>
-
-        <select id="lang-select" class="lang-select" aria-label="Language">
-          <option value="en">EN</option>
-          <option value="am">አማርኛ</option>
-          <option value="om">Afaan Oromoo</option>
-        </select>
-
-        <button type="button" class="icon-btn" data-action="open-notifications" aria-label="Notifications">
-          🔔 <span id="notif-count" class="badge-count">1</span>
-        </button>
-
-        <button type="button" class="icon-btn icon-btn-emerald" data-action="open-cart" aria-label="Cart">
-          🛒 <span id="cart-count" class="badge-count">0</span>
-        </button>
-
-        <button type="button" id="header-auth-btn" class="icon-btn icon-btn-terracotta" data-action="open-auth" data-mode="login">
-          👤 <span id="header-auth-label" class="hide-xs" data-i18n="signIn">Sign In</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== MAIN VIEWS ==================== -->
-  <main class="container">
-
-    <!-- ===== VIEW 1: EXPLORE MARKETPLACE ===== -->
-    <section id="view-explore">
-      <div class="hero">
-        <span class="hero-tag" data-i18n="heroBadge">📍 Bedele City • Open to Every Local Business</span>
-        <h1 data-i18n="heroTitle">Every Bedele Business &amp; Service in One Place</h1>
-        <p data-i18n="heroSubtitle">
-          Shop cafes, restaurants, hotels, groceries, hardware, farms, pharmacies, printing, salons, electronics, auto shops, or ANY custom local business — pay with any method, order delivery, or call directly.
-        </p>
-
-        <div class="hero-ctas">
-          <button type="button" class="btn btn-primary" data-action="open-auth" data-mode="register" data-role="customer">
-            ✨ <span data-i18n="ctaAccount">Register Account</span>
-          </button>
-          <button type="button" class="btn btn-emerald" data-action="open-auth" data-mode="register" data-role="merchant">
-            🏪 <span data-i18n="ctaBusiness">Register Any Business</span>
-          </button>
-          <button type="button" class="btn btn-amber" data-action="open-auth" data-mode="register" data-role="worker">
-            🛠️ <span data-i18n="ctaWorker">Join as Worker</span>
-          </button>
-        </div>
-
+    .card-title {
+<!-- ... existing code ... -->
         <div class="search-box">
           <input id="search-input" type="search" class="search-input" placeholder="Search coffee, hardware, honey, printing, salon, pharmacy, or any Bedele shop..." />
           <select id="sort-select" class="form-control" style="flex:0 0 auto;width:auto;background:#FFF;">
@@ -1185,424 +114,77 @@
         </div>
       </div>
 
+      <!-- Home-Screen Sponsored Ad Banner (Managed in Admin Dashboard) -->
+      <div id="home-ad-banner"></div>
+
       <!-- Category Chip Bar + Browse All Button -->
-      <div class="cat-controls">
-        <div id="category-bar" class="cat-bar"></div>
-        <button type="button" class="btn-browse-cats" data-action="open-categories">
-          📂 <span data-i18n="browseAllCats">All Categories</span>
-        </button>
-      </div>
-
-      <!-- Local Merchants -->
-      <div class="section-head">
-        <h2 data-i18n="merchantsHeading">🏪 Local Bedele Merchants</h2>
-        <span id="merchants-count" class="count-tag">0 Active</span>
-      </div>
-      <div id="merchants-grid" class="grid-cards"></div>
-
-      <!-- Products & Offers -->
-      <div class="section-head">
-        <h2 data-i18n="productsHeading">🛍️ Products &amp; Local Offers</h2>
-        <span id="listings-count" class="count-tag">0 Items</span>
-      </div>
-      <div id="listings-grid" class="grid-cards"></div>
-    </section>
-
-    <!-- ===== VIEW 2: INDEPENDENT SERVICE WORKERS ===== -->
-    <section id="view-services" class="hidden">
-      <div class="hero" style="background:linear-gradient(135deg, var(--emerald-dark), var(--emerald));">
-        <span class="hero-tag" data-i18n="servicesTag">📞 Direct Call • No Middleman</span>
-        <h1 data-i18n="servicesTitle">Bedele Independent Service Workers</h1>
-        <p data-i18n="servicesSub">
-          Electricians, plumbers, carpenters, masons, mechanics, Bajaj riders, tailors, barbers, tutors, solar techs, or any custom trade — call them directly.
-        </p>
-        <div class="hero-ctas" style="margin-bottom:12px;">
-          <button type="button" class="btn btn-amber" data-action="open-auth" data-mode="register" data-role="worker">
-            ➕ <span data-i18n="ctaWorker">Join as Worker</span>
-          </button>
-        </div>
-        <div class="search-box">
-          <input id="worker-search" type="search" class="search-input" placeholder="Search electrician, plumber, mechanic, Bajaj, tailor, tutor, welder..." />
-        </div>
-      </div>
-
-      <div class="section-head">
-        <h2 data-i18n="workersListHeading">🛠️ Available Service Workers</h2>
-        <span id="workers-count" class="count-tag">0 Workers</span>
-      </div>
-      <div id="workers-grid" class="grid-cards"></div>
-    </section>
-
-    <!-- ===== VIEW 3: UNIVERSAL ROLE-BASED DASHBOARD & ORDERS ===== -->
-    <section id="view-dashboard" class="hidden">
-      <div id="order-confirm-slot"></div>
-      <div id="dashboard-root"></div>
-    </section>
-
-  </main>
-
-  <!-- ==================== 5-ITEM MOBILE BOTTOM NAVIGATION ==================== -->
-  <nav class="bottom-nav" aria-label="Mobile Navigation">
-    <button type="button" class="bnav-btn active" data-action="nav" data-view="explore">
-      <span class="bnav-icon">🏪</span>
-      <span data-i18n="navExplore">Market</span>
-    </button>
-    <button type="button" class="bnav-btn" data-action="nav" data-view="services">
-      <span class="bnav-icon">🛠️</span>
-      <span data-i18n="navServicesShort">Services</span>
-    </button>
-    <button type="button" class="bnav-btn" data-action="open-cart">
-      <span class="bnav-icon">🛒</span>
-      <span id="bnav-cart-badge" class="bnav-badge">0</span>
-      <span data-i18n="navCart">Cart</span>
-    </button>
-    <button type="button" class="bnav-btn" data-action="nav" data-view="dashboard">
-      <span class="bnav-icon">📊</span>
-      <span id="bnav-orders-badge" class="bnav-badge hidden">0</span>
-      <span data-i18n="navOrdersDash">Orders</span>
-    </button>
-    <button type="button" class="bnav-btn" data-action="open-account-menu">
-      <span class="bnav-icon">👤</span>
-      <span data-i18n="navAccount">Account</span>
-    </button>
-  </nav>
-
-  <!-- ==================== BROWSE ALL CATEGORIES MODAL ==================== -->
-  <div id="modal-categories" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 data-i18n="browseAllCatsTitle">📂 Browse All Bedele Categories</h3>
-        <button type="button" class="close-btn" data-action="close-modals">✕</button>
-      </div>
-      <div id="all-categories-grid" class="all-cats-grid"></div>
-    </div>
-  </div>
-
-  <!-- ==================== AUTH MODAL ==================== -->
-  <div id="modal-auth" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="auth-modal-title">Sign In / Register</h3>
-        <button type="button" class="close-btn" data-action="close-modals">✕</button>
-      </div>
-
-      <div class="tab-row">
-        <button type="button" id="auth-tab-login" class="tab-btn active" data-action="auth-tab" data-mode="login">Sign In</button>
-        <button type="button" id="auth-tab-register" class="tab-btn" data-action="auth-tab" data-mode="register">Register</button>
-      </div>
-
-      <form id="auth-form">
-        <div id="auth-register-fields" class="hidden">
-          <div class="form-group">
-            <label class="form-label" for="auth-role">Account Role</label>
-            <select id="auth-role" class="form-control">
-              <option value="customer">Customer / Buyer</option>
-              <option value="merchant">Merchant / Any Local Business</option>
-              <option value="worker">Independent Service Worker</option>
-              <option value="admin">Administrator</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="auth-name">Full Name</label>
-            <input id="auth-name" type="text" class="form-control" placeholder="e.g., Tolasa Gemechu" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="auth-phone">Phone Number (Ethiopia)</label>
-            <input id="auth-phone" type="tel" class="form-control" placeholder="+251 917 000 000" />
-          </div>
-
-          <div id="auth-merchant-fields" class="hidden">
-            <div class="form-group">
-              <label class="form-label" for="auth-biz-name">Business Name</label>
-              <input id="auth-biz-name" type="text" class="form-control" placeholder="e.g., Buno Hardware or Bedele Bakery" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="auth-biz-cat">Business Category</label>
-              <select id="auth-biz-cat" class="form-control"></select>
-            </div>
-            <div id="auth-biz-custom-wrap" class="form-group hidden">
-              <label class="form-label" for="auth-biz-custom">Enter Your Custom Business Category *</label>
-              <input id="auth-biz-custom" type="text" class="form-control" placeholder="e.g., Veterinary Pharmacy, Goldsmith" />
-            </div>
-          </div>
-
-          <div id="auth-worker-fields" class="hidden">
-            <div class="form-group">
-              <label class="form-label" for="auth-worker-trade">Service Trade / Skill</label>
-              <select id="auth-worker-trade" class="form-control"></select>
-            </div>
-            <div id="auth-worker-custom-wrap" class="form-group hidden">
-              <label class="form-label" for="auth-worker-custom">Enter Your Custom Service *</label>
-              <input id="auth-worker-custom" type="text" class="form-control" placeholder="e.g., Satellite Dish Installer" />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="auth-email">Email Address</label>
-          <input id="auth-email" type="email" class="form-control" required placeholder="you@bedele.et" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="auth-password">Password</label>
-          <input id="auth-password" type="password" class="form-control" required placeholder="••••••••" />
-        </div>
-
-        <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width:100%;">Sign In</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== CART & FLEXIBLE PAYMENT CHECKOUT MODAL ==================== -->
-  <div id="modal-cart" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 data-i18n="cartTitle">🛒 Your Delivery Cart</h3>
-        <button type="button" class="close-btn" data-action="close-modals">✕</button>
-      </div>
-
-      <div id="cart-items-list" style="margin-bottom:14px;"></div>
-
+<!-- ... existing code ... -->
       <form id="checkout-form">
+        <div class="form-group">
+          <label class="form-label" for="checkout-fulfillment" data-i18n="fulfillmentLabel">Fulfillment Method</label>
+          <select id="checkout-fulfillment" class="form-control">
+            <option value="Delivery" data-i18n="deliveryOpt">🚚 Bedele Delivery</option>
+            <option value="Pickup" data-i18n="pickupOpt">🏪 Pickup at Shop (0 ETB Fee)</option>
+          </select>
+        </div>
         <div class="form-group">
           <label class="form-label" for="checkout-address">Bedele Delivery Address (or "Pickup at Shop")</label>
           <input id="checkout-address" type="text" class="form-control" required placeholder="e.g., Kebele 01, near Stadium" />
         </div>
-        <div class="form-group">
-          <label class="form-label" for="checkout-phone">Your Phone Number</label>
-          <input id="checkout-phone" type="tel" class="form-control" required placeholder="+251 917 123 456" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="checkout-payment">Payment Method (Any Method Permitted)</label>
-          <select id="checkout-payment" class="form-control"></select>
-        </div>
-
-        <!-- Merchant Payment Account / Instructions Preview -->
-        <div id="checkout-payment-info" class="payment-info-box hidden"></div>
-
-        <!-- Custom Payment Method Name Input -->
-        <div id="checkout-custom-payment-wrap" class="form-group hidden">
-          <label class="form-label" for="checkout-custom-payment">Enter Your Custom Payment Method *</label>
-          <input id="checkout-custom-payment" type="text" class="form-control" placeholder="e.g., Bunna Bank, Hibret Bank, Local SACCO, Store Credit" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="checkout-pay-ref">Payment Reference / Receipt # (Optional)</label>
-          <input id="checkout-pay-ref" type="text" class="form-control" placeholder="e.g., Telebirr TXN12345 or Bank Ref" />
-        </div>
-
+<!-- ... existing code ... -->
         <div class="form-group">
           <label class="form-label" for="checkout-pay-note">Payment / Delivery Note (Optional)</label>
           <input id="checkout-pay-note" type="text" class="form-control" placeholder="e.g., Paying cash to rider, or call on arrival" />
         </div>
 
-        <div class="price-row" style="margin-bottom:14px;">
-          <span class="card-meta">Total (+50 ETB Bedele Delivery)</span>
-          <span id="cart-total-val" class="price-val">0 <span>ETB</span></span>
+        <div style="background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span class="card-meta">Items Subtotal</span>
+            <strong id="cart-subtotal-val">0 ETB</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span class="card-meta">Delivery Fee</span>
+            <strong id="cart-delivery-val">0 ETB</strong>
+          </div>
+          <div class="price-row" style="padding-top:6px;">
+            <span style="font-weight:800;">Total to Pay</span>
+            <span id="cart-total-val" class="price-val">0 <span>ETB</span></span>
+          </div>
         </div>
 
         <button type="submit" class="btn btn-emerald" style="width:100%;">✅ Place Order &amp; Track Live</button>
       </form>
-    </div>
-  </div>
-
-  <!-- ==================== NOTIFICATIONS MODAL ==================== -->
-  <div id="modal-notifications" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>🔔 Notifications</h3>
-        <button type="button" class="close-btn" data-action="close-modals">✕</button>
-      </div>
-      <div id="notifications-list"></div>
-    </div>
-  </div>
-
-  <!-- ==================== INSTALL GUIDE MODAL ==================== -->
-  <div id="modal-install" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 data-i18n="installModalTitle">📲 Install Buno Marketplace</h3>
-        <button type="button" class="close-btn" data-action="close-modals">✕</button>
-      </div>
-      <p class="card-desc" style="margin-bottom:14px;" data-i18n="installModalDesc">
-        Add Buno Marketplace to your phone home screen for full-screen access and offline browsing in Bedele City.
-      </p>
-
-      <div class="panel" style="background:var(--cream);margin-bottom:10px;">
-        <h3>🤖 Android (Google Chrome)</h3>
-        <p class="card-desc" data-i18n="androidGuide">
-          1. Tap the three dots menu (⋮) in the top-right corner of Chrome.<br>
-          2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.<br>
-          3. Tap <strong>Install</strong> to place Buno Market on your home screen.
-        </p>
-      </div>
-
-      <div class="panel" style="background:var(--cream);margin-bottom:0;">
-        <h3>🍎 iPhone (Safari)</h3>
-        <p class="card-desc" data-i18n="iosGuide">
-          1. Tap the <strong>Share</strong> icon at the bottom of Safari.<br>
-          2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>
-          3. Tap <strong>Add</strong> in the top-right corner.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- ==================== STANDARD NON-MODULE APPLICATION SCRIPT ==================== -->
-  <script>
-    (function () {
-      'use strict';
-
-      /* ==================== 1. CATEGORIES, TRADES & PAYMENT METHODS ==================== */
-      var MERCHANT_CATEGORIES = [
-        { key: 'Cafes, Coffee & Bakeries', icon: '☕', en: 'Cafes, Coffee & Bakeries', am: 'ካፌዎች፣ ቡና እና ዳቦ ቤቶች', om: 'Kaafee, Buna fi Daabboo' },
-        { key: 'Restaurants & Traditional Food', icon: '🍲', en: 'Restaurants & Traditional Food', am: 'ሬስቶራንቶች እና ባህላዊ ምግብ', om: 'Mana Nyaataa fi Aadaa' },
-        { key: 'Hotels, Lodges & Guest Houses', icon: '🏨', en: 'Hotels, Lodges & Guest Houses', am: 'ሆቴሎች እና የእንግዳ ማረፊያዎች', om: 'Hoteelota fi Bultii' },
-        { key: 'Groceries, Supermarkets & Butcheries', icon: '🥬', en: 'Groceries, Supermarkets & Butcheries', am: 'ግሮሰሪ፣ ሱፐርማርኬት እና ስጋ ቤት', om: 'Suuqii Nyaataa fi Foonii' },
-        { key: 'Agriculture, Honey & Farm Supplies', icon: '🍯', en: 'Agriculture, Honey & Farm Supplies', am: 'ግብርና፣ ማር እና የእርሻ ግብዓቶች', om: 'Qonna, Damma fi Meeshaalee' },
-        { key: 'Fashion, Boutiques & Tailors', icon: '👗', en: 'Fashion, Boutiques & Tailors', am: 'ፋሽን፣ ቡቲክ እና ልብስ ስፌት', om: 'Uffata, Buutiikii fi Hodhaa' },
-        { key: 'Electronics, Phones & Solar', icon: '☀️', en: 'Electronics, Phones & Solar', am: 'ኤሌክትሮኒክስ፣ ስልክ እና ሶላር', om: 'Elektirooniksii, Bilbila fi Solaarii' },
-        { key: 'Pharmacies, Clinics & Health', icon: '💊', en: 'Pharmacies, Clinics & Health', am: 'ፋርማሲ፣ ክሊኒክ እና ጤና', om: 'Faarmaasii, Kilinika fi Fayyaa' },
-        { key: 'Hardware, Construction & Woodwork', icon: '🧱', en: 'Hardware, Construction & Woodwork', am: 'የህንጻ መሳሪያ እና እንጨት ስራ', om: 'Meeshaalee Ijaarsaa fi Mukaa' },
-        { key: 'Furniture & Home Goods', icon: '🛋️', en: 'Furniture & Home Goods', am: 'የቤት ዕቃዎች እና ፈርኒቸር', om: 'Meeshaalee Manaa' },
-        { key: 'Beauty, Salons & Cosmetics', icon: '💇', en: 'Beauty, Salons & Cosmetics', am: 'ውበት ሳሎን እና ኮስሞቲክስ', om: 'Mana Miidhaginaa fi Kosmootiksii' },
-        { key: 'Stationery, Printing & Bookshops', icon: '📚', en: 'Stationery, Printing & Bookshops', am: 'ጽህፈት መሳሪያ፣ ህትመት እና መጽሃፍት', om: 'Kitaaba, Maxxansa fi Barreeffamaa' },
-        { key: 'Auto Parts, Mechanics & Transport', icon: '🔧', en: 'Auto Parts, Mechanics & Transport', am: 'የመኪና መለዋወጫ እና ትራንስፖርት', om: 'Meeshaalee Konkolaataa fi Geejjibaa' },
-        { key: 'Wholesale, Mini-Markets & General Shops', icon: '🏪', en: 'Wholesale, Mini-Markets & General Shops', am: 'ጅምላ ንግድ እና ጠቅላላ ሱቆች', om: 'Daldala Jumlaa fi Suuqii Waliigalaa' },
-        { key: 'Beverages, Water & Juice Houses', icon: '🥤', en: 'Beverages, Water & Juice Houses', am: 'መጠጦች፣ ውሃ እና ጁስ ቤቶች', om: 'Dhugaatii, Bishaan fi Juusii' },
-        { key: 'Laundry & Dry Cleaning', icon: '🧺', en: 'Laundry & Dry Cleaning', am: 'የልብስ እጥበት (ላውንድሪ)', om: 'Dhiqannaa Uffataa' },
-        { key: 'Event Decor, Photography & Catering', icon: '📸', en: 'Event Decor, Photography & Catering', am: 'የዝግጅት ዲኮር፣ ፎቶ እና ኬተሪንግ', om: 'Miidhagina Qophii fi Suuraa' },
-        { key: 'Other / Custom Category', icon: '✨', en: 'Other / Custom Category', am: 'ሌላ / የራስዎን ምድብ ይጻፉ', om: 'Kan Biraa / Ramaddii Mataa Keetii' }
-      ];
-
-      var WORKER_TRADES = [
-        'Electrician', 'Plumber', 'Carpenter', 'Mason / Builder', 'Painter',
-        'Phone & TV Repair', 'Mechanic', 'Bajaj / Delivery Driver', 'Welder',
-        'Tailor', 'Barber / Hairstylist', 'Home Tutor', 'Photographer',
-        'Cleaner / Laundry', 'Solar Technician', 'Graphic / Print Designer',
-        'Other / Custom Service'
-      ];
-
-      var DEFAULT_PAYMENT_METHODS = [
-        { id: 'pm_cod', name: 'Cash on Delivery (COD)', type: 'Cash', enabled: true, note: 'Pay cash directly when your order arrives.' },
-        { id: 'pm_pickup', name: 'Cash on Pickup / Pay at Shop', type: 'Cash', enabled: true, note: 'Pay in person when picking up from the merchant.' },
-        { id: 'pm_telebirr', name: 'Telebirr', type: 'Mobile Money', enabled: true, note: 'Ethio Telecom Telebirr mobile transfer.' },
-        { id: 'pm_cbebirr', name: 'CBE Birr', type: 'Mobile Money', enabled: true, note: 'Commercial Bank of Ethiopia mobile wallet.' },
-        { id: 'pm_coopay', name: 'Coopay-Ebirr (Cooperative Bank of Oromia)', type: 'Mobile Money', enabled: true, note: 'Fast CBO Coopay / Ebirr transfer.' },
-        { id: 'pm_oromia', name: 'Oromia Bank', type: 'Bank', enabled: true, note: 'Direct Oromia Bank account transfer.' },
-        { id: 'pm_cbe', name: 'Commercial Bank of Ethiopia (CBE Transfer)', type: 'Bank', enabled: true, note: 'Direct CBE bank account transfer.' },
-        { id: 'pm_awash', name: 'AwashBirr / Awash Bank', type: 'Bank', enabled: true, note: 'AwashBirr wallet or Awash Bank transfer.' },
-        { id: 'pm_mpesa', name: 'M-Pesa Ethiopia', type: 'Mobile Money', enabled: true, note: 'Safaricom M-Pesa mobile money.' },
-        { id: 'pm_boa', name: 'Bank of Abyssinia (Apollo)', type: 'Bank', enabled: true, note: 'Abyssinia Bank / Apollo transfer.' },
-        { id: 'pm_dashen', name: 'Dashen Bank / Amole', type: 'Bank', enabled: true, note: 'Dashen Bank or Amole transfer.' },
-        { id: 'pm_siinqee', name: 'Siinqee Bank', type: 'Bank', enabled: true, note: 'Siinqee Bank transfer.' }
-      ];
-
-      var I18N = {
-        en: {
-          quickDemo: 'Demo:',
-          installApp: 'Install App',
-          cityTag: 'Bedele City, Oromia',
-          navExplore: 'Market',
-          navServices: 'Service Workers',
-          navServicesShort: 'Services',
-          navCart: 'Cart',
-          navOrdersDash: 'Orders',
-          navAccount: 'Account',
-          dashOrdersBtn: 'Dashboard & Orders',
-          signIn: 'Sign In',
-          signOut: 'Sign Out',
-          heroBadge: '📍 Bedele City • Open to Every Local Business',
-          heroTitle: 'Every Bedele Business & Service in One Place',
-          heroSubtitle: 'Shop cafes, restaurants, hotels, groceries, hardware, farms, pharmacies, printing, salons, electronics, auto shops, or ANY custom local business — pay with any method, order delivery, or call directly.',
-          ctaAccount: 'Register Account',
-          ctaBusiness: 'Register Any Business',
-          ctaWorker: 'Join as Worker',
-          allCategories: 'All Categories',
-          browseAllCats: 'All Categories',
-          browseAllCatsTitle: '📂 Browse All Bedele Categories',
-          merchantsHeading: '🏪 Local Bedele Merchants',
-          productsHeading: '🛍️ Products & Local Offers',
-          servicesTag: '📞 Direct Call • No Middleman',
-          servicesTitle: 'Bedele Independent Service Workers',
-          servicesSub: 'Electricians, plumbers, carpenters, masons, mechanics, Bajaj riders, tailors, barbers, tutors, solar techs, or any custom trade — call them directly.',
-          workersListHeading: '🛠️ Available Service Workers',
-          cartTitle: '🛒 Your Delivery Cart',
-          installModalTitle: '📲 Install Buno Marketplace',
-          installModalDesc: 'Add Buno Marketplace to your phone home screen for full-screen access and offline browsing in Bedele City.',
+<!-- ... existing code ... -->
           androidGuide: '1. Tap the three dots menu (⋮) in the top-right corner of Chrome.<br>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.<br>3. Tap <strong>Install</strong> to place Buno Market on your home screen.',
-          iosGuide: '1. Tap the <strong>Share</strong> icon at the bottom of Safari.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> in the top-right corner.'
+          iosGuide: '1. Tap the <strong>Share</strong> icon at the bottom of Safari.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> in the top-right corner.',
+          featuredBadge: '⭐ Featured',
+          verifiedBadge: '✓ Verified',
+          sponsoredTag: 'SPONSORED AD',
+          fulfillmentLabel: 'Fulfillment Method',
+          deliveryOpt: '🚚 Bedele Delivery',
+          pickupOpt: '🏪 Pickup at Shop (0 ETB Fee)'
         },
         am: {
-          quickDemo: 'ሙከራ:',
-          installApp: 'አፕ ጫን',
-          cityTag: 'በደሌ ከተማ፣ ኦሮሚያ',
-          navExplore: 'ገበያ',
-          navServices: 'ባለሙያዎች',
-          navServicesShort: 'ባለሙያ',
-          navCart: 'ቅርጫት',
-          navOrdersDash: 'ትዕዛዞች',
-          navAccount: 'መለያ',
-          dashOrdersBtn: 'ዳሽቦርድ እና ትዕዛዞች',
-          signIn: 'ይግቡ',
-          signOut: 'ውጣ',
-          heroBadge: '📍 በደሌ ከተማ • ለሁሉም ንግዶች ክፍት',
-          heroTitle: 'ሁሉም የበደሌ ንግዶች እና አገልግሎቶች በአንድ ቦታ',
-          heroSubtitle: 'ካፌ፣ ሬስቶራንት፣ ሆቴል፣ ግሮሰሪ፣ የህንጻ መሳሪያ፣ ግብርና፣ ፋርማሲ፣ ህትመት፣ ሳሎን ወይም ማንኛውንም የበደሌ ንግድ — በፈለጉት የክፍያ ዘዴ ይዘዙ።',
-          ctaAccount: 'መለያ ይፍጠሩ',
-          ctaBusiness: 'ማንኛውንም ንግድ ይመዝግቡ',
-          ctaWorker: 'እንደ ባለሙያ ይቀላቀሉ',
-          allCategories: 'ሁሉም ምድቦች',
-          browseAllCats: 'ሁሉም ምድቦች',
-          browseAllCatsTitle: '📂 ሁሉንም የበደሌ ምድቦች ይመልከቱ',
-          merchantsHeading: '🏪 የበደሌ አካባቢ ነጋዴዎች',
-          productsHeading: '🛍️ ምርቶች እና ቅናሾች',
-          servicesTag: '📞 ቀጥታ ጥሪ • ያለ ደላላ',
-          servicesTitle: 'የበደሌ ነጻ የአገልግሎት ባለሙያዎች',
-          servicesSub: 'ኤሌክትሪሻን፣ ቧንቧ፣ አናጺ፣ ግንበኛ፣ መካኒክ፣ ባጃጅ፣ ልብስ ሰፊ፣ አስጠኚ ወይም ሌላ ባለሙያ — በቀጥታ ይደውሉ።',
-          workersListHeading: '🛠️ ዝግጁ የአገልግሎት ባለሙያዎች',
-          cartTitle: '🛒 የዴሊቨሪ ቅርጫትዎ',
-          installModalTitle: '📲 ቡኖ ገበያን በስልክዎ ላይ ይጫኑ',
-          installModalDesc: 'በበደሌ ከተማ ፈጣን አገልግሎት ለማግኘት ቡኖ ገበያን ወደ ስልክዎ መነሻ ገጽ ያክሉ።',
+<!-- ... existing code ... -->
           androidGuide: '1. በ Chrome ላይኛው ቀኝ ጥግ ያሉትን ሶስት ነጥቦች (⋮) ይጫኑ።<br>2. <strong>Install app</strong> ወይም <strong>Add to Home screen</strong> ይምረጡ።<br>3. <strong>Install</strong> የሚለውን ይጫኑ።',
-          iosGuide: '1. በ Safari ታችኛው ክፍል ያለውን <strong>Share</strong> ምልክት ይጫኑ።<br>2. ወደ ታች ይውረዱና <strong>Add to Home Screen</strong> ይምረጡ።<br>3. <strong>Add</strong> የሚለውን ይጫኑ።'
+          iosGuide: '1. በ Safari ታችኛው ክፍል ያለውን <strong>Share</strong> ምልክት ይጫኑ።<br>2. ወደ ታች ይውረዱና <strong>Add to Home Screen</strong> ይምረጡ።<br>3. <strong>Add</strong> የሚለውን ይጫኑ።',
+          featuredBadge: '⭐ ተመራጭ',
+          verifiedBadge: '✓ የተረጋገጠ',
+          sponsoredTag: 'ማስታወቂያ',
+          fulfillmentLabel: 'የመረከቢያ ዘዴ',
+          deliveryOpt: '🚚 የበደሌ ዴሊቨሪ',
+          pickupOpt: '🏪 ከሱቅ መውሰድ (ነጻ)'
         },
         om: {
-          quickDemo: 'Yaalii:',
-          installApp: 'Appii Fe\'i',
-          cityTag: 'Magaalaa Beddellee, Oromiyaa',
-          navExplore: 'Gabaa',
-          navServices: 'Ogeeyyii',
-          navServicesShort: 'Ogeeyyii',
-          navCart: 'Kaartii',
-          navOrdersDash: 'Ajaja',
-          navAccount: 'Herrega',
-          dashOrdersBtn: 'Daashboordii fi Ajaja',
-          signIn: 'Seeni',
-          signOut: 'Ba\'i',
-          heroBadge: '📍 Magaalaa Beddellee • Daldala Hundaaf Banaa',
-          heroTitle: 'Daldalaa fi Tajaajila Beddellee Hunda Bakka Tokkotti',
-          heroSubtitle: 'Kaafee, mana nyaataa, hoteela, suuqii, meeshaalee ijaarsaa, qonna, faarmaasii, maxxansa ykn daldala kamiyyuu — mala kaffaltii kamiyyuun ajajaa.',
-          ctaAccount: 'Herrega Bani',
-          ctaBusiness: 'Daldala Kamiyyuu Galmeessi',
-          ctaWorker: 'Akka Ogeessaatti Makami',
-          allCategories: 'Ramaddii Hunda',
-          browseAllCats: 'Ramaddii Hunda',
-          browseAllCatsTitle: '📂 Ramaddii Beddellee Hunda Ilaali',
-          merchantsHeading: '🏪 Daldaltoota Magaalaa Beddellee',
-          productsHeading: '🛍️ Oomishaalee fi Dhiyeessii',
-          servicesTag: '📞 Bilbila Kallattii',
-          servicesTitle: 'Ogeeyyii Tajaajilaa Magaalaa Beddellee',
-          servicesSub: 'Ogeessa elektirikii, ujummoo, muka, ijaarsaa, mekaanikii, baajajii, hodhaa uffataa ykn ogummaa biraa — kallattiin bilbilaa.',
-          workersListHeading: '🛠️ Ogeeyyii Qophii Ta\'an',
-          cartTitle: '🛒 Kaartii Geejjibaa Keessan',
-          installModalTitle: '📲 Buno Marketplace Bilbilatti Fe\'aa',
-          installModalDesc: 'Saffisaan fayyadamuuf Buno Marketplace gara fuula jalqabaa bilbila keessanii dabalaa.',
+<!-- ... existing code ... -->
           androidGuide: '1. Chrome irratti tuqaawwan sadii (⋮) gara mirgaa olitti tuqaa.<br>2. <strong>Install app</strong> yookiin <strong>Add to Home screen</strong> filadhaa.<br>3. <strong>Install</strong> tuquun mirkaneessaa.',
-          iosGuide: '1. Safari irratti mallattoo <strong>Share</strong> gara jalaa tuqaa.<br>2. Gadi bu\'uun <strong>Add to Home Screen</strong> tuqaa.<br>3. <strong>Add</strong> tuqaa.'
+          iosGuide: '1. Safari irratti mallattoo <strong>Share</strong> gara jalaa tuqaa.<br>2. Gadi bu\'uun <strong>Add to Home Screen</strong> tuqaa.<br>3. <strong>Add</strong> tuqaa.',
+          featuredBadge: '⭐ Filatamaa',
+          verifiedBadge: '✓ Mirkaneeffame',
+          sponsoredTag: 'BEEKSISA',
+          fulfillmentLabel: 'Haala Fudhannaa',
+          deliveryOpt: '🚚 Geejjiba Beddellee',
+          pickupOpt: '🏪 Suuqiirraa Fudhachuu (Bilisaa)'
         }
       };
 
@@ -1610,6 +192,21 @@
       var STORAGE_KEY = 'buno_marketplace_v4_data';
       var SESSION_KEY = 'buno_marketplace_v4_uid';
       var GUEST_ORDERS_KEY = 'buno_marketplace_v4_guest_orders';
+
+      var DEFAULT_PLATFORM_SETTINGS = {
+        id: 'main',
+        deliveryFeeETB: 60,
+        platformDeliverySharePct: 25,
+        orderCommissionPct: 5,
+        featuredFeeETB: 500,
+        verifiedFeeETB: 200,
+        adBannerEnabled: true,
+        adTitle: 'Buno Coffee & Roastery — Fresh Roasted Bedele Highland Beans',
+        adSubtitle: 'Free Bedele delivery on 2kg+ orders • Call or order directly on Buno Market!',
+        adButtonText: '📞 Order Now',
+        adPhone: '+251917112233',
+        adMerchantId: 'm_1'
+      };
 
       var SEED_DATA = {
         users: [
@@ -1622,6 +219,7 @@
           {
             id: 'm_1', ownerId: 'u_merch', name: 'Buno Coffee & Roastery', category: 'Cafes, Coffee & Bakeries', location: 'Kebele 01, Main Road', phone: '+251917112233',
             description: 'Freshly roasted Buno highland Arabica coffee, macchiato, and pastries.', open: true, icon: '☕',
+            featured: true, verified: true,
             paymentConfig: {
               'pm_telebirr': { enabled: true, account: '0917112233', instructions: 'Send to Buno Coffee Roastery Telebirr and enter TXN ref.' },
               'pm_cbe': { enabled: true, account: '1000245891234', instructions: 'CBE Bedele Branch — Buno Coffee Roastery.' },
@@ -1629,39 +227,34 @@
             },
             customPayments: []
           },
-          { id: 'm_2', ownerId: 'u_merch', name: 'Bedele Highland Hotel', category: 'Hotels, Lodges & Guest Houses', location: 'Stadium Area', phone: '+251917223344', description: 'Clean rooms, traditional Oromo & Ethiopian dishes, and meeting hall.', open: true, icon: '🏨', paymentConfig: {}, customPayments: [] },
-          { id: 'm_3', ownerId: 'u_merch', name: 'Sor Valley Fresh Mart', category: 'Groceries, Supermarkets & Butcheries', location: 'Bus Station', phone: '+251917334455', description: 'Fresh vegetables, teff flour, cooking oil, and family groceries.', open: true, icon: '🥬', paymentConfig: {}, customPayments: [] },
-          { id: 'm_4', ownerId: 'u_merch', name: 'Abba Gadaa Fashion Boutique', category: 'Fashion, Boutiques & Tailors', location: 'Main Road', phone: '+251917445566', description: 'Cultural Oromo & Habesha outfits, tailoring, and quality footwear.', open: true, icon: '👗', paymentConfig: {}, customPayments: [] },
-          { id: 'm_5', ownerId: 'u_merch', name: 'Bedele Tech & Solar', category: 'Electronics, Phones & Solar', location: 'Kebele 01', phone: '+251917556677', description: 'Smartphones, solar home lighting kits, power banks, and chargers.', open: true, icon: '☀️', paymentConfig: {}, customPayments: [] },
-          { id: 'm_6', ownerId: 'u_merch', name: 'Tena Pharmacy', category: 'Pharmacies, Clinics & Health', location: 'Hospital Road', phone: '+251917667788', description: 'Trusted pharmacy, baby care, first aid kits, and health essentials.', open: true, icon: '💊', paymentConfig: {}, customPayments: [] },
-          { id: 'm_7', ownerId: 'u_merch', name: 'Buno Hardware & Building Supply', category: 'Hardware, Construction & Woodwork', location: 'Kebele 02, Industrial', phone: '+251917778899', description: 'Cement, iron sheets, nails, paint, plumbing pipes, and power tools.', open: true, icon: '🧱', paymentConfig: {}, customPayments: [] },
-          { id: 'm_8', ownerId: 'u_merch', name: 'Illubabor Honey & Farm Mart', category: 'Agriculture, Honey & Farm Supplies', location: 'Market Square', phone: '+251917889900', description: 'Pure Buno forest honey, coffee seedlings, farm tools, and seeds.', open: true, icon: '🍯', paymentConfig: {}, customPayments: [] },
-          { id: 'm_9', ownerId: 'u_merch', name: 'Bedele Printing & Stationery', category: 'Stationery, Printing & Bookshops', location: 'Near High School', phone: '+251917990011', description: 'Photocopy, color printing, school notebooks, office supplies, and banners.', open: true, icon: '📚', paymentConfig: {}, customPayments: [] }
+          { id: 'm_2', ownerId: 'u_merch', name: 'Bedele Highland Hotel', category: 'Hotels, Lodges & Guest Houses', location: 'Stadium Area', phone: '+251917223344', description: 'Clean rooms, traditional Oromo & Ethiopian dishes, and meeting hall.', open: true, icon: '🏨', featured: true, verified: true, paymentConfig: {}, customPayments: [] },
+          { id: 'm_3', ownerId: 'u_merch', name: 'Sor Valley Fresh Mart', category: 'Groceries, Supermarkets & Butcheries', location: 'Bus Station', phone: '+251917334455', description: 'Fresh vegetables, teff flour, cooking oil, and family groceries.', open: true, icon: '🥬', featured: false, verified: false, paymentConfig: {}, customPayments: [] },
+          { id: 'm_4', ownerId: 'u_merch', name: 'Abba Gadaa Fashion Boutique', category: 'Fashion, Boutiques & Tailors', location: 'Main Road', phone: '+251917445566', description: 'Cultural Oromo & Habesha outfits, tailoring, and quality footwear.', open: true, icon: '👗', featured: false, verified: false, paymentConfig: {}, customPayments: [] },
+          { id: 'm_5', ownerId: 'u_merch', name: 'Bedele Tech & Solar', category: 'Electronics, Phones & Solar', location: 'Kebele 01', phone: '+251917556677', description: 'Smartphones, solar home lighting kits, power banks, and chargers.', open: true, icon: '☀️', featured: false, verified: true, paymentConfig: {}, customPayments: [] },
+          { id: 'm_6', ownerId: 'u_merch', name: 'Tena Pharmacy', category: 'Pharmacies, Clinics & Health', location: 'Hospital Road', phone: '+251917667788', description: 'Trusted pharmacy, baby care, first aid kits, and health essentials.', open: true, icon: '💊', featured: false, verified: true, paymentConfig: {}, customPayments: [] },
+          { id: 'm_7', ownerId: 'u_merch', name: 'Buno Hardware & Building Supply', category: 'Hardware, Construction & Woodwork', location: 'Kebele 02, Industrial', phone: '+251917778899', description: 'Cement, iron sheets, nails, paint, plumbing pipes, and power tools.', open: true, icon: '🧱', featured: false, verified: false, paymentConfig: {}, customPayments: [] },
+          { id: 'm_8', ownerId: 'u_merch', name: 'Illubabor Honey & Farm Mart', category: 'Agriculture, Honey & Farm Supplies', location: 'Market Square', phone: '+251917889900', description: 'Pure Buno forest honey, coffee seedlings, farm tools, and seeds.', open: true, icon: '🍯', featured: false, verified: false, paymentConfig: {}, customPayments: [] },
+          { id: 'm_9', ownerId: 'u_merch', name: 'Bedele Printing & Stationery', category: 'Stationery, Printing & Bookshops', location: 'Near High School', phone: '+251917990011', description: 'Photocopy, color printing, school notebooks, office supplies, and banners.', open: true, icon: '📚', featured: false, verified: false, paymentConfig: {}, customPayments: [] }
         ],
         listings: [
-          { id: 'l_1', merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', location: 'Kebele 01', title: '1kg Roasted Buno Highland Coffee', category: 'Cafes, Coffee & Bakeries', price: 850, available: true, emoji: '☕', description: 'Single-origin organic Arabica beans roasted fresh in Bedele.' },
-          { id: 'l_2', merchantId: 'm_2', merchantName: 'Bedele Highland Hotel', merchantPhone: '+251917223344', location: 'Stadium Area', title: 'Deluxe Double Room (1 Night)', category: 'Hotels, Lodges & Guest Houses', price: 2400, available: true, emoji: '🛏️', description: 'Hot shower, Wi-Fi, and complimentary breakfast included.' },
-          { id: 'l_3', merchantId: 'm_8', merchantName: 'Illubabor Honey & Farm Mart', merchantPhone: '+251917889900', location: 'Market Square', title: 'Pure Buno Forest Honey (1kg)', category: 'Agriculture, Honey & Farm Supplies', price: 950, available: true, emoji: '🍯', description: 'Natural unfiltered forest honey harvested in Buno Bedele.' },
-          { id: 'l_4', merchantId: 'm_4', merchantName: 'Abba Gadaa Fashion Boutique', merchantPhone: '+251917445566', location: 'Main Road', title: 'Handwoven Traditional Scarf (Netela)', category: 'Fashion, Boutiques & Tailors', price: 1350, available: true, emoji: '🧣', description: 'Soft handwoven cotton shawl with vibrant border.' },
-          { id: 'l_5', merchantId: 'm_5', merchantName: 'Bedele Tech & Solar', merchantPhone: '+251917556677', location: 'Kebele 01', title: 'Solar Home Lighting Kit (3 Bulbs + USB)', category: 'Electronics, Phones & Solar', price: 3200, available: true, emoji: '☀️', description: 'Solar panel, battery, 3 LED bulbs, and phone charging port.' },
-          { id: 'l_6', merchantId: 'm_7', merchantName: 'Buno Hardware & Building Supply', merchantPhone: '+251917778899', location: 'Kebele 02', title: 'Exterior Wall Paint (4L Bucket)', category: 'Hardware, Construction & Woodwork', price: 1450, available: true, emoji: '🪣', description: 'Weather-resistant washable paint for homes and shops.' },
-          { id: 'l_7', merchantId: 'm_9', merchantName: 'Bedele Printing & Stationery', merchantPhone: '+251917990011', location: 'Near High School', title: 'A4 Printing Paper Ream (500 Sheets)', category: 'Stationery, Printing & Bookshops', price: 620, available: true, emoji: '📄', description: '80gsm bright white office and school printing paper.' },
-          { id: 'l_8', merchantId: 'm_6', merchantName: 'Tena Pharmacy', merchantPhone: '+251917667788', location: 'Hospital Road', title: 'Family First Aid & Care Kit', category: 'Pharmacies, Clinics & Health', price: 720, available: true, emoji: '🩹', description: 'Complete home first aid essentials and antiseptic supplies.' }
-        ],
+<!-- ... existing code ... -->
         workers: [
-          { id: 'w_1', ownerId: 'u_work', name: 'Gemechu Tadesse', trade: 'Electrician', rate: 400, location: 'Kebele 01', phone: '+251921112233', available: true, bio: 'Home wiring, breaker repair, and solar inverter installation across Bedele.', paymentConfig: {}, customPayments: [] },
-          { id: 'w_2', ownerId: 'w_o2', name: 'Birhanu Alemu', trade: 'Plumber', rate: 450, location: 'Hospital Road', phone: '+251923334455', available: true, bio: 'Pipe leak repair, water tank setup, and bathroom fittings.', paymentConfig: {}, customPayments: [] },
-          { id: 'w_3', ownerId: 'w_o3', name: 'Tola Dibaba', trade: 'Bajaj / Delivery Driver', rate: 100, location: 'Bus Station', phone: '+251924445566', available: true, bio: 'Fast package pickup, market errands, and city-wide Bedele delivery.', paymentConfig: {}, customPayments: [] },
-          { id: 'w_4', ownerId: 'w_o4', name: 'Hana Tesfaye', trade: 'Home Tutor', rate: 300, location: 'Kebele 01', phone: '+251926667788', available: true, bio: 'Experienced tutor for Grades 5–12 in Math, Physics, and English.', paymentConfig: {}, customPayments: [] },
-          { id: 'w_5', ownerId: 'w_o5', name: 'Bekele Regassa', trade: 'Carpenter', rate: 500, location: 'Stadium Area', phone: '+251927778899', available: true, bio: 'Custom wooden doors, beds, shelves, and furniture repair.', paymentConfig: {}, customPayments: [] },
-          { id: 'w_6', ownerId: 'w_o6', name: 'Dawit Kebede', trade: 'Phone & TV Repair', rate: 250, location: 'Main Road', phone: '+251928889900', available: true, bio: 'Smartphone screen replacement, charging ports, and satellite/TV repair.', paymentConfig: {}, customPayments: [] }
+          { id: 'w_1', ownerId: 'u_work', name: 'Gemechu Tadesse', trade: 'Electrician', rate: 400, location: 'Kebele 01', phone: '+251921112233', available: true, featured: true, verified: true, bio: 'Home wiring, breaker repair, and solar inverter installation across Bedele.', paymentConfig: {}, customPayments: [] },
+          { id: 'w_2', ownerId: 'w_o2', name: 'Birhanu Alemu', trade: 'Plumber', rate: 450, location: 'Hospital Road', phone: '+251923334455', available: true, featured: false, verified: false, bio: 'Pipe leak repair, water tank setup, and bathroom fittings.', paymentConfig: {}, customPayments: [] },
+          { id: 'w_3', ownerId: 'w_o3', name: 'Tola Dibaba', trade: 'Bajaj / Delivery Driver', rate: 100, location: 'Bus Station', phone: '+251924445566', available: true, featured: true, verified: true, bio: 'Fast package pickup, market errands, and city-wide Bedele delivery.', paymentConfig: {}, customPayments: [] },
+          { id: 'w_4', ownerId: 'w_o4', name: 'Hana Tesfaye', trade: 'Home Tutor', rate: 300, location: 'Kebele 01', phone: '+251926667788', available: true, featured: false, verified: false, bio: 'Experienced tutor for Grades 5–12 in Math, Physics, and English.', paymentConfig: {}, customPayments: [] },
+          { id: 'w_5', ownerId: 'w_o5', name: 'Bekele Regassa', trade: 'Carpenter', rate: 500, location: 'Stadium Area', phone: '+251927778899', available: true, featured: false, verified: false, bio: 'Custom wooden doors, beds, shelves, and furniture repair.', paymentConfig: {}, customPayments: [] },
+          { id: 'w_6', ownerId: 'w_o6', name: 'Dawit Kebede', trade: 'Phone & TV Repair', rate: 250, location: 'Main Road', phone: '+251928889900', available: true, featured: false, verified: false, bio: 'Smartphone screen replacement, charging ports, and satellite/TV repair.', paymentConfig: {}, customPayments: [] }
         ],
         orders: [
           {
             id: 'ord_demo1', receiptRef: 'BUNO-842105', customerId: 'u_cust', customerName: 'Abebe Bikila',
             customerPhone: '+251917100100', deliveryAddress: 'Kebele 01, Main Road',
+            fulfillmentType: 'Delivery',
             paymentMethod: 'Telebirr', paymentRef: 'TB-991042', paymentNote: 'Call when at gate',
-            status: 'Confirmed', total: 900, merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery',
+            status: 'Confirmed', subtotalETB: 850, deliveryFeeETB: 60, riderPayoutETB: 45,
+            platformDeliveryProfitETB: 15, platformCommissionETB: 43, totalETB: 910, total: 910,
+            merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery',
             merchantPhone: '+251917112233', itemsSummary: '1x 1kg Roasted Buno Highland Coffee',
             createdAt: Date.now() - 1800000
           }
@@ -1669,7 +262,12 @@
         notifications: [
           { id: 'n_1', title: 'Welcome to Buno Marketplace!', message: 'Track all your orders in Dashboard & Orders and pay using ANY Ethiopian or custom payment method.', createdAt: Date.now() }
         ],
-        paymentMethods: DEFAULT_PAYMENT_METHODS
+        paymentMethods: DEFAULT_PAYMENT_METHODS,
+        platformSettings: DEFAULT_PLATFORM_SETTINGS,
+        revenueLogs: [
+          { id: 'rev_demo1', payerName: 'Buno Coffee & Roastery', type: 'Featured Shop', amountETB: 500, method: 'Telebirr', note: 'Monthly featured placement', createdAt: Date.now() - 86400000 },
+          { id: 'rev_demo2', payerName: 'Gemechu Tadesse', type: 'Verified Badge', amountETB: 200, method: 'CBE Birr', note: 'Verified Electrician badge', createdAt: Date.now() - 43200000 }
+        ]
       };
 
       function cloneSeed() {
@@ -1684,6 +282,12 @@
             if (parsed && Array.isArray(parsed.merchants)) {
               if (!Array.isArray(parsed.paymentMethods) || !parsed.paymentMethods.length) {
                 parsed.paymentMethods = JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS));
+              }
+              if (!parsed.platformSettings) {
+                parsed.platformSettings = JSON.parse(JSON.stringify(DEFAULT_PLATFORM_SETTINGS));
+              }
+              if (!Array.isArray(parsed.revenueLogs)) {
+                parsed.revenueLogs = JSON.parse(JSON.stringify(SEED_DATA.revenueLogs));
               }
               return parsed;
             }
@@ -1713,12 +317,14 @@
         orders: initial.orders,
         notifications: initial.notifications,
         paymentMethods: initial.paymentMethods,
+        platformSettings: initial.platformSettings,
+        revenueLogs: initial.revenueLogs,
         guestOrderIds: loadGuestOrderIds(),
         cart: [],
         authMode: 'login',
         merchantTab: 'incoming',
         workerTab: 'profile',
-        adminTab: 'orders',
+        adminTab: 'monetization',
         lastConfirmedOrder: null,
         deferredPrompt: null,
         firestore: null
@@ -1733,193 +339,15 @@
             workers: state.workers,
             orders: state.orders,
             notifications: state.notifications,
-            paymentMethods: state.paymentMethods
+            paymentMethods: state.paymentMethods,
+            platformSettings: state.platformSettings,
+            revenueLogs: state.revenueLogs
           }));
           localStorage.setItem(GUEST_ORDERS_KEY, JSON.stringify(state.guestOrderIds));
         } catch (e) {}
       }
-
-      /* ==================== 3. HELPERS ==================== */
-      function esc(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function getCategoryLabel(catKey) {
-        if (catKey === 'All') return (I18N[state.lang] || I18N.en).allCategories;
-        var found = MERCHANT_CATEGORIES.find(function (c) { return c.key === catKey; });
-        if (found) return found[state.lang] || found.en;
-        return catKey;
-      }
-
-      function getCategoryIcon(catKey) {
-        var found = MERCHANT_CATEGORIES.find(function (c) { return c.key === catKey; });
-        return found ? found.icon : '🏷️';
-      }
-
-      function getAllActiveCategories() {
-        var baseKeys = MERCHANT_CATEGORIES.filter(function (c) { return c.key !== 'Other / Custom Category'; }).map(function (c) { return c.key; });
-        var customSet = {};
-        state.merchants.forEach(function (m) {
-          if (m.category && baseKeys.indexOf(m.category) === -1) customSet[m.category] = true;
-        });
-        state.listings.forEach(function (l) {
-          if (l.category && baseKeys.indexOf(l.category) === -1) customSet[l.category] = true;
-        });
-        return baseKeys.concat(Object.keys(customSet));
-      }
-
-      function buildCategoryOptionsHTML(selectedKey) {
-        var customCategories = getAllActiveCategories().filter(function (k) {
-          return !MERCHANT_CATEGORIES.some(function (c) { return c.key === k; });
-        });
-        var html = '';
-        MERCHANT_CATEGORIES.forEach(function (c) {
-          if (c.key === 'Other / Custom Category') return;
-          var sel = selectedKey === c.key ? ' selected' : '';
-          html += '<option value="' + esc(c.key) + '"' + sel + '>' + esc(c.icon + ' ' + (c[state.lang] || c.en)) + '</option>';
-        });
-        customCategories.forEach(function (ck) {
-          var sel = selectedKey === ck ? ' selected' : '';
-          html += '<option value="' + esc(ck) + '"' + sel + '>🏷️ ' + esc(ck) + '</option>';
-        });
-        var otherObj = MERCHANT_CATEGORIES[MERCHANT_CATEGORIES.length - 1];
-        var selOther = selectedKey === 'Other / Custom Category' ? ' selected' : '';
-        html += '<option value="Other / Custom Category"' + selOther + '>' + esc(otherObj.icon + ' ' + (otherObj[state.lang] || otherObj.en)) + '</option>';
-        return html;
-      }
-
-      function buildTradeOptionsHTML(selectedTrade) {
-        var hasPreset = WORKER_TRADES.indexOf(selectedTrade) !== -1;
-        var html = WORKER_TRADES.map(function (t) {
-          var sel = (selectedTrade === t) ? ' selected' : '';
-          return '<option value="' + esc(t) + '"' + sel + '>' + esc(t) + '</option>';
-        }).join('');
-        if (selectedTrade && !hasPreset) {
-          html = '<option value="' + esc(selectedTrade) + '" selected>🏷️ ' + esc(selectedTrade) + '</option>' + html;
-        }
-        return html;
-      }
-
-      var toastTimer = null;
-      function showToast(msg) {
-        var el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
-      }
-
-      function copyText(text) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Copied: ' + text);
-        } catch (e) {
-          showToast('Copied: ' + text);
-        }
-        document.body.removeChild(ta);
-      }
-
-      function closeAllModals() {
-        var modals = document.querySelectorAll('.modal-backdrop');
-        for (var i = 0; i < modals.length; i++) modals[i].classList.remove('open');
-      }
-
-      function openModal(id) {
-        closeAllModals();
-        var el = document.getElementById(id);
-        if (el) el.classList.add('open');
-      }
-
-      function isOrderActive(o) {
-        return o && o.status !== 'Delivered' && o.status !== 'Cancelled';
-      }
-
-      function getRelevantActiveOrderCount() {
-        if (!state.currentUser) {
-          return state.orders.filter(function (o) {
-            return state.guestOrderIds.indexOf(o.id) !== -1 && isOrderActive(o);
-          }).length;
-        }
-        var u = state.currentUser;
-        if (u.role === 'admin') {
-          return state.orders.filter(isOrderActive).length;
-        }
-        if (u.role === 'merchant') {
-          var m = state.merchants.find(function (x) { return x.ownerId === u.id; }) || state.merchants[0];
-          return state.orders.filter(function (o) {
-            return isOrderActive(o) && ((m && o.merchantId === m.id) || o.customerId === u.id);
-          }).length;
-        }
-        return state.orders.filter(function (o) {
-          return o.customerId === u.id && isOrderActive(o);
-        }).length;
-      }
-
-      /* ==================== 4. NON-BLOCKING ASYNC FIREBASE SYNC ==================== */
-      function setCloudBadge(live) {
-        var badge = document.getElementById('cloud-badge');
-        var txt = document.getElementById('cloud-text');
-        if (!badge || !txt) return;
-        badge.className = 'pill ' + (live ? 'pill-cloud-live' : 'pill-cloud-cache');
-        txt.textContent = live ? 'Cloud Live' : 'Offline Cache';
-      }
-
-      function syncSet(colName, id, data) {
-        saveLocalDB();
-        if (state.firestore && state.firestore.setDoc) {
-          state.firestore.setDoc(colName, id, data).catch(function () { setCloudBadge(false); });
-        }
-      }
-
-      function syncDelete(colName, id) {
-        saveLocalDB();
-        if (state.firestore && state.firestore.deleteDoc) {
-          state.firestore.deleteDoc(colName, id).catch(function () { setCloudBadge(false); });
-        }
-      }
-
-      async function initFirebaseAsync() {
-        if (!navigator.onLine) {
-          setCloudBadge(false);
-          return;
-        }
-        try {
-          var appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-          var fsMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
-
-          var firebaseConfig = {
-            apiKey: "AIzaSyAet5KsHKgxmDhuecwRTYIKmQ_fu7q1GyA",
-            authDomain: "buno-marketplace.firebaseapp.com",
-            projectId: "buno-marketplace",
-            storageBucket: "buno-marketplace.firebasestorage.app",
-            messagingSenderId: "174147707902",
-            appId: "1:174147707902:web:eb1d293264fa921ebad6af"
-          };
-
-          var app = appMod.initializeApp(firebaseConfig);
-          var db = fsMod.getFirestore(app);
-
-          state.firestore = {
-            setDoc: function (colName, id, data) {
-              return fsMod.setDoc(fsMod.doc(db, colName, id), data, { merge: true });
-            },
-            deleteDoc: function (colName, id) {
-              return fsMod.deleteDoc(fsMod.doc(db, colName, id));
-            }
-          };
-
-          var cols = ['users', 'merchants', 'listings', 'workers', 'orders', 'notifications', 'paymentMethods'];
+// ... existing code ...
+          var cols = ['users', 'merchants', 'listings', 'workers', 'orders', 'notifications', 'paymentMethods', 'platformSettings', 'revenueLogs'];
           var seeded = {};
 
           cols.forEach(function (colName) {
@@ -1927,6 +355,21 @@
               fsMod.collection(db, colName),
               function (snap) {
                 setCloudBadge(true);
+                if (colName === 'platformSettings') {
+                  if (snap.empty && !seeded[colName]) {
+                    seeded[colName] = true;
+                    state.firestore.setDoc('platformSettings', 'main', DEFAULT_PLATFORM_SETTINGS).catch(function () {});
+                    return;
+                  }
+                  snap.forEach(function (d) {
+                    if (d.id === 'main') {
+                      state.platformSettings = Object.assign({}, DEFAULT_PLATFORM_SETTINGS, d.data());
+                    }
+                  });
+                  saveLocalDB();
+                  renderAll();
+                  return;
+                }
                 if (snap.empty && !seeded[colName] && SEED_DATA[colName] && SEED_DATA[colName].length) {
                   seeded[colName] = true;
                   SEED_DATA[colName].forEach(function (item) {
@@ -1938,7 +381,7 @@
                 snap.forEach(function (d) {
                   arr.push(Object.assign({ id: d.id }, d.data()));
                 });
-                if (colName === 'orders' || colName === 'notifications') {
+                if (colName === 'orders' || colName === 'notifications' || colName === 'revenueLogs') {
                   arr.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
                 }
                 if (colName === 'paymentMethods' && arr.length === 0) return;
@@ -1957,43 +400,10 @@
           setCloudBadge(false);
         }
       }
-
-      /* ==================== 5. LANGUAGE & NAVIGATION ==================== */
-      function applyLanguage(lang) {
-        state.lang = lang;
-        var dict = I18N[lang] || I18N.en;
-        var nodes = document.querySelectorAll('[data-i18n]');
-        for (var i = 0; i < nodes.length; i++) {
-          var key = nodes[i].getAttribute('data-i18n');
-          if (dict[key]) {
-            if (key === 'androidGuide' || key === 'iosGuide') nodes[i].innerHTML = dict[key];
-            else nodes[i].textContent = dict[key];
-          }
-        }
-        populateAuthSelects();
-        renderAll();
-      }
-
-      function switchView(viewName) {
-        state.view = viewName;
-        ['explore', 'services', 'dashboard'].forEach(function (v) {
-          var sec = document.getElementById('view-' + v);
-          if (sec) sec.classList.toggle('hidden', v !== viewName);
-        });
-
-        var navBtns = document.querySelectorAll('[data-action="nav"]');
-        for (var i = 0; i < navBtns.length; i++) {
-          var isAct = navBtns[i].getAttribute('data-view') === viewName;
-          navBtns[i].classList.toggle('active', isAct);
-        }
-
-        if (viewName === 'dashboard') renderDashboard();
-        if (viewName === 'services') renderWorkers();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
+// ... existing code ...
       /* ==================== 6. RENDERERS ==================== */
       function renderAll() {
+        renderAdBanner();
         renderCategoryBar();
         renderMerchantsAndListings();
         renderWorkers();
@@ -2002,41 +412,33 @@
         if (state.view === 'dashboard') renderDashboard();
       }
 
+      function renderAdBanner() {
+        var slot = document.getElementById('home-ad-banner');
+        if (!slot) return;
+        var ps = state.platformSettings || DEFAULT_PLATFORM_SETTINGS;
+        if (!ps.adBannerEnabled) {
+          slot.innerHTML = '';
+          return;
+        }
+        var dict = I18N[state.lang] || I18N.en;
+        var linkedMerchant = ps.adMerchantId ? state.merchants.find(function (m) { return m.id === ps.adMerchantId; }) : null;
+        slot.innerHTML = '<div class="ad-banner">' +
+          '<div style="flex:1;min-width:220px;">' +
+            '<span class="ad-pill">' + esc(dict.sponsoredTag || 'SPONSORED AD') + '</span>' +
+            '<div style="font-size:16px;font-weight:900;color:var(--espresso);line-height:1.25;">' + esc(ps.adTitle || '') + '</div>' +
+            '<div style="font-size:12.5px;color:#4A433D;margin-top:3px;">' + esc(ps.adSubtitle || '') + '</div>' +
+          '</div>' +
+          '<div class="card-actions-flex">' +
+            (ps.adPhone ? '<a href="tel:' + esc(ps.adPhone) + '" class="btn btn-sm btn-primary">' + esc(ps.adButtonText || '📞 Call Now') + '</a>' : '') +
+            (linkedMerchant ? '<button type="button" class="btn btn-sm btn-outline" data-action="ad-open-merchant" data-name="' + esc(linkedMerchant.name) + '">🏪 View Shop</button>' : '') +
+          '</div>' +
+        '</div>';
+      }
+
       function renderCategoryBar() {
-        var bar = document.getElementById('category-bar');
-        var allCats = getAllActiveCategories();
-        var chips = ['All'].concat(allCats.slice(0, 7));
-        allCats.slice(7).forEach(function (k) {
-          if (!MERCHANT_CATEGORIES.some(function (c) { return c.key === k; })) chips.push(k);
-        });
-        if (state.category !== 'All' && chips.indexOf(state.category) === -1) chips.splice(1, 0, state.category);
-
-        bar.innerHTML = chips.map(function (catKey) {
-          var act = state.category === catKey ? ' active' : '';
-          var icon = catKey === 'All' ? '✨' : getCategoryIcon(catKey);
-          return '<button type="button" class="cat-pill' + act + '" data-action="select-cat" data-cat="' + esc(catKey) + '">' +
-            icon + ' ' + esc(getCategoryLabel(catKey)) +
-          '</button>';
-        }).join('');
-      }
-
-      function renderAllCategoriesModal() {
-        var grid = document.getElementById('all-categories-grid');
-        var allCats = ['All'].concat(getAllActiveCategories());
-        grid.innerHTML = allCats.map(function (catKey) {
-          var count = catKey === 'All'
-            ? state.merchants.length
-            : state.merchants.filter(function (m) { return m.category === catKey; }).length;
-          var act = state.category === catKey ? ' active' : '';
-          var icon = catKey === 'All' ? '✨' : getCategoryIcon(catKey);
-          return '<button type="button" class="cat-drawer-item' + act + '" data-action="select-cat-modal" data-cat="' + esc(catKey) + '">' +
-            '<span>' + icon + ' ' + esc(getCategoryLabel(catKey)) + '</span>' +
-            '<span class="cat-drawer-count">' + count + '</span>' +
-          '</button>';
-        }).join('');
-      }
-
+// ... existing code ...
       function renderMerchantsAndListings() {
+        var dict = I18N[state.lang] || I18N.en;
         var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
         var sort = document.getElementById('sort-select').value;
 
@@ -2047,12 +449,30 @@
           return catOk && qOk;
         });
 
+        // Priority sort: Featured merchants first, then Verified
+        merchants.sort(function (a, b) {
+          var fa = a.featured ? 1 : 0;
+          var fb = b.featured ? 1 : 0;
+          if (fb !== fa) return fb - fa;
+          var va = a.verified ? 1 : 0;
+          var vb = b.verified ? 1 : 0;
+          return vb - va;
+        });
+
         document.getElementById('merchants-count').textContent = merchants.length + ' Active';
         document.getElementById('merchants-grid').innerHTML = merchants.length ? merchants.map(function (m) {
-          return '<div class="card">' +
+          var badges = '';
+          if (m.featured || m.verified) {
+            badges = '<div class="badge-row">' +
+              (m.featured ? '<span class="badge-featured">' + esc(dict.featuredBadge || '⭐ Featured') + '</span>' : '') +
+              (m.verified ? '<span class="badge-verified">' + esc(dict.verifiedBadge || '✓ Verified') + '</span>' : '') +
+            '</div>';
+          }
+          return '<div class="card"' + (m.featured ? ' style="border-color:var(--amber);box-shadow:0 4px 14px rgba(224,159,62,0.18);"' : '') + '>' +
             '<div class="card-top">' +
               '<div class="emoji-box">' + esc(m.icon || getCategoryIcon(m.category)) + '</div>' +
               '<div style="flex:1;min-width:0;">' +
+                badges +
                 '<div class="card-title">' + esc(m.name) + '</div>' +
                 '<div class="card-meta">📍 ' + esc(m.location) + ' • ' + esc(getCategoryLabel(m.category)) + '</div>' +
                 '<div class="card-desc">' + esc(m.description || '') + '</div>' +
@@ -2076,16 +496,32 @@
         });
 
         if (sort === 'price-asc') listings.sort(function (a, b) { return a.price - b.price; });
-        if (sort === 'price-desc') listings.sort(function (a, b) { return b.price - a.price; });
+        else if (sort === 'price-desc') listings.sort(function (a, b) { return b.price - a.price; });
+        else {
+          listings.sort(function (a, b) {
+            var ma = state.merchants.find(function (m) { return m.id === a.merchantId; });
+            var mb = state.merchants.find(function (m) { return m.id === b.merchantId; });
+            return ((mb && mb.featured) ? 1 : 0) - ((ma && ma.featured) ? 1 : 0);
+          });
+        }
 
         document.getElementById('listings-count').textContent = listings.length + ' Items';
         document.getElementById('listings-grid').innerHTML = listings.length ? listings.map(function (l) {
+          var merch = state.merchants.find(function (m) { return m.id === l.merchantId; });
+          var badges = '';
+          if (merch && (merch.featured || merch.verified)) {
+            badges = '<div class="badge-row" style="margin-bottom:5px;">' +
+              (merch.featured ? '<span class="badge-featured">' + esc(dict.featuredBadge || '⭐ Featured') + '</span>' : '') +
+              (merch.verified ? '<span class="badge-verified">' + esc(dict.verifiedBadge || '✓ Verified') + '</span>' : '') +
+            '</div>';
+          }
           return '<div class="card">' +
             '<div class="product-banner">' +
               esc(l.emoji || getCategoryIcon(l.category)) +
               '<span class="stock-badge ' + (l.available ? 'stock-in' : 'stock-out') + '">' + (l.available ? 'In Stock' : 'Sold Out') + '</span>' +
             '</div>' +
             '<div>' +
+              badges +
               '<div class="card-meta" style="color:var(--terracotta);">' + esc(getCategoryLabel(l.category)) + '</div>' +
               '<div class="card-title">' + esc(l.title) + '</div>' +
               '<div class="card-desc">' + esc(l.description || '') + '</div>' +
@@ -2106,17 +542,34 @@
       }
 
       function renderWorkers() {
+        var dict = I18N[state.lang] || I18N.en;
         var q = (document.getElementById('worker-search').value || '').trim().toLowerCase();
         var list = state.workers.filter(function (w) {
           return !q || w.name.toLowerCase().indexOf(q) !== -1 || w.trade.toLowerCase().indexOf(q) !== -1 || w.location.toLowerCase().indexOf(q) !== -1 || (w.bio || '').toLowerCase().indexOf(q) !== -1;
         });
 
+        // Priority sort: Featured workers first, then Verified
+        list.sort(function (a, b) {
+          var fa = a.featured ? 1 : 0;
+          var fb = b.featured ? 1 : 0;
+          if (fb !== fa) return fb - fa;
+          return (b.verified ? 1 : 0) - (a.verified ? 1 : 0);
+        });
+
         document.getElementById('workers-count').textContent = list.length + ' Workers';
         document.getElementById('workers-grid').innerHTML = list.length ? list.map(function (w) {
-          return '<div class="card">' +
+          var badges = '';
+          if (w.featured || w.verified) {
+            badges = '<div class="badge-row">' +
+              (w.featured ? '<span class="badge-featured">' + esc(dict.featuredBadge || '⭐ Featured') + '</span>' : '') +
+              (w.verified ? '<span class="badge-verified">' + esc(dict.verifiedBadge || '✓ Verified') + '</span>' : '') +
+            '</div>';
+          }
+          return '<div class="card"' + (w.featured ? ' style="border-color:var(--amber);box-shadow:0 4px 14px rgba(224,159,62,0.18);"' : '') + '>' +
             '<div class="card-top">' +
               '<div class="emoji-box" style="background:var(--emerald-soft);color:var(--emerald);font-weight:900;">' + esc(w.name.charAt(0)) + '</div>' +
               '<div style="flex:1;">' +
+                badges +
                 '<div class="card-title">' + esc(w.name) + '</div>' +
                 '<div class="card-meta" style="color:var(--terracotta);">' + esc(w.trade) + ' • ' + (w.available ? '🟢 Available' : '⚪ Busy') + '</div>' +
                 '<div class="card-meta">📍 ' + esc(w.location) + ' • From ' + Number(w.rate).toLocaleString() + ' ETB</div>' +
@@ -2130,107 +583,18 @@
           '</div>';
         }).join('') : '<div class="panel" style="grid-column:1/-1;text-align:center;">No service workers match your search.</div>';
       }
-
-      function renderBadges() {
-        var totalQty = state.cart.reduce(function (s, item) { return s + item.qty; }, 0);
-        document.getElementById('cart-count').textContent = totalQty;
-        document.getElementById('bnav-cart-badge').textContent = totalQty;
-        document.getElementById('notif-count').textContent = state.notifications.length;
-
-        var activeOrders = getRelevantActiveOrderCount();
-        var hBadge = document.getElementById('header-orders-badge');
-        var bBadge = document.getElementById('bnav-orders-badge');
-        if (activeOrders > 0) {
-          hBadge.textContent = activeOrders;
-          hBadge.classList.remove('hidden');
-          bBadge.textContent = activeOrders;
-          bBadge.classList.remove('hidden');
-        } else {
-          hBadge.classList.add('hidden');
-          bBadge.classList.add('hidden');
-        }
-      }
-
-      function updateHeaderAuthUI() {
-        var dict = I18N[state.lang] || I18N.en;
-        var pill = document.getElementById('user-status-pill');
-        var btn = document.getElementById('header-auth-btn');
-        var lbl = document.getElementById('header-auth-label');
-        if (state.currentUser) {
-          pill.textContent = state.currentUser.name + ' (' + state.currentUser.role.toUpperCase() + ')';
-          btn.setAttribute('data-action', 'sign-out');
-          lbl.textContent = dict.signOut;
-        } else {
-          pill.textContent = 'Guest';
-          btn.setAttribute('data-action', 'open-auth');
-          btn.setAttribute('data-mode', 'login');
-          lbl.textContent = dict.signIn;
-        }
-      }
-
-      /* ==================== 7. CART & FLEXIBLE PAYMENT CHECKOUT ==================== */
-      function getCheckoutPaymentOptions(merchant) {
-        var enabledGlobals = state.paymentMethods.filter(function (pm) { return pm.enabled !== false; });
-        var options = [];
-        var cfg = (merchant && merchant.paymentConfig) || {};
-
-        enabledGlobals.forEach(function (pm) {
-          var mCfg = cfg[pm.id];
-          // If merchant explicitly disabled this method, skip; otherwise include
-          if (mCfg && mCfg.enabled === false) return;
-          options.push({
-            id: pm.id,
-            name: pm.name,
-            type: pm.type,
-            account: (mCfg && mCfg.account) || '',
-            instructions: (mCfg && mCfg.instructions) || pm.note || ''
-          });
-        });
-
-        // Include merchant's own custom payment methods
-        if (merchant && Array.isArray(merchant.customPayments)) {
-          merchant.customPayments.forEach(function (cp) {
-            options.push({
-              id: cp.id,
-              name: cp.name + ' (Shop Custom)',
-              type: 'Custom',
-              account: cp.account || '',
-              instructions: cp.instructions || ''
-            });
-          });
-        }
-        return options;
-      }
-
-      function updateCheckoutPaymentInfo() {
-        var sel = document.getElementById('checkout-payment');
-        var infoBox = document.getElementById('checkout-payment-info');
-        var customWrap = document.getElementById('checkout-custom-payment-wrap');
-        var customInput = document.getElementById('checkout-custom-payment');
-        if (!sel) return;
-
-        var val = sel.value;
-        var isCustom = val === '__CUSTOM__';
-        customWrap.classList.toggle('hidden', !isCustom);
-        customInput.required = isCustom;
-
-        if (isCustom) {
-          infoBox.classList.add('hidden');
-          return;
-        }
-
-        var merchant = state.cart.length ? state.merchants.find(function (m) { return m.id === state.cart[0].merchantId; }) : null;
-        var opts = getCheckoutPaymentOptions(merchant);
-        var chosen = opts.find(function (o) { return o.name === val; });
-
-        if (chosen && (chosen.account || chosen.instructions)) {
-          infoBox.innerHTML = '<strong>💳 ' + esc(chosen.name) + '</strong>' +
-            (chosen.account ? '<div style="margin-top:4px;">Account / Phone: <strong>' + esc(chosen.account) + '</strong> <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;min-height:26px;margin-left:6px;" data-action="copy-phone" data-phone="' + esc(chosen.account) + '">📋 Copy</button></div>' : '') +
-            (chosen.instructions ? '<div class="card-meta" style="margin-top:4px;">' + esc(chosen.instructions) + '</div>' : '');
-          infoBox.classList.remove('hidden');
-        } else {
-          infoBox.classList.add('hidden');
-        }
+// ... existing code ...
+      function updateCheckoutTotals() {
+        var subtotal = state.cart.reduce(function (s, item) { return s + item.price * item.qty; }, 0);
+        var fulfillEl = document.getElementById('checkout-fulfillment');
+        var isDelivery = !fulfillEl || fulfillEl.value === 'Delivery';
+        var fee = (state.cart.length && isDelivery) ? Number((state.platformSettings || DEFAULT_PLATFORM_SETTINGS).deliveryFeeETB || 60) : 0;
+        var subEl = document.getElementById('cart-subtotal-val');
+        var delEl = document.getElementById('cart-delivery-val');
+        var totEl = document.getElementById('cart-total-val');
+        if (subEl) subEl.textContent = subtotal.toLocaleString() + ' ETB';
+        if (delEl) delEl.textContent = fee.toLocaleString() + ' ETB';
+        if (totEl) totEl.innerHTML = (subtotal + fee).toLocaleString() + ' <span>ETB</span>';
       }
 
       function renderCartModal() {
@@ -2247,13 +611,11 @@
 
         if (!state.cart.length) {
           box.innerHTML = '<div class="panel" style="text-align:center;margin-bottom:0;">Your cart is empty. Add products from Bedele merchants!</div>';
-          document.getElementById('cart-total-val').innerHTML = '0 <span>ETB</span>';
+          updateCheckoutTotals();
           return;
         }
 
-        var subtotal = 0;
         box.innerHTML = state.cart.map(function (item) {
-          subtotal += item.price * item.qty;
           return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--cream);">' +
             '<div style="min-width:0;flex:1;">' +
               '<div class="card-title" style="font-size:13.5px;">' + esc(item.title) + '</div>' +
@@ -2266,7 +628,7 @@
             '</div>' +
           '</div>';
         }).join('');
-        document.getElementById('cart-total-val').innerHTML = (subtotal + 50).toLocaleString() + ' <span>ETB</span>';
+        updateCheckoutTotals();
 
         if (state.currentUser) {
           var addr = document.getElementById('checkout-address');
@@ -2275,583 +637,190 @@
           if (!ph.value) ph.value = state.currentUser.phone || '';
         }
       }
-
-      function renderNotificationsModal() {
-        var list = document.getElementById('notifications-list');
-        list.innerHTML = state.notifications.length ? state.notifications.map(function (n) {
-          return '<div class="panel" style="background:var(--cream);margin-bottom:10px;padding:12px;">' +
-            '<div class="card-title" style="font-size:14px;">' + esc(n.title) + '</div>' +
-            '<div class="card-desc">' + esc(n.message) + '</div>' +
-          '</div>';
-        }).join('') : '<p class="card-desc">No notifications yet.</p>';
-      }
-
-      /* ==================== 8. UNIVERSAL ORDER TRACKER CARD ==================== */
-      function renderBuyerOrderCard(o) {
-        var stepIndex = 0;
-        if (o.status === 'Confirmed') stepIndex = 1;
-        else if (o.status === 'Preparing' || o.status === 'Out for Delivery') stepIndex = 2;
-        else if (o.status === 'Delivered') stepIndex = 3;
-
-        var steps = ['Pending', 'Confirmed', 'Preparing / On Way', 'Delivered'];
-        var trackerHTML = o.status === 'Cancelled'
-          ? '<div class="pill" style="background:var(--danger-soft);color:var(--danger);margin:10px 0;">❌ Order Cancelled</div>'
-          : '<div class="tracker-steps">' + steps.map(function (lbl, idx) {
-              var cls = idx < stepIndex ? 'done' : (idx === stepIndex ? 'current' : '');
-              return '<div class="tracker-step ' + cls + '">' + (idx <= stepIndex ? '✓ ' : '') + lbl + '</div>';
-            }).join('') + '</div>';
-
-        var mPhone = o.merchantPhone || (state.merchants.find(function (m) { return m.id === o.merchantId; }) || {}).phone || '+251917112233';
-
-        return '<div class="order-card">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
-            '<strong style="color:var(--terracotta);font-size:14px;">' + esc(o.receiptRef) + '</strong>' +
-            '<span class="pill" style="background:var(--emerald-soft);color:var(--emerald);">' + esc(o.status) + '</span>' +
-          '</div>' +
-          '<div class="card-title" style="margin-top:4px;">🏪 ' + esc(o.merchantName) + ' — ' + Number(o.total).toLocaleString() + ' ETB</div>' +
-          (o.itemsSummary ? '<div class="card-desc">' + esc(o.itemsSummary) + '</div>' : '') +
-          '<div class="card-meta" style="margin-top:4px;">💳 ' + esc(o.paymentMethod) + (o.paymentRef ? ' • Ref: <strong>' + esc(o.paymentRef) + '</strong>' : '') + '</div>' +
-          (o.paymentNote ? '<div class="card-meta">📝 ' + esc(o.paymentNote) + '</div>' : '') +
-          '<div class="card-meta">📍 ' + esc(o.deliveryAddress) + '</div>' +
-          trackerHTML +
-          '<div class="card-actions-flex" style="margin-top:8px;">' +
-            '<a href="tel:' + esc(mPhone) + '" class="btn btn-sm btn-primary">📞 Call Merchant</a>' +
-            (o.status === 'Pending' ? '<button type="button" class="btn btn-sm btn-danger" data-action="buyer-cancel-order" data-id="' + esc(o.id) + '">Cancel Order</button>' : '') +
-            (o.status !== 'Delivered' && o.status !== 'Cancelled' ? '<button type="button" class="btn btn-sm btn-emerald" data-action="buyer-mark-received" data-id="' + esc(o.id) + '">✅ Mark Received</button>' : '') +
-          '</div>' +
-        '</div>';
-      }
-
-      /* ==================== 9. PAYMENT SETUP COMPONENT (MERCHANT & WORKER) ==================== */
-      function renderPaymentSetupSection(entity, entityType) {
-        var cfg = entity.paymentConfig || {};
-        var customs = Array.isArray(entity.customPayments) ? entity.customPayments : [];
-
-        return '<div class="panel">' +
-            '<h3>💳 Accepted Payment Methods Setup</h3>' +
-            '<p class="card-desc" style="margin-bottom:12px;">Toggle any payment method on/off and add your account or phone number so buyers see where to pay during checkout.</p>' +
-            '<form id="entity-payment-form" data-entity-type="' + entityType + '" data-entity-id="' + esc(entity.id) + '">' +
-              state.paymentMethods.filter(function (pm) { return pm.enabled !== false; }).map(function (pm) {
-                var c = cfg[pm.id] || { enabled: true, account: '', instructions: '' };
-                var checked = c.enabled !== false ? ' checked' : '';
-                return '<div class="payment-setup-card">' +
-                  '<label style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;margin-bottom:8px;">' +
-                    '<input type="checkbox" name="pm_en_' + esc(pm.id) + '"' + checked + ' style="width:18px;height:18px;" />' +
-                    '<span>' + esc(pm.name) + '</span>' +
-                    '<span class="pill" style="background:var(--amber-soft);color:var(--espresso);margin-left:auto;">' + esc(pm.type) + '</span>' +
-                  '</label>' +
-                  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
-                    '<input type="text" class="form-control" name="pm_acc_' + esc(pm.id) + '" value="' + esc(c.account || '') + '" placeholder="Account / Phone #" />' +
-                    '<input type="text" class="form-control" name="pm_ins_' + esc(pm.id) + '" value="' + esc(c.instructions || '') + '" placeholder="Instructions (optional)" />' +
-                  '</div>' +
-                '</div>';
-              }).join('') +
-              '<button type="submit" class="btn btn-emerald" style="width:100%;">💾 Save Payment Setup</button>' +
-            '</form>' +
-          '</div>' +
-          '<div class="panel">' +
-            '<h3>✨ Add Custom Payment Method</h3>' +
-            '<p class="card-desc" style="margin-bottom:10px;">Add any local bank, SACCO, wallet, or custom payment method not listed above.</p>' +
-            '<form id="entity-custom-payment-form" data-entity-type="' + entityType + '" data-entity-id="' + esc(entity.id) + '">' +
-              '<div class="form-group"><label class="form-label">Payment Method Name *</label><input id="ecp-name" class="form-control" required placeholder="e.g., Bunna Bank, Hibret Bank, Store Credit" /></div>' +
-              '<div class="form-group"><label class="form-label">Account / Phone Number</label><input id="ecp-acc" class="form-control" placeholder="e.g., 1000... or 09..." /></div>' +
-              '<div class="form-group"><label class="form-label">Payment Instructions</label><input id="ecp-ins" class="form-control" placeholder="Optional instructions for customers" /></div>' +
-              '<button type="submit" class="btn btn-primary" style="width:100%;">➕ Add Custom Payment Method</button>' +
-            '</form>' +
-            (customs.length ? '<div style="margin-top:14px;">' + customs.map(function (cp) {
-              return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--cream);">' +
-                '<div><strong>' + esc(cp.name) + '</strong><div class="card-meta">' + esc(cp.account || 'No account #') + (cp.instructions ? ' • ' + esc(cp.instructions) : '') + '</div></div>' +
-                '<button type="button" class="btn btn-sm btn-danger" data-action="remove-entity-custom-pm" data-entity-type="' + entityType + '" data-entity-id="' + esc(entity.id) + '" data-pm-id="' + esc(cp.id) + '">🗑️</button>' +
-              '</div>';
-            }).join('') + '</div>' : '') +
-          '</div>';
-      }
-
-      /* ==================== 10. ROLE-BASED DASHBOARDS ==================== */
-      function renderDashboard() {
-        var confirmSlot = document.getElementById('order-confirm-slot');
-        if (state.lastConfirmedOrder) {
-          var lo = state.lastConfirmedOrder;
-          confirmSlot.innerHTML = '<div class="order-confirm-banner">' +
-            '<div>' +
-              '<div style="font-size:12px;font-weight:800;color:var(--amber-bright);">✅ ORDER CONFIRMED</div>' +
-              '<div style="font-size:16px;font-weight:900;">Order ' + esc(lo.receiptRef) + ' — ' + Number(lo.total).toLocaleString() + ' ETB</div>' +
-              '<div style="font-size:12.5px;opacity:0.9;">Payment: ' + esc(lo.paymentMethod) + ' • Track your live status below.</div>' +
-            '</div>' +
-            '<button type="button" class="btn btn-sm btn-amber" data-action="dismiss-confirm">Got it</button>' +
-          '</div>';
-        } else {
-          confirmSlot.innerHTML = '';
-        }
-
-        var root = document.getElementById('dashboard-root');
-        if (!state.currentUser) {
-          var guestOrders = state.orders.filter(function (o) {
-            return state.guestOrderIds.indexOf(o.id) !== -1;
-          });
-          root.innerHTML = (guestOrders.length ? '<div class="panel">' +
-              '<h3>📦 Your Recent Guest Orders (' + guestOrders.length + ')</h3>' +
-              guestOrders.map(renderBuyerOrderCard).join('') +
-            '</div>' : '') +
-            '<div class="panel" style="text-align:center;max-width:520px;margin:12px auto;padding:24px;">' +
-              '<div style="font-size:40px;margin-bottom:8px;">📊</div>' +
-              '<h3>Sign In or Switch Demo Role</h3>' +
-              '<p class="card-desc" style="margin-bottom:14px;">Sign in to track all your orders, manage your Bedele shop, configure payment methods, or test any dashboard in 1 tap:</p>' +
-              '<div class="card-actions" style="margin-bottom:12px;">' +
-                '<button type="button" class="btn btn-primary" data-action="open-auth" data-mode="login">Sign In</button>' +
-                '<button type="button" class="btn btn-emerald" data-action="open-auth" data-mode="register" data-role="merchant">Register</button>' +
-              '</div>' +
-              '<div class="card-actions-flex" style="justify-content:center;">' +
-                '<button type="button" class="btn btn-sm btn-outline" data-action="quick-role" data-role="customer">👤 Customer Demo</button>' +
-                '<button type="button" class="btn btn-sm btn-outline" data-action="quick-role" data-role="merchant">🏪 Merchant Demo</button>' +
-                '<button type="button" class="btn btn-sm btn-outline" data-action="quick-role" data-role="worker">🛠️ Worker Demo</button>' +
-                '<button type="button" class="btn btn-sm btn-outline" data-action="quick-role" data-role="admin">🛡️ Admin Demo</button>' +
-              '</div>' +
-            '</div>';
-          return;
-        }
-
-        var role = state.currentUser.role;
-        if (role === 'customer') renderCustomerDash(root);
-        else if (role === 'merchant') renderMerchantDash(root);
-        else if (role === 'worker') renderWorkerDash(root);
-        else renderAdminDash(root);
-      }
-
-      function renderCustomerDash(root) {
-        var myOrders = state.orders.filter(function (o) { return o.customerId === state.currentUser.id; });
-        root.innerHTML = '<div class="panel" style="background:var(--espresso);color:#FFF;">' +
-            '<div class="card-meta" style="color:var(--amber-bright);">CUSTOMER DASHBOARD</div>' +
-            '<h2 style="margin:4px 0;">Welcome, ' + esc(state.currentUser.name) + '</h2>' +
-            '<div class="card-meta" style="color:rgba(255,255,255,0.78);">' + esc(state.currentUser.phone || '') + ' • ' + esc(state.currentUser.address || 'Bedele City') + '</div>' +
-          '</div>' +
-          '<div class="panel">' +
-            '<h3>📦 My Orders (' + myOrders.length + ')</h3>' +
-            (myOrders.length ? myOrders.map(renderBuyerOrderCard).join('') : '<p class="card-desc">No orders placed yet. Explore Bedele merchants to order delivery!</p>') +
-          '</div>';
-      }
-
-      function renderMerchantDash(root) {
-        var m = state.merchants.find(function (x) { return x.ownerId === state.currentUser.id; }) || state.merchants[0];
-        var myListings = state.listings.filter(function (l) { return m && l.merchantId === m.id; });
-        var incomingOrders = state.orders.filter(function (o) { return m && o.merchantId === m.id; });
-        var activeIncoming = incomingOrders.filter(isOrderActive).length;
-        var myPurchases = state.orders.filter(function (o) { return o.customerId === state.currentUser.id; });
-
-        var tabs = [
-          { id: 'incoming', label: '🚚 Incoming (' + activeIncoming + ')' },
-          { id: 'products', label: '🛍️ Products (' + myListings.length + ')' },
-          { id: 'payments', label: '💳 Payment Setup' },
-          { id: 'purchases', label: '📦 My Purchases (' + myPurchases.length + ')' },
-          { id: 'profile', label: '🏪 Shop Profile' }
-        ];
-
-        var content = '';
-        if (state.merchantTab === 'incoming') {
-          content = '<div class="panel"><h3>🚚 Incoming Customer Orders (' + incomingOrders.length + ')</h3>' +
-            (incomingOrders.length ? incomingOrders.map(function (o) {
-              return '<div class="order-card">' +
-                '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
-                  '<strong style="color:var(--terracotta);">' + esc(o.receiptRef) + ' • ' + Number(o.total).toLocaleString() + ' ETB</strong>' +
-                  '<select class="form-control" style="width:auto;min-height:36px;padding:6px 10px;" data-action="order-status" data-id="' + esc(o.id) + '">' +
-                    ['Pending', 'Confirmed', 'Preparing', 'Out for Delivery', 'Delivered', 'Cancelled'].map(function (s) {
-                      return '<option' + (o.status === s ? ' selected' : '') + '>' + s + '</option>';
-                    }).join('') +
-                  '</select>' +
-                '</div>' +
-                (o.itemsSummary ? '<div class="card-title" style="font-size:13.5px;">' + esc(o.itemsSummary) + '</div>' : '') +
-                '<div class="card-meta">👤 ' + esc(o.customerName) + ' • 📍 ' + esc(o.deliveryAddress) + '</div>' +
-                '<div class="card-meta">💳 ' + esc(o.paymentMethod) + (o.paymentRef ? ' • Ref: <strong>' + esc(o.paymentRef) + '</strong>' : '') + '</div>' +
-                (o.paymentNote ? '<div class="card-meta">📝 ' + esc(o.paymentNote) + '</div>' : '') +
-                '<div class="card-actions-flex" style="margin-top:8px;">' +
-                  '<a href="tel:' + esc(o.customerPhone) + '" class="btn btn-sm btn-emerald">📞 Call Customer (' + esc(o.customerPhone) + ')</a>' +
-                '</div>' +
-              '</div>';
-            }).join('') : '<p class="card-desc">No incoming orders yet.</p>') + '</div>';
-        } else if (state.merchantTab === 'products') {
-          content = '<div class="panel">' +
-              '<h3>➕ Add New Product Listing</h3>' +
-              '<form id="add-listing-form" data-merchant-id="' + esc(m.id) + '">' +
-                '<div class="form-group"><label class="form-label">Product Title</label><input id="nl-title" class="form-control" required placeholder="e.g., 1kg Buno Coffee or Cement Bag" /></div>' +
-                '<div class="form-group"><label class="form-label">Price (ETB)</label><input id="nl-price" type="number" class="form-control" required placeholder="850" /></div>' +
-                '<div class="form-group"><label class="form-label">Category</label><select id="nl-cat" class="form-control">' + buildCategoryOptionsHTML(m.category) + '</select></div>' +
-                '<div id="nl-custom-wrap" class="form-group hidden"><label class="form-label">Custom Category *</label><input id="nl-custom-cat" class="form-control" placeholder="Enter any custom category" /></div>' +
-                '<div class="form-group"><label class="form-label">Description</label><input id="nl-desc" class="form-control" placeholder="Short description" /></div>' +
-                '<button type="submit" class="btn btn-emerald" style="width:100%;">Publish Product</button>' +
-              '</form>' +
-            '</div>' +
-            '<div class="panel"><h3>🛍️ Your Products (' + myListings.length + ')</h3>' +
-              myListings.map(function (l) {
-                return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--cream);">' +
-                  '<div><strong>' + esc(l.title) + '</strong><div class="card-meta">' + l.price + ' ETB • ' + esc(getCategoryLabel(l.category)) + '</div></div>' +
-                  '<div class="card-actions-flex">' +
-                    '<button type="button" class="btn btn-sm ' + (l.available ? 'btn-emerald' : 'btn-outline') + '" data-action="toggle-listing" data-id="' + esc(l.id) + '">' + (l.available ? 'In Stock' : 'Sold Out') + '</button>' +
-                    '<button type="button" class="btn btn-sm btn-danger" data-action="delete-listing" data-id="' + esc(l.id) + '">🗑️</button>' +
-                  '</div>' +
-                '</div>';
-              }).join('') +
-            '</div>';
-        } else if (state.merchantTab === 'payments') {
-          content = renderPaymentSetupSection(m, 'merchant');
-        } else if (state.merchantTab === 'purchases') {
-          content = '<div class="panel"><h3>📦 My Purchases (' + myPurchases.length + ')</h3>' +
-            (myPurchases.length ? myPurchases.map(renderBuyerOrderCard).join('') : '<p class="card-desc">You haven\'t placed any orders from other shops yet.</p>') + '</div>';
-        } else {
-          content = '<div class="panel">' +
-            '<h3>🏪 Edit Business Profile</h3>' +
-            '<form id="merchant-profile-form" data-merchant-id="' + esc(m.id) + '">' +
-              '<div class="form-group"><label class="form-label">Business Name</label><input id="mp-name" class="form-control" required value="' + esc(m.name) + '" /></div>' +
-              '<div class="form-group"><label class="form-label">Business Category</label><select id="mp-cat" class="form-control">' + buildCategoryOptionsHTML(m.category) + '</select></div>' +
-              '<div id="mp-custom-wrap" class="form-group hidden"><label class="form-label">Custom Business Category *</label><input id="mp-custom-cat" class="form-control" placeholder="e.g., Veterinary Pharmacy, Goldsmith" /></div>' +
-              '<div class="form-group"><label class="form-label">Location in Bedele</label><input id="mp-loc" class="form-control" required value="' + esc(m.location) + '" /></div>' +
-              '<div class="form-group"><label class="form-label">Phone Number</label><input id="mp-phone" class="form-control" required value="' + esc(m.phone) + '" /></div>' +
-              '<button type="submit" class="btn btn-primary" style="width:100%;">Save Profile</button>' +
-            '</form>' +
-          '</div>';
-        }
-
-        root.innerHTML = '<div class="panel" style="background:linear-gradient(135deg,var(--terracotta),var(--terracotta-dark));color:#FFF;">' +
-            '<div class="card-meta" style="color:var(--amber-bright);">MERCHANT DASHBOARD</div>' +
-            '<h2 style="margin:4px 0;">' + esc(m.name) + '</h2>' +
-            '<div class="card-meta" style="color:rgba(255,255,255,0.88);">🏷️ ' + esc(getCategoryLabel(m.category)) + ' • 📍 ' + esc(m.location) + '</div>' +
-          '</div>' +
-          '<div class="cat-bar" style="margin-bottom:12px;">' +
-            tabs.map(function (t) {
-              return '<button type="button" class="cat-pill' + (state.merchantTab === t.id ? ' active' : '') + '" data-action="merchant-tab" data-tab="' + t.id + '">' + t.label + '</button>';
-            }).join('') +
-          '</div>' +
-          content;
-      }
-
-      function renderWorkerDash(root) {
-        var w = state.workers.find(function (x) { return x.ownerId === state.currentUser.id; }) || state.workers[0];
-        var myPurchases = state.orders.filter(function (o) { return o.customerId === state.currentUser.id; });
-        var tabs = [
-          { id: 'profile', label: '🛠️ Service Profile' },
-          { id: 'payments', label: '💳 Payment Setup' },
-          { id: 'purchases', label: '📦 My Purchases (' + myPurchases.length + ')' }
-        ];
-
-        var content = '';
-        if (state.workerTab === 'profile') {
-          content = '<div class="panel">' +
-            '<h3>🛠️ Update Your Service Profile</h3>' +
-            '<form id="worker-profile-form" data-worker-id="' + esc(w.id) + '">' +
-              '<div class="form-group"><label class="form-label">Trade / Skill</label><select id="wp-trade" class="form-control">' + buildTradeOptionsHTML(w.trade) + '</select></div>' +
-              '<div id="wp-custom-wrap" class="form-group hidden"><label class="form-label">Custom Service Trade *</label><input id="wp-custom-trade" class="form-control" placeholder="Enter your custom service" /></div>' +
-              '<div class="form-group"><label class="form-label">Starting Rate (ETB)</label><input id="wp-rate" type="number" class="form-control" required value="' + esc(w.rate) + '" /></div>' +
-              '<div class="form-group"><label class="form-label">Phone Number (Customers Call Directly)</label><input id="wp-phone" class="form-control" required value="' + esc(w.phone) + '" /></div>' +
-              '<div class="form-group"><label class="form-label">Area in Bedele</label><input id="wp-loc" class="form-control" required value="' + esc(w.location) + '" /></div>' +
-              '<div class="form-group"><label class="form-label">Service Description</label><textarea id="wp-bio" class="form-control" rows="3">' + esc(w.bio || '') + '</textarea></div>' +
-              '<div class="form-group" style="display:flex;align-items:center;gap:8px;">' +
-                '<input id="wp-avail" type="checkbox"' + (w.available ? ' checked' : '') + ' style="width:20px;height:20px;" />' +
-                '<label for="wp-avail" style="font-weight:700;font-size:13px;">Available for Hire Now</label>' +
-              '</div>' +
-              '<button type="submit" class="btn btn-emerald" style="width:100%;">Save Worker Profile</button>' +
-            '</form>' +
-          '</div>';
-        } else if (state.workerTab === 'payments') {
-          content = renderPaymentSetupSection(w, 'worker');
-        } else {
-          content = '<div class="panel"><h3>📦 My Purchases (' + myPurchases.length + ')</h3>' +
-            (myPurchases.length ? myPurchases.map(renderBuyerOrderCard).join('') : '<p class="card-desc">You haven\'t placed any marketplace orders yet.</p>') + '</div>';
-        }
-
-        root.innerHTML = '<div class="panel" style="background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));color:#FFF;">' +
-            '<div class="card-meta" style="color:var(--amber-bright);">SERVICE WORKER DASHBOARD</div>' +
-            '<h2 style="margin:4px 0;">' + esc(w.name) + ' — ' + esc(w.trade) + '</h2>' +
-            '<div class="card-meta" style="color:rgba(255,255,255,0.88);">📞 ' + esc(w.phone) + ' • 📍 ' + esc(w.location) + '</div>' +
-          '</div>' +
-          '<div class="cat-bar" style="margin-bottom:12px;">' +
-            tabs.map(function (t) {
-              return '<button type="button" class="cat-pill' + (state.workerTab === t.id ? ' active' : '') + '" data-action="worker-tab" data-tab="' + t.id + '">' + t.label + '</button>';
-            }).join('') +
-          '</div>' +
-          content;
-      }
-
+// ... existing code ...
       function renderAdminDash(root) {
-        var revenue = state.orders.reduce(function (s, o) { return s + (Number(o.total) || 0); }, 0);
+        var ps = state.platformSettings || DEFAULT_PLATFORM_SETTINGS;
+        var validOrders = state.orders.filter(function (o) { return o.status !== 'Cancelled'; });
+        var gmv = validOrders.reduce(function (s, o) { return s + (Number(o.totalETB || o.total) || 0); }, 0);
+        var deliveryProfit = validOrders.reduce(function (s, o) { return s + (Number(o.platformDeliveryProfitETB) || 0); }, 0);
+        var riderPayoutTotal = validOrders.reduce(function (s, o) { return s + (Number(o.riderPayoutETB) || 0); }, 0);
+        var commissionsTotal = validOrders.reduce(function (s, o) { return s + (Number(o.platformCommissionETB) || 0); }, 0);
+        var adsSubRevenue = state.revenueLogs.reduce(function (s, r) { return s + (Number(r.amountETB) || 0); }, 0);
+        var totalPlatformEarnings = deliveryProfit + commissionsTotal + adsSubRevenue;
+
         var tabs = [
-          { id: 'orders', label: 'Orders (' + state.orders.length + ')' },
+          { id: 'monetization', label: '💰 Earnings & Monetization' },
+          { id: 'merchants', label: '🏪 Merchants (' + state.merchants.length + ')' },
+          { id: 'workers', label: '🛠️ Workers (' + state.workers.length + ')' },
+          { id: 'orders', label: '📦 Orders (' + state.orders.length + ')' },
           { id: 'payments', label: '💳 Payment Methods (' + state.paymentMethods.length + ')' },
-          { id: 'users', label: 'Users (' + state.users.length + ')' },
-          { id: 'merchants', label: 'Merchants (' + state.merchants.length + ')' },
-          { id: 'workers', label: 'Workers (' + state.workers.length + ')' },
-          { id: 'listings', label: 'Listings (' + state.listings.length + ')' }
+          { id: 'users', label: '👤 Users (' + state.users.length + ')' },
+          { id: 'listings', label: '🛍️ Listings (' + state.listings.length + ')' }
         ];
 
         var bodyHtml = '';
-        if (state.adminTab === 'payments') {
-          bodyHtml = '<form id="admin-add-pm-form" style="background:var(--cream);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
-              '<h4 style="margin-bottom:10px;font-size:14px;">➕ Add Platform-Wide Payment Method</h4>' +
-              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">' +
-                '<input id="apm-name" class="form-control" required placeholder="Method Name (e.g., Bunna Bank)" />' +
-                '<select id="apm-type" class="form-control"><option>Mobile Money</option><option>Bank</option><option>Cash</option><option>Other</option></select>' +
-                '<input id="apm-note" class="form-control" placeholder="Short note (optional)" />' +
-              '</div>' +
-              '<button type="submit" class="btn btn-sm btn-emerald">Add Global Payment Method</button>' +
-            '</form>' +
-            '<div class="table-wrap"><table><thead><tr><th>Method</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
-            state.paymentMethods.map(function (pm) {
-              return '<tr><td><strong>' + esc(pm.name) + '</strong><div class="card-meta">' + esc(pm.note || '') + '</div></td>' +
-                '<td>' + esc(pm.type) + '</td>' +
-                '<td>' + (pm.enabled !== false ? '🟢 Enabled' : '⚪ Disabled') + '</td>' +
+        if (state.adminTab === 'monetization') {
+          bodyHtml = '<div class="kpi-grid">' +
+              '<div class="kpi-card highlight"><div class="label">Total Platform Earnings</div><div class="value">' + totalPlatformEarnings.toLocaleString() + ' ETB</div><div class="sub">Delivery + Comm. + Ads/Subs</div></div>' +
+              '<div class="kpi-card"><div class="label">Delivery Fee Profit</div><div class="value">' + deliveryProfit.toLocaleString() + ' ETB</div><div class="sub">Rider Payout: ' + riderPayoutTotal.toLocaleString() + ' ETB</div></div>' +
+              '<div class="kpi-card"><div class="label">Order Commissions</div><div class="value">' + commissionsTotal.toLocaleString() + ' ETB</div><div class="sub">Rate: ' + ps.orderCommissionPct + '% on subtotal</div></div>' +
+              '<div class="kpi-card"><div class="label">Ads, Featured &amp; Verified</div><div class="value">' + adsSubRevenue.toLocaleString() + ' ETB</div><div class="sub">' + state.revenueLogs.length + ' logged payments</div></div>' +
+              '<div class="kpi-card"><div class="label">Total Marketplace GMV</div><div class="value">' + gmv.toLocaleString() + ' ETB</div><div class="sub">' + validOrders.length + ' active/done orders</div></div>' +
+            '</div>' +
+
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:16px;">' +
+              // Ad Banner Manager
+              '<form id="admin-ad-form" class="panel" style="background:var(--cream);margin-bottom:0;">' +
+                '<h3>📢 Home-Screen Ad Banner Manager</h3>' +
+                '<div class="form-group" style="display:flex;align-items:center;gap:8px;">' +
+                  '<input id="ad-enabled" type="checkbox"' + (ps.adBannerEnabled ? ' checked' : '') + ' style="width:20px;height:20px;" />' +
+                  '<label for="ad-enabled" style="font-weight:800;font-size:13px;">Show Sponsored Ad Banner on Home Screen</label>' +
+                '</div>' +
+                '<div class="form-group"><label class="form-label">Headline / Title</label><input id="ad-title" class="form-control" required value="' + esc(ps.adTitle || '') + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Subtitle / Offer Text</label><input id="ad-subtitle" class="form-control" value="' + esc(ps.adSubtitle || '') + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Button Text</label><input id="ad-btn" class="form-control" value="' + esc(ps.adButtonText || '📞 Call Now') + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Advertiser Phone Number</label><input id="ad-phone" class="form-control" value="' + esc(ps.adPhone || '') + '" placeholder="+251917..." /></div>' +
+                '<div class="form-group"><label class="form-label">Optional Linked Merchant</label><select id="ad-merchant" class="form-control"><option value="">None</option>' +
+                  state.merchants.map(function (m) {
+                    return '<option value="' + esc(m.id) + '"' + (ps.adMerchantId === m.id ? ' selected' : '') + '>' + esc(m.name) + '</option>';
+                  }).join('') +
+                '</select></div>' +
+                '<button type="submit" class="btn btn-primary" style="width:100%;">💾 Save Ad Banner</button>' +
+              '</form>' +
+
+              // Delivery Fee & Commission Settings
+              '<form id="admin-fee-form" class="panel" style="background:var(--cream);margin-bottom:0;">' +
+                '<h3>⚙️ Delivery Fee &amp; Commission Settings</h3>' +
+                '<div class="form-group"><label class="form-label">Bedele Delivery Fee (ETB)</label><input id="set-del-fee" type="number" min="0" class="form-control" required value="' + esc(ps.deliveryFeeETB) + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Platform Delivery Share (%) — Rest goes to Rider</label><input id="set-del-share" type="number" min="0" max="100" class="form-control" required value="' + esc(ps.platformDeliverySharePct) + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Order Commission (%) on Item Subtotal</label><input id="set-comm-pct" type="number" min="0" max="50" class="form-control" required value="' + esc(ps.orderCommissionPct) + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Suggested Featured Fee (ETB/mo)</label><input id="set-feat-fee" type="number" min="0" class="form-control" value="' + esc(ps.featuredFeeETB || 500) + '" /></div>' +
+                '<div class="form-group"><label class="form-label">Suggested Verified Badge Fee (ETB/mo)</label><input id="set-ver-fee" type="number" min="0" class="form-control" value="' + esc(ps.verifiedFeeETB || 200) + '" /></div>' +
+                '<button type="submit" class="btn btn-emerald" style="width:100%;">💾 Save Fee Settings</button>' +
+              '</form>' +
+            '</div>' +
+
+            // Log Monetization Payment Form + Table
+            '<div class="panel" style="background:var(--cream);">' +
+              '<h3>🧾 Log Monetization Payment (Ads, Featured, Verified, Pro)</h3>' +
+              '<form id="admin-revlog-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px;">' +
+                '<input id="rl-payer" class="form-control" required placeholder="Payer / Shop Name" />' +
+                '<select id="rl-type" class="form-control"><option>Featured Shop</option><option>Verified Badge</option><option>Home Ad Banner</option><option>Pro Subscription</option></select>' +
+                '<input id="rl-amount" type="number" min="1" class="form-control" required placeholder="Amount (ETB)" />' +
+                '<select id="rl-method" class="form-control"><option>Telebirr</option><option>CBE Birr</option><option>Coopay-Ebirr</option><option>Cash</option><option>Bank Transfer</option></select>' +
+                '<input id="rl-note" class="form-control" placeholder="Note / Ref (optional)" />' +
+                '<button type="submit" class="btn btn-emerald">➕ Log Payment</button>' +
+              '</form>' +
+              '<div class="table-wrap"><table><thead><tr><th>Payer</th><th>Type</th><th>Amount</th><th>Method</th><th>Note</th><th>Action</th></tr></thead><tbody>' +
+                (state.revenueLogs.length ? state.revenueLogs.map(function (r) {
+                  return '<tr><td><strong>' + esc(r.payerName) + '</strong></td><td>' + esc(r.type) + '</td><td><strong>' + Number(r.amountETB).toLocaleString() + ' ETB</strong></td><td>' + esc(r.method) + '</td><td>' + esc(r.note || '—') + '</td>' +
+                    '<td><button type="button" class="btn btn-sm btn-danger" data-action="admin-delete-revlog" data-id="' + esc(r.id) + '">🗑️</button></td></tr>';
+                }).join('') : '<tr><td colspan="6" style="text-align:center;">No monetization payments logged yet.</td></tr>') +
+              '</tbody></table></div>' +
+            '</div>' +
+
+            // Order Earnings Breakdown Table
+            '<div class="panel" style="margin-bottom:0;">' +
+              '<h3>📊 Order Earnings Breakdown</h3>' +
+              '<div class="table-wrap"><table><thead><tr><th>Receipt</th><th>Subtotal</th><th>Delivery Fee</th><th>Platform Cut</th><th>Status</th></tr></thead><tbody>' +
+                (state.orders.length ? state.orders.map(function (o) {
+                  var pCut = (Number(o.platformDeliveryProfitETB) || 0) + (Number(o.platformCommissionETB) || 0);
+                  return '<tr><td><strong>' + esc(o.receiptRef) + '</strong></td><td>' + Number(o.subtotalETB || o.total || 0).toLocaleString() + ' ETB</td><td>' + Number(o.deliveryFeeETB || 0).toLocaleString() + ' ETB</td><td><strong style="color:var(--emerald);">' + pCut.toLocaleString() + ' ETB</strong></td><td>' + esc(o.status) + '</td></tr>';
+                }).join('') : '<tr><td colspan="5" style="text-align:center;">No orders yet.</td></tr>') +
+              '</tbody></table></div>' +
+            '</div>';
+        } else if (state.adminTab === 'payments') {
+// ... existing code ...
+        } else if (state.adminTab === 'merchants') {
+          bodyHtml = '<div class="table-wrap"><table><thead><tr><th>Business</th><th>Category</th><th>Badges</th><th>Monetization Toggles</th></tr></thead><tbody>' +
+            state.merchants.map(function (m) {
+              return '<tr><td><strong>' + esc(m.name) + '</strong><div class="card-meta">📍 ' + esc(m.location) + '</div></td>' +
+                '<td>' + esc(getCategoryLabel(m.category)) + '</td>' +
+                '<td>' + (m.featured ? '<span class="badge-featured">⭐ Featured</span> ' : '') + (m.verified ? '<span class="badge-verified">✓ Verified</span>' : '') + (!m.featured && !m.verified ? '—' : '') + '</td>' +
                 '<td class="card-actions-flex">' +
-                  '<button type="button" class="btn btn-sm btn-outline" data-action="admin-toggle-pm" data-id="' + esc(pm.id) + '">' + (pm.enabled !== false ? 'Disable' : 'Enable') + '</button>' +
-                  '<button type="button" class="btn btn-sm btn-danger" data-action="admin-delete-pm" data-id="' + esc(pm.id) + '">🗑️</button>' +
+                  '<button type="button" class="btn btn-sm ' + (m.featured ? 'btn-amber' : 'btn-outline') + '" data-action="admin-toggle-merchant-featured" data-id="' + esc(m.id) + '">' + (m.featured ? '★ Unfeature' : '⭐ Feature') + '</button>' +
+                  '<button type="button" class="btn btn-sm ' + (m.verified ? 'btn-emerald' : 'btn-outline') + '" data-action="admin-toggle-merchant-verified" data-id="' + esc(m.id) + '">' + (m.verified ? '✓ Unverify' : '✓ Verify') + '</button>' +
                 '</td></tr>';
             }).join('') + '</tbody></table></div>';
-        } else if (state.adminTab === 'users') {
-          bodyHtml = '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
-            state.users.map(function (u) {
-              return '<tr><td><strong>' + esc(u.name) + '</strong></td><td>' + esc(u.email) + '</td><td>' + esc(u.role) + '</td><td>' + esc(u.status || 'active') + '</td>' +
-                '<td><button type="button" class="btn btn-sm btn-outline" data-action="admin-toggle-user" data-id="' + esc(u.id) + '">' + (u.status === 'suspended' ? 'Activate' : 'Suspend') + '</button></td></tr>';
-            }).join('') + '</tbody></table></div>';
-        } else if (state.adminTab === 'merchants') {
-          bodyHtml = '<div class="table-wrap"><table><thead><tr><th>Business</th><th>Category</th><th>Location</th><th>Phone</th></tr></thead><tbody>' +
-            state.merchants.map(function (m) {
-              return '<tr><td><strong>' + esc(m.name) + '</strong></td><td>' + esc(getCategoryLabel(m.category)) + '</td><td>' + esc(m.location) + '</td><td>' + esc(m.phone) + '</td></tr>';
-            }).join('') + '</tbody></table></div>';
         } else if (state.adminTab === 'workers') {
-          bodyHtml = '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Trade</th><th>Rate</th><th>Phone</th></tr></thead><tbody>' +
+          bodyHtml = '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Trade</th><th>Badges</th><th>Monetization Toggles</th></tr></thead><tbody>' +
             state.workers.map(function (w) {
-              return '<tr><td><strong>' + esc(w.name) + '</strong></td><td>' + esc(w.trade) + '</td><td>' + w.rate + ' ETB</td><td>' + esc(w.phone) + '</td></tr>';
+              return '<tr><td><strong>' + esc(w.name) + '</strong><div class="card-meta">' + w.rate + ' ETB • ' + esc(w.phone) + '</div></td>' +
+                '<td>' + esc(w.trade) + '</td>' +
+                '<td>' + (w.featured ? '<span class="badge-featured">⭐ Featured</span> ' : '') + (w.verified ? '<span class="badge-verified">✓ Verified</span>' : '') + (!w.featured && !w.verified ? '—' : '') + '</td>' +
+                '<td class="card-actions-flex">' +
+                  '<button type="button" class="btn btn-sm ' + (w.featured ? 'btn-amber' : 'btn-outline') + '" data-action="admin-toggle-worker-featured" data-id="' + esc(w.id) + '">' + (w.featured ? '★ Unfeature' : '⭐ Feature') + '</button>' +
+                  '<button type="button" class="btn btn-sm ' + (w.verified ? 'btn-emerald' : 'btn-outline') + '" data-action="admin-toggle-worker-verified" data-id="' + esc(w.id) + '">' + (w.verified ? '✓ Unverify' : '✓ Verify') + '</button>' +
+                '</td></tr>';
             }).join('') + '</tbody></table></div>';
         } else if (state.adminTab === 'listings') {
-          bodyHtml = '<div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
-            state.listings.map(function (l) {
-              return '<tr><td><strong>' + esc(l.title) + '</strong></td><td>' + esc(getCategoryLabel(l.category)) + '</td><td>' + l.price + ' ETB</td>' +
-                '<td><button type="button" class="btn btn-sm btn-danger" data-action="delete-listing" data-id="' + esc(l.id) + '">Delete</button></td></tr>';
-            }).join('') + '</tbody></table></div>';
-        } else {
-          bodyHtml = '<div class="table-wrap"><table><thead><tr><th>Receipt</th><th>Customer</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead><tbody>' +
-            (state.orders.length ? state.orders.map(function (o) {
-              return '<tr><td><strong>' + esc(o.receiptRef) + '</strong></td><td>' + esc(o.customerName) + '</td><td>' + esc(o.paymentMethod) + (o.paymentRef ? ' (' + esc(o.paymentRef) + ')' : '') + '</td><td>' + o.total + ' ETB</td><td>' + esc(o.status) + '</td></tr>';
-            }).join('') : '<tr><td colspan="5" style="text-align:center;">No transactions yet.</td></tr>') + '</tbody></table></div>';
-        }
-
+// ... existing code ...
         root.innerHTML = '<div class="stats-grid">' +
             '<div class="stat-card"><div class="label">Users</div><div class="value">' + state.users.length + '</div></div>' +
             '<div class="stat-card"><div class="label">Merchants</div><div class="value">' + state.merchants.length + '</div></div>' +
             '<div class="stat-card"><div class="label">Orders</div><div class="value">' + state.orders.length + '</div></div>' +
-            '<div class="stat-card"><div class="label">Revenue (ETB)</div><div class="value">' + revenue.toLocaleString() + '</div></div>' +
+            '<div class="stat-card"><div class="label">Platform Earnings</div><div class="value">' + totalPlatformEarnings.toLocaleString() + ' ETB</div></div>' +
           '</div>' +
-          '<div class="panel">' +
-            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">' +
-              '<h3 style="margin:0;">🛡️ Admin Control Panel</h3>' +
-              '<button type="button" class="btn btn-sm btn-danger" data-action="reset-demo">🔄 Reset Demo Data</button>' +
-            '</div>' +
-            '<div class="cat-bar" style="margin-bottom:12px;">' +
-              tabs.map(function (t) {
-                return '<button type="button" class="cat-pill' + (state.adminTab === t.id ? ' active' : '') + '" data-action="admin-tab" data-tab="' + t.id + '">' + t.label + '</button>';
-              }).join('') +
-            '</div>' +
-            bodyHtml +
-          '</div>';
-      }
-
-      /* ==================== 11. AUTH HELPERS ==================== */
-      function populateAuthSelects() {
-        var bizCat = document.getElementById('auth-biz-cat');
-        var workerTrade = document.getElementById('auth-worker-trade');
-        if (bizCat) bizCat.innerHTML = buildCategoryOptionsHTML(bizCat.value || 'Cafes, Coffee & Bakeries');
-        if (workerTrade) workerTrade.innerHTML = buildTradeOptionsHTML(workerTrade.value || 'Electrician');
-      }
-
-      function toggleAuthRoleFields() {
-        var role = document.getElementById('auth-role').value;
-        document.getElementById('auth-merchant-fields').classList.toggle('hidden', role !== 'merchant');
-        document.getElementById('auth-worker-fields').classList.toggle('hidden', role !== 'worker');
-      }
-
-      function setAuthMode(mode, defaultRole) {
-        state.authMode = mode;
-        var isReg = mode === 'register';
-        document.getElementById('auth-tab-login').classList.toggle('active', !isReg);
-        document.getElementById('auth-tab-register').classList.toggle('active', isReg);
-        document.getElementById('auth-register-fields').classList.toggle('hidden', !isReg);
-        document.getElementById('auth-submit-btn').textContent = isReg ? 'Create Account' : 'Sign In';
-        if (defaultRole) document.getElementById('auth-role').value = defaultRole;
-        populateAuthSelects();
-        toggleAuthRoleFields();
-      }
-
-      function setCurrentUser(user) {
-        state.currentUser = user;
-        try {
-          if (user) localStorage.setItem(SESSION_KEY, user.id);
-          else localStorage.removeItem(SESSION_KEY);
-        } catch (e) {}
-        updateHeaderAuthUI();
-        renderBadges();
-      }
-
-      /* ==================== 12. GLOBAL EVENT DELEGATION ==================== */
-      document.addEventListener('click', function (e) {
-        if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
-          closeAllModals();
-          return;
-        }
-
-        var btn = e.target.closest('[data-action]');
-        if (!btn) return;
-        var action = btn.getAttribute('data-action');
-
-        if (action === 'nav') {
-          switchView(btn.getAttribute('data-view'));
-        } else if (action === 'open-account-menu') {
-          if (state.currentUser) switchView('dashboard');
-          else {
-            setAuthMode('login');
-            openModal('modal-auth');
-          }
-        } else if (action === 'select-cat') {
-          state.category = btn.getAttribute('data-cat');
-          renderCategoryBar();
-          renderMerchantsAndListings();
-        } else if (action === 'open-categories') {
-          renderAllCategoriesModal();
-          openModal('modal-categories');
-        } else if (action === 'select-cat-modal') {
-          state.category = btn.getAttribute('data-cat');
-          closeAllModals();
-          renderCategoryBar();
-          renderMerchantsAndListings();
-        } else if (action === 'copy-phone') {
-          copyText(btn.getAttribute('data-phone'));
-        } else if (action === 'add-cart') {
-          var id = btn.getAttribute('data-id');
-          var item = state.listings.find(function (l) { return l.id === id; });
-          if (!item) return;
-          var existing = state.cart.find(function (c) { return c.id === id; });
-          if (existing) existing.qty += 1;
-          else state.cart.push(Object.assign({}, item, { qty: 1 }));
-          renderBadges();
-          showToast('Added "' + item.title + '" to cart');
-        } else if (action === 'open-cart') {
-          renderCartModal();
-          openModal('modal-cart');
-        } else if (action === 'cart-qty') {
-          var cid = btn.getAttribute('data-id');
-          var delta = Number(btn.getAttribute('data-delta'));
-          var idx = state.cart.findIndex(function (c) { return c.id === cid; });
-          if (idx !== -1) {
-            state.cart[idx].qty += delta;
-            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-            renderBadges();
-            renderCartModal();
-          }
-        } else if (action === 'open-notifications') {
-          renderNotificationsModal();
-          openModal('modal-notifications');
-        } else if (action === 'open-auth') {
-          setAuthMode(btn.getAttribute('data-mode') || 'login', btn.getAttribute('data-role') || 'customer');
-          openModal('modal-auth');
-        } else if (action === 'auth-tab') {
-          setAuthMode(btn.getAttribute('data-mode'));
-        } else if (action === 'sign-out') {
-          setCurrentUser(null);
-          showToast('Signed out');
-          switchView('explore');
-        } else if (action === 'quick-role') {
-          var role = btn.getAttribute('data-role');
-          var found = state.users.find(function (u) { return u.role === role; });
-          if (found) {
-            setCurrentUser(found);
-            showToast('Demo Mode: ' + role.toUpperCase());
-            switchView('dashboard');
-          }
-        } else if (action === 'close-modals') {
-          closeAllModals();
-        } else if (action === 'dismiss-confirm') {
-          state.lastConfirmedOrder = null;
-          renderDashboard();
-        } else if (action === 'install-app') {
-          if (state.deferredPrompt) {
-            state.deferredPrompt.prompt();
-            state.deferredPrompt.userChoice.then(function () { state.deferredPrompt = null; });
-          } else {
-            openModal('modal-install');
-          }
-        } else if (action === 'merchant-tab') {
-          state.merchantTab = btn.getAttribute('data-tab');
-          renderDashboard();
-        } else if (action === 'worker-tab') {
-          state.workerTab = btn.getAttribute('data-tab');
-          renderDashboard();
-        } else if (action === 'admin-tab') {
-          state.adminTab = btn.getAttribute('data-tab');
-          renderDashboard();
-        } else if (action === 'buyer-cancel-order') {
-          var boid = btn.getAttribute('data-id');
-          var bOrd = state.orders.find(function (o) { return o.id === boid; });
-          if (bOrd && bOrd.status === 'Pending') {
-            bOrd.status = 'Cancelled';
-            syncSet('orders', bOrd.id, bOrd);
-            renderAll();
-            showToast('Order ' + bOrd.receiptRef + ' cancelled');
-          }
-        } else if (action === 'buyer-mark-received') {
-          var roid = btn.getAttribute('data-id');
-          var rOrd = state.orders.find(function (o) { return o.id === roid; });
-          if (rOrd) {
-            rOrd.status = 'Delivered';
-            syncSet('orders', rOrd.id, rOrd);
-            renderAll();
-            showToast('Order ' + rOrd.receiptRef + ' marked Delivered!');
-          }
-        } else if (action === 'toggle-listing') {
-          var lid = btn.getAttribute('data-id');
-          var lItem = state.listings.find(function (l) { return l.id === lid; });
-          if (lItem) {
-            lItem.available = !lItem.available;
-            syncSet('listings', lItem.id, lItem);
-            renderAll();
-            showToast('Stock status updated');
-          }
-        } else if (action === 'delete-listing') {
-          var dlid = btn.getAttribute('data-id');
-          state.listings = state.listings.filter(function (l) { return l.id !== dlid; });
-          syncDelete('listings', dlid);
-          renderAll();
-          showToast('Listing deleted');
-        } else if (action === 'admin-toggle-user') {
-          var uid = btn.getAttribute('data-id');
-          var usr = state.users.find(function (u) { return u.id === uid; });
-          if (usr) {
-            usr.status = usr.status === 'suspended' ? 'active' : 'suspended';
-            syncSet('users', usr.id, usr);
-            renderDashboard();
-            showToast('User ' + usr.status);
-          }
-        } else if (action === 'admin-toggle-pm') {
-          var pmid = btn.getAttribute('data-id');
-          var pm = state.paymentMethods.find(function (x) { return x.id === pmid; });
-          if (pm) {
-            pm.enabled = pm.enabled === false ? true : false;
-            syncSet('paymentMethods', pm.id, pm);
-            renderDashboard();
-            showToast(pm.name + (pm.enabled ? ' enabled' : ' disabled'));
-          }
+// ... existing code ...
         } else if (action === 'admin-delete-pm') {
           var dpmid = btn.getAttribute('data-id');
           state.paymentMethods = state.paymentMethods.filter(function (x) { return x.id !== dpmid; });
           syncDelete('paymentMethods', dpmid);
           renderDashboard();
           showToast('Payment method removed');
-        } else if (action === 'remove-entity-custom-pm') {
-          var etype = btn.getAttribute('data-entity-type');
-          var eid = btn.getAttribute('data-entity-id');
-          var cpmid = btn.getAttribute('data-pm-id');
-          var col = etype === 'merchant' ? 'merchants' : 'workers';
-          var ent = state[col].find(function (x) { return x.id === eid; });
-          if (ent && Array.isArray(ent.customPayments)) {
-            ent.customPayments = ent.customPayments.filter(function (c) { return c.id !== cpmid; });
-            syncSet(col, ent.id, ent);
-            renderDashboard();
-            showToast('Custom payment method removed');
+        } else if (action === 'admin-toggle-merchant-featured') {
+          var fmid = btn.getAttribute('data-id');
+          var fm = state.merchants.find(function (x) { return x.id === fmid; });
+          if (fm) {
+            fm.featured = !fm.featured;
+            syncSet('merchants', fm.id, fm);
+            renderAll();
+            showToast(fm.name + (fm.featured ? ' ⭐ Featured!' : ' removed from Featured'));
           }
+        } else if (action === 'admin-toggle-merchant-verified') {
+          var vmid = btn.getAttribute('data-id');
+          var vm = state.merchants.find(function (x) { return x.id === vmid; });
+          if (vm) {
+            vm.verified = !vm.verified;
+            syncSet('merchants', vm.id, vm);
+            renderAll();
+            showToast(vm.name + (vm.verified ? ' ✓ Verified!' : ' unverified'));
+          }
+        } else if (action === 'admin-toggle-worker-featured') {
+          var fwid = btn.getAttribute('data-id');
+          var fw = state.workers.find(function (x) { return x.id === fwid; });
+          if (fw) {
+            fw.featured = !fw.featured;
+            syncSet('workers', fw.id, fw);
+            renderAll();
+            showToast(fw.name + (fw.featured ? ' ⭐ Featured!' : ' removed from Featured'));
+          }
+        } else if (action === 'admin-toggle-worker-verified') {
+          var vwid = btn.getAttribute('data-id');
+          var vw = state.workers.find(function (x) { return x.id === vwid; });
+          if (vw) {
+            vw.verified = !vw.verified;
+            syncSet('workers', vw.id, vw);
+            renderAll();
+            showToast(vw.name + (vw.verified ? ' ✓ Verified!' : ' unverified'));
+          }
+        } else if (action === 'admin-delete-revlog') {
+          var rlid = btn.getAttribute('data-id');
+          state.revenueLogs = state.revenueLogs.filter(function (r) { return r.id !== rlid; });
+          syncDelete('revenueLogs', rlid);
+          renderDashboard();
+          showToast('Revenue log deleted');
+        } else if (action === 'ad-open-merchant') {
+          var mName = btn.getAttribute('data-name') || '';
+          var sIn = document.getElementById('search-input');
+          if (sIn) {
+            sIn.value = mName;
+            state.category = 'All';
+            renderAll();
+            showToast('Showing ' + mName);
+          }
+        } else if (action === 'remove-entity-custom-pm') {
+// ... existing code ...
         } else if (action === 'reset-demo') {
           var fresh = cloneSeed();
           state.users = fresh.users;
@@ -2861,6 +830,8 @@
           state.orders = fresh.orders;
           state.notifications = fresh.notifications;
           state.paymentMethods = fresh.paymentMethods;
+          state.platformSettings = fresh.platformSettings;
+          state.revenueLogs = fresh.revenueLogs;
           saveLocalDB();
           renderAll();
           showToast('Demo data reset to Bedele defaults');
@@ -2876,90 +847,14 @@
           renderMerchantsAndListings();
         } else if (t.id === 'checkout-payment') {
           updateCheckoutPaymentInfo();
+        } else if (t.id === 'checkout-fulfillment') {
+          updateCheckoutTotals();
         } else if (t.id === 'auth-role') {
-          toggleAuthRoleFields();
-        } else if (t.id === 'auth-biz-cat') {
-          var isOther = t.value === 'Other / Custom Category';
-          document.getElementById('auth-biz-custom-wrap').classList.toggle('hidden', !isOther);
-          document.getElementById('auth-biz-custom').required = isOther;
-        } else if (t.id === 'auth-worker-trade') {
-          var isOtherW = t.value === 'Other / Custom Service';
-          document.getElementById('auth-worker-custom-wrap').classList.toggle('hidden', !isOtherW);
-          document.getElementById('auth-worker-custom').required = isOtherW;
-        } else if (t.id === 'mp-cat') {
-          var isOtherMP = t.value === 'Other / Custom Category';
-          document.getElementById('mp-custom-wrap').classList.toggle('hidden', !isOtherMP);
-          document.getElementById('mp-custom-cat').required = isOtherMP;
-        } else if (t.id === 'nl-cat') {
-          var isOtherNL = t.value === 'Other / Custom Category';
-          document.getElementById('nl-custom-wrap').classList.toggle('hidden', !isOtherNL);
-          document.getElementById('nl-custom-cat').required = isOtherNL;
-        } else if (t.id === 'wp-trade') {
-          var isOtherWP = t.value === 'Other / Custom Service';
-          document.getElementById('wp-custom-wrap').classList.toggle('hidden', !isOtherWP);
-          document.getElementById('wp-custom-trade').required = isOtherWP;
-        } else if (t.getAttribute('data-action') === 'order-status') {
-          var oid = t.getAttribute('data-id');
-          var ord = state.orders.find(function (o) { return o.id === oid; });
-          if (ord) {
-            ord.status = t.value;
-            syncSet('orders', ord.id, ord);
-            renderBadges();
-            showToast('Order updated to ' + ord.status);
-          }
-        }
-      });
-
-      document.addEventListener('input', function (e) {
-        if (e.target.id === 'search-input') renderMerchantsAndListings();
-        else if (e.target.id === 'worker-search') renderWorkers();
-      });
-
-      document.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var form = e.target;
-
-        if (form.id === 'auth-form') {
-          var email = document.getElementById('auth-email').value.trim().toLowerCase();
-          if (state.authMode === 'login') {
-            var found = state.users.find(function (u) { return (u.email || '').toLowerCase() === email; });
-            if (!found) { showToast('Account not found. Please Register or use Demo buttons.'); return; }
-            if (found.status === 'suspended') { showToast('This account is suspended.'); return; }
-            setCurrentUser(found);
-            closeAllModals();
-            showToast('Welcome back, ' + found.name + '!');
-            switchView('dashboard');
-          } else {
-            var role = document.getElementById('auth-role').value;
-            var name = document.getElementById('auth-name').value.trim() || 'Bedele User';
-            var phone = document.getElementById('auth-phone').value.trim() || '+251917000000';
-            var newUser = { id: 'u_' + Date.now(), name: name, email: email, phone: phone, role: role, status: 'active', address: 'Kebele 01, Bedele' };
-            state.users.push(newUser);
-            syncSet('users', newUser.id, newUser);
-
-            if (role === 'merchant') {
-              var bizName = document.getElementById('auth-biz-name').value.trim() || (name + '\'s Shop');
-              var chosenCat = document.getElementById('auth-biz-cat').value;
-              if (chosenCat === 'Other / Custom Category') chosenCat = document.getElementById('auth-biz-custom').value.trim() || 'General Shop';
-              var newM = { id: 'm_' + Date.now(), ownerId: newUser.id, name: bizName, category: chosenCat, location: 'Kebele 01, Bedele', phone: phone, description: 'Local ' + chosenCat + ' business in Bedele City.', open: true, icon: getCategoryIcon(chosenCat), paymentConfig: {}, customPayments: [] };
-              state.merchants.unshift(newM);
-              syncSet('merchants', newM.id, newM);
-            } else if (role === 'worker') {
-              var chosenTrade = document.getElementById('auth-worker-trade').value;
-              if (chosenTrade === 'Other / Custom Service') chosenTrade = document.getElementById('auth-worker-custom').value.trim() || 'Local Service';
-              var newW = { id: 'w_' + Date.now(), ownerId: newUser.id, name: name, trade: chosenTrade, rate: 300, location: 'Kebele 01, Bedele', phone: phone, available: true, bio: 'Available for ' + chosenTrade + ' across Bedele City.', paymentConfig: {}, customPayments: [] };
-              state.workers.unshift(newW);
-              syncSet('workers', newW.id, newW);
-            }
-
-            setCurrentUser(newUser);
-            closeAllModals();
-            renderAll();
-            showToast('Registered as ' + role.toUpperCase() + '!');
-            switchView('dashboard');
-          }
+// ... existing code ...
         } else if (form.id === 'checkout-form') {
           if (!state.cart.length) { showToast('Your cart is empty!'); return; }
+          var ps = state.platformSettings || DEFAULT_PLATFORM_SETTINGS;
+          var fulfillment = document.getElementById('checkout-fulfillment').value;
           var address = document.getElementById('checkout-address').value.trim();
           var cPhone = document.getElementById('checkout-phone').value.trim();
           var payment = document.getElementById('checkout-payment').value;
@@ -2969,7 +864,11 @@
           var payRef = document.getElementById('checkout-pay-ref').value.trim();
           var payNote = document.getElementById('checkout-pay-note').value.trim();
           var subtotal = state.cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
-          var total = subtotal + 50;
+          var deliveryFee = fulfillment === 'Delivery' ? Number(ps.deliveryFeeETB || 60) : 0;
+          var platformDelProfit = Math.round(deliveryFee * (Number(ps.platformDeliverySharePct || 25) / 100));
+          var riderPayout = deliveryFee - platformDelProfit;
+          var platformCommission = Math.round(subtotal * (Number(ps.orderCommissionPct || 5) / 100));
+          var total = subtotal + deliveryFee;
           var ref = 'BUNO-' + Math.floor(100000 + Math.random() * 900000);
           var summary = state.cart.map(function (i) { return i.qty + 'x ' + i.title; }).join(', ');
 
@@ -2979,11 +878,18 @@
             customerId: state.currentUser ? state.currentUser.id : 'guest',
             customerName: state.currentUser ? state.currentUser.name : 'Bedele Guest',
             customerPhone: cPhone,
+            fulfillmentType: fulfillment,
             deliveryAddress: address,
             paymentMethod: payment,
             paymentRef: payRef,
             paymentNote: payNote,
             status: 'Pending',
+            subtotalETB: subtotal,
+            deliveryFeeETB: deliveryFee,
+            riderPayoutETB: riderPayout,
+            platformDeliveryProfitETB: platformDelProfit,
+            platformCommissionETB: platformCommission,
+            totalETB: total,
             total: total,
             merchantId: state.cart[0].merchantId,
             merchantName: state.cart[0].merchantName,
@@ -2995,7 +901,7 @@
           if (!state.currentUser) state.guestOrderIds.unshift(newOrder.id);
           syncSet('orders', newOrder.id, newOrder);
 
-          var notif = { id: 'n_' + Date.now(), title: 'Order ' + ref + ' Placed', message: total + ' ETB (' + payment + ') to ' + address, createdAt: Date.now() };
+          var notif = { id: 'n_' + Date.now(), title: 'Order ' + ref + ' Placed', message: total + ' ETB (' + payment + ') • ' + fulfillment, createdAt: Date.now() };
           state.notifications.unshift(notif);
           syncSet('notifications', notif.id, notif);
 
@@ -3009,150 +915,47 @@
           closeAllModals();
           showToast('Order ' + ref + ' placed!');
           switchView('dashboard');
-        } else if (form.id === 'entity-payment-form') {
-          var etype = form.getAttribute('data-entity-type');
-          var eid = form.getAttribute('data-entity-id');
-          var col = etype === 'merchant' ? 'merchants' : 'workers';
-          var ent = state[col].find(function (x) { return x.id === eid; });
-          if (ent) {
-            var newCfg = {};
-            state.paymentMethods.filter(function (pm) { return pm.enabled !== false; }).forEach(function (pm) {
-              var enEl = form.querySelector('[name="pm_en_' + pm.id + '"]');
-              var accEl = form.querySelector('[name="pm_acc_' + pm.id + '"]');
-              var insEl = form.querySelector('[name="pm_ins_' + pm.id + '"]');
-              newCfg[pm.id] = {
-                enabled: enEl ? enEl.checked : true,
-                account: accEl ? accEl.value.trim() : '',
-                instructions: insEl ? insEl.value.trim() : ''
-              };
-            });
-            ent.paymentConfig = newCfg;
-            syncSet(col, ent.id, ent);
-            showToast('Payment setup saved!');
-          }
-        } else if (form.id === 'entity-custom-payment-form') {
-          var etype2 = form.getAttribute('data-entity-type');
-          var eid2 = form.getAttribute('data-entity-id');
-          var col2 = etype2 === 'merchant' ? 'merchants' : 'workers';
-          var ent2 = state[col2].find(function (x) { return x.id === eid2; });
-          if (ent2) {
-            if (!Array.isArray(ent2.customPayments)) ent2.customPayments = [];
-            ent2.customPayments.push({
-              id: 'cpm_' + Date.now(),
-              name: document.getElementById('ecp-name').value.trim(),
-              account: document.getElementById('ecp-acc').value.trim(),
-              instructions: document.getElementById('ecp-ins').value.trim()
-            });
-            syncSet(col2, ent2.id, ent2);
-            form.reset();
-            renderDashboard();
-            showToast('Custom payment method added!');
-          }
-        } else if (form.id === 'admin-add-pm-form') {
-          var newPM = {
-            id: 'pm_' + Date.now(),
-            name: document.getElementById('apm-name').value.trim(),
-            type: document.getElementById('apm-type').value,
-            note: document.getElementById('apm-note').value.trim(),
-            enabled: true
+        } else if (form.id === 'admin-ad-form') {
+          var psAd = Object.assign({}, state.platformSettings || DEFAULT_PLATFORM_SETTINGS, {
+            id: 'main',
+            adBannerEnabled: document.getElementById('ad-enabled').checked,
+            adTitle: document.getElementById('ad-title').value.trim(),
+            adSubtitle: document.getElementById('ad-subtitle').value.trim(),
+            adButtonText: document.getElementById('ad-btn').value.trim() || '📞 Call Now',
+            adPhone: document.getElementById('ad-phone').value.trim(),
+            adMerchantId: document.getElementById('ad-merchant').value
+          });
+          state.platformSettings = psAd;
+          syncSet('platformSettings', 'main', psAd);
+          renderAll();
+          showToast('Home-Screen Ad Banner updated!');
+        } else if (form.id === 'admin-fee-form') {
+          var psFee = Object.assign({}, state.platformSettings || DEFAULT_PLATFORM_SETTINGS, {
+            id: 'main',
+            deliveryFeeETB: Number(document.getElementById('set-del-fee').value) || 0,
+            platformDeliverySharePct: Number(document.getElementById('set-del-share').value) || 0,
+            orderCommissionPct: Number(document.getElementById('set-comm-pct').value) || 0,
+            featuredFeeETB: Number(document.getElementById('set-feat-fee').value) || 0,
+            verifiedFeeETB: Number(document.getElementById('set-ver-fee').value) || 0
+          });
+          state.platformSettings = psFee;
+          syncSet('platformSettings', 'main', psFee);
+          renderAll();
+          showToast('Delivery Fee & Commission settings saved!');
+        } else if (form.id === 'admin-revlog-form') {
+          var newRev = {
+            id: 'rev_' + Date.now(),
+            payerName: document.getElementById('rl-payer').value.trim(),
+            type: document.getElementById('rl-type').value,
+            amountETB: Number(document.getElementById('rl-amount').value) || 0,
+            method: document.getElementById('rl-method').value,
+            note: document.getElementById('rl-note').value.trim(),
+            createdAt: Date.now()
           };
-          state.paymentMethods.push(newPM);
-          syncSet('paymentMethods', newPM.id, newPM);
+          state.revenueLogs.unshift(newRev);
+          syncSet('revenueLogs', newRev.id, newRev);
           form.reset();
           renderDashboard();
-          showToast('Added "' + newPM.name + '" platform-wide!');
-        } else if (form.id === 'merchant-profile-form') {
-          var mid = form.getAttribute('data-merchant-id');
-          var mObj = state.merchants.find(function (x) { return x.id === mid; });
-          if (mObj) {
-            var mpCat = document.getElementById('mp-cat').value;
-            if (mpCat === 'Other / Custom Category') mpCat = document.getElementById('mp-custom-cat').value.trim() || mObj.category;
-            mObj.name = document.getElementById('mp-name').value.trim();
-            mObj.category = mpCat;
-            mObj.icon = getCategoryIcon(mpCat);
-            mObj.location = document.getElementById('mp-loc').value.trim();
-            mObj.phone = document.getElementById('mp-phone').value.trim();
-            syncSet('merchants', mObj.id, mObj);
-            renderAll();
-            showToast('Business profile saved!');
-          }
-        } else if (form.id === 'add-listing-form') {
-          var mid2 = form.getAttribute('data-merchant-id');
-          var mObj2 = state.merchants.find(function (x) { return x.id === mid2; }) || state.merchants[0];
-          var nlCat = document.getElementById('nl-cat').value;
-          if (nlCat === 'Other / Custom Category') nlCat = document.getElementById('nl-custom-cat').value.trim() || mObj2.category;
-          var newL = {
-            id: 'l_' + Date.now(), merchantId: mObj2.id, merchantName: mObj2.name, merchantPhone: mObj2.phone,
-            location: mObj2.location, title: document.getElementById('nl-title').value.trim(),
-            price: Number(document.getElementById('nl-price').value), category: nlCat,
-            description: document.getElementById('nl-desc').value.trim(), available: true, emoji: getCategoryIcon(nlCat)
-          };
-          state.listings.unshift(newL);
-          syncSet('listings', newL.id, newL);
-          form.reset();
-          renderAll();
-          showToast('Product published!');
-        } else if (form.id === 'worker-profile-form') {
-          var wid = form.getAttribute('data-worker-id');
-          var wObj = state.workers.find(function (x) { return x.id === wid; });
-          if (wObj) {
-            var wpTrade = document.getElementById('wp-trade').value;
-            if (wpTrade === 'Other / Custom Service') wpTrade = document.getElementById('wp-custom-trade').value.trim() || wObj.trade;
-            wObj.trade = wpTrade;
-            wObj.rate = Number(document.getElementById('wp-rate').value);
-            wObj.phone = document.getElementById('wp-phone').value.trim();
-            wObj.location = document.getElementById('wp-loc').value.trim();
-            wObj.bio = document.getElementById('wp-bio').value.trim();
-            wObj.available = document.getElementById('wp-avail').checked;
-            syncSet('workers', wObj.id, wObj);
-            renderAll();
-            showToast('Worker profile updated!');
-          }
-        }
-      });
-
-      /* ==================== 13. NETWORK & PWA REGISTRATION ==================== */
-      function updateNetworkBadge() {
-        var online = navigator.onLine;
-        var badge = document.getElementById('net-badge');
-        var txt = document.getElementById('net-text');
-        badge.className = 'pill ' + (online ? 'pill-online' : 'pill-offline');
-        txt.textContent = online ? 'Online' : 'Offline';
-      }
-
-      window.addEventListener('online', updateNetworkBadge);
-      window.addEventListener('offline', updateNetworkBadge);
-
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        state.deferredPrompt = e;
-      });
-
-      window.addEventListener('appinstalled', function () {
-        state.deferredPrompt = null;
-        showToast('Buno Marketplace installed!');
-      });
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
-      }
-
-      /* ==================== 14. BOOTSTRAP ==================== */
-      document.addEventListener('DOMContentLoaded', function () {
-        updateNetworkBadge();
-        populateAuthSelects();
-        try {
-          var savedUid = localStorage.getItem(SESSION_KEY);
-          if (savedUid) {
-            var u = state.users.find(function (x) { return x.id === savedUid; });
-            if (u) setCurrentUser(u);
-          }
-        } catch (e) {}
-
-        renderAll();
-        setTimeout(initFirebaseAsync, 100);
-      });
-    })();
-  </script>
-</body>
-</html>
+          showToast('Logged ' + newRev.amountETB + ' ETB from ' + newRev.payerName);
+        } else if (form.id === 'entity-payment-form') {
+// ... existing code ...
