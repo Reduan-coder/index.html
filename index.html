@@ -22,22 +22,22 @@
       --terracotta-soft: #FBECE6;
       --cream: #FFFBF5;
       --surface: #FFFFFF;
-      --espresso: #2C1A12;
+      --espresso: #1F1713;
       --muted: #6B5E57;
       --border: #E8DDD4;
       --amber: #E09F3E;
       --amber-bright: #F6C465;
-      --emerald: #0F766E;
-      --emerald-dark: #0A5751;
-      --emerald-soft: #E6F4F1;
+      --emerald: #15803D;
+      --emerald-dark: #116630;
+      --emerald-soft: #E6F6EC;
       --danger: #C81E1E;
       --danger-soft: #FDE8E8;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --shadow-sm: 0 2px 10px rgba(44, 26, 18, 0.06);
-      --shadow-md: 0 8px 24px rgba(44, 26, 18, 0.11);
-      --shadow-lg: 0 18px 40px rgba(44, 26, 18, 0.24);
+      --shadow-sm: 0 2px 10px rgba(31, 23, 19, 0.06);
+      --shadow-md: 0 8px 24px rgba(31, 23, 19, 0.12);
+      --shadow-lg: 0 18px 40px rgba(31, 23, 19, 0.25);
     }
 
     * {
@@ -142,9 +142,9 @@
       font-weight: 800;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(224, 159, 62, 0.22);
+      color: #FDE68A;
+      border: 1px solid rgba(224, 159, 62, 0.45);
     }
 
     .status-dot {
@@ -155,13 +155,13 @@
     }
 
     .status-pill.live {
-      background: rgba(15, 118, 110, 0.4);
-      border-color: #2DD4BF;
-      color: #CCFBF1;
+      background: rgba(21, 128, 61, 0.35);
+      border-color: #4ADE80;
+      color: #DCFCE7;
     }
 
     .status-pill.live .status-dot {
-      background: #2DD4BF;
+      background: #4ADE80;
     }
 
     .lang-select {
@@ -234,7 +234,7 @@
 
     .btn-sell-cta {
       background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-      color: #1F120A;
+      color: #1F1713;
       border: 1px solid #FDE68A;
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.38);
       font-weight: 900;
@@ -757,7 +757,7 @@
       text-transform: uppercase;
     }
 
-    /* ==================== 8. WIZARD STEPPER & EMOJI PICKER ==================== */
+    /* ==================== 8. WIZARD STEPPER & CATEGORIZED ICON PICKER ==================== */
     .wiz-progress {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -779,7 +779,7 @@
     .wiz-step-pill.done {
       background: var(--emerald-soft);
       color: var(--emerald-dark);
-      border-color: #99F6E4;
+      border-color: #86EFAC;
     }
 
     .wiz-step-pill.active {
@@ -788,29 +788,150 @@
       box-shadow: 0 3px 8px rgba(184, 74, 39, 0.25);
     }
 
+    .icon-picker-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--cream);
+      padding: 10px;
+    }
+
+    .icon-picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-selected-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--terracotta);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .icon-selected-preview .big-em {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .icon-cat-tabs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .icon-cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .icon-cat-tab {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--espresso);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .icon-cat-tab.active {
+      background: var(--espresso);
+      color: var(--amber-bright);
+      border-color: var(--espresso);
+    }
+
+    .icon-scroll-area {
+      max-height: 215px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .icon-group-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 8px 0 5px;
+    }
+
+    .icon-group-title:first-child {
+      margin-top: 0;
+    }
+
     .emoji-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
       gap: 6px;
-      margin-top: 4px;
     }
 
     .emoji-opt {
-      height: 40px;
+      padding: 6px 4px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      background: var(--cream);
-      font-size: 20px;
+      background: #FFFFFF;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: transform 0.1s ease, border-color 0.12s ease;
+    }
+
+    .emoji-opt:active {
+      transform: scale(0.95);
+    }
+
+    .emoji-opt .em-char {
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    .emoji-opt .em-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.15;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .emoji-opt.selected {
       border-color: var(--terracotta);
       background: var(--terracotta-soft);
-      box-shadow: 0 0 0 2px rgba(184, 74, 39, 0.2);
+      box-shadow: 0 0 0 2px rgba(184, 74, 39, 0.22);
+    }
+
+    .emoji-opt.selected .em-lbl {
+      color: var(--terracotta-dark);
+      font-weight: 900;
+    }
+
+    .custom-emoji-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
     }
 
     .wiz-footer {
@@ -825,7 +946,7 @@
 
     .wiz-existing-banner {
       background: var(--emerald-soft);
-      border: 1.5px solid #5EEAD4;
+      border: 1.5px solid #86EFAC;
       border-radius: 13px;
       padding: 12px;
       margin-bottom: 12px;
@@ -861,7 +982,7 @@
     .tracker-step.done {
       background: var(--emerald-soft);
       color: var(--emerald-dark);
-      border: 1px solid #99F6E4;
+      border: 1px solid #86EFAC;
     }
 
     .tracker-step.current {
@@ -901,7 +1022,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--surface);
@@ -949,7 +1070,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px 8px;
-      box-shadow: 0 -4px 18px rgba(44, 26, 18, 0.08);
+      box-shadow: 0 -4px 18px rgba(31, 23, 19, 0.08);
     }
 
     .bnav-btn {
@@ -983,7 +1104,7 @@
 
     .bnav-btn.sell-tab .ico {
       background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #1F120A;
+      color: #1F1713;
       width: 34px;
       height: 26px;
       border-radius: 999px;
@@ -1041,6 +1162,7 @@
     @media (max-width: 640px) {
       .hero h1 { font-size: 19px; }
       .topbar-actions .hide-sm { display: none; }
+      .emoji-grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
     }
   </style>
 </head>
@@ -1103,7 +1225,7 @@
         <div class="hero-top">
           <div style="flex:1;min-width:220px;">
             <h1 data-i18n="heroTitle">Bedele City's Local Marketplace &amp; Delivery</h1>
-            <p data-i18n="heroSub">Order from any Bedele shop, cafe, pharmacy, or hardware store—or open your own shop in 4 easy steps.</p>
+            <p data-i18n="heroSub">Order from any Bedele shop, cafe, restaurant, pharmacy, or boutique—or open your own shop in 4 easy steps.</p>
           </div>
           <button type="button" class="btn btn-sell-cta" data-action="open-shop-wizard" style="flex-shrink:0;">
             <span data-i18n="openShopSellBtn">🏪 Open Shop &amp; Sell</span>
@@ -1111,7 +1233,7 @@
         </div>
 
         <div class="search-box">
-          <input id="search-input" type="search" class="search-input" placeholder="Search coffee, hardware, honey, printing, salon, pharmacy, or any Bedele shop..." />
+          <input id="search-input" type="search" class="search-input" placeholder="Search coffee, fast food, clothes, hardware, honey, pharmacy, or any Bedele shop..." />
           <select id="sort-select" class="form-control" style="flex:0 0 auto;width:auto;background:#FFF;">
             <option value="featured">⭐ Featured First</option>
             <option value="price-asc">Price: Low → High</option>
@@ -1246,7 +1368,7 @@
           <input id="checkout-custom-payment" type="text" class="form-control" placeholder="e.g., Wegagen Bank, Chapa, Local Agent..." />
         </div>
 
-        <div id="checkout-payment-info" style="display:none;background:var(--emerald-soft);border:1px solid #99F6E4;border-radius:11px;padding:10px 12px;margin-bottom:11px;font-size:12.5px;color:var(--emerald-dark);"></div>
+        <div id="checkout-payment-info" style="display:none;background:var(--emerald-soft);border:1px solid #86EFAC;border-radius:11px;padding:10px 12px;margin-bottom:11px;font-size:12.5px;color:var(--emerald-dark);"></div>
 
         <div class="form-group">
           <label class="form-label" for="checkout-pay-ref">Transaction Ref / Receipt ID (Optional)</label>
@@ -1396,7 +1518,119 @@
     (function () {
       'use strict';
 
-      /* ==================== 1. CATEGORIES, TRADES, EMOJIS & TRANSLATIONS ==================== */
+      /* ==================== 1. CATEGORIZED MERCHANT & PRODUCT ICON LIBRARY ==================== */
+      var MERCHANT_ICON_GROUPS = [
+        {
+          id: 'coffee_breakfast',
+          label: '☕ Coffee & Breakfast',
+          title: '1. Coffee, Cafes & Breakfast / Bakery',
+          icons: [
+            { e: '☕', l: 'Coffee/Cafe' },
+            { e: '🫖', l: 'Tea/Jebena' },
+            { e: '🥐', l: 'Breakfast' },
+            { e: '🥞', l: 'Pancakes' },
+            { e: '🍳', l: 'Eggs/Bfast' },
+            { e: '🥖', l: 'Bakery' },
+            { e: '🍞', l: 'Bread' },
+            { e: '🧁', l: 'Cake/Bakery' },
+            { e: '🍩', l: 'Donuts' }
+          ]
+        },
+        {
+          id: 'restaurants_fastfood',
+          label: '🍔 Food & Fast Food',
+          title: '2. Restaurants & Fast Foods',
+          icons: [
+            { e: '🍽️', l: 'Restaurant' },
+            { e: '🍔', l: 'Burger' },
+            { e: '🍕', l: 'Pizza' },
+            { e: '🍟', l: 'Fries' },
+            { e: '🌭', l: 'Hotdog' },
+            { e: '🥪', l: 'Sandwich' },
+            { e: '🌮', l: 'Wraps' },
+            { e: '🍗', l: 'Chicken' },
+            { e: '🍖', l: 'Grill/Tibs' },
+            { e: '🍲', l: 'Traditional' },
+            { e: '🥗', l: 'Salad' },
+            { e: '🥤', l: 'Juice' },
+            { e: '🧃', l: 'Beverages' },
+            { e: '🍦', l: 'Ice Cream' }
+          ]
+        },
+        {
+          id: 'clothes_boutiques',
+          label: '👗 Clothes & Boutiques',
+          title: '3. Clothes, Boutiques & Tailors',
+          icons: [
+            { e: '👗', l: 'Boutique' },
+            { e: '👕', l: 'Clothing' },
+            { e: '👔', l: "Men's Wear" },
+            { e: '👖', l: 'Jeans' },
+            { e: '🧥', l: 'Jackets' },
+            { e: '👟', l: 'Shoes' },
+            { e: '👠', l: 'Heels' },
+            { e: '👜', l: 'Bags' },
+            { e: '🧵', l: 'Tailor' },
+            { e: '💍', l: 'Jewelry' },
+            { e: '👓', l: 'Eyewear' }
+          ]
+        },
+        {
+          id: 'groceries_agri',
+          label: '🥬 Groceries & Honey',
+          title: '4. Groceries, Produce & Honey/Agriculture',
+          icons: [
+            { e: '🥬', l: 'Vegetables' },
+            { e: '🛒', l: 'Supermarket' },
+            { e: '🥩', l: 'Butchery' },
+            { e: '🍎', l: 'Fruits' },
+            { e: '🌾', l: 'Grain/Teff' },
+            { e: '🍯', l: 'Honey' },
+            { e: '🥛', l: 'Dairy/Milk' },
+            { e: '🌱', l: 'Farm Seeds' },
+            { e: '🐄', l: 'Livestock' }
+          ]
+        },
+        {
+          id: 'hotels_services',
+          label: '🏨 Hotels & Services',
+          title: '5. Hotels, Lodges & Services',
+          icons: [
+            { e: '🏨', l: 'Hotel/Lodge' },
+            { e: '🛏️', l: 'Guest House' },
+            { e: '💈', l: 'Barbershop' },
+            { e: '💇', l: 'Salon' },
+            { e: '💄', l: 'Cosmetics' },
+            { e: '🧺', l: 'Laundry' },
+            { e: '🧹', l: 'Cleaning' },
+            { e: '🎉', l: 'Events' },
+            { e: '💐', l: 'Flowers' }
+          ]
+        },
+        {
+          id: 'tech_hardware_more',
+          label: '📱 Tech, Hardware & More',
+          title: '6. Electronics, Hardware, Pharmacy & More',
+          icons: [
+            { e: '📱', l: 'Phones' },
+            { e: '💻', l: 'Computers' },
+            { e: '☀️', l: 'Solar' },
+            { e: '💊', l: 'Pharmacy' },
+            { e: '🏥', l: 'Clinic' },
+            { e: '🧱', l: 'Hardware' },
+            { e: '🔨', l: 'Tools' },
+            { e: '🪑', l: 'Furniture' },
+            { e: '📚', l: 'Stationery' },
+            { e: '🖨️', l: 'Printing' },
+            { e: '🚗', l: 'Auto Parts' },
+            { e: '🛺', l: 'Bajaj' },
+            { e: '📦', l: 'Wholesale' },
+            { e: '🏪', l: 'General Shop' }
+          ]
+        }
+      ];
+
+      /* ==================== 2. CATEGORIES, TRADES & TRANSLATIONS ==================== */
       var MERCHANT_CATEGORIES = [
         { id: 'Cafes, Coffee & Bakeries', icon: '☕', am: 'ካፌ፣ ቡና እና ዳቦ ቤት', om: 'Kaafee, Bunaafi Daabboo' },
         { id: 'Restaurants & Traditional Food', icon: '🍲', am: 'ምግብ ቤቶች', om: 'Mana Nyaataa' },
@@ -1407,7 +1641,7 @@
         { id: 'Electronics, Phones & Solar', icon: '☀️', am: 'ኤሌክትሮኒክስ እና ሶላር', om: 'Elektirooniksii fi Soolaar' },
         { id: 'Pharmacies, Clinics & Health', icon: '💊', am: 'ፋርማሲ እና ጤና', om: 'Faarmaasii fi Fayyaa' },
         { id: 'Hardware, Construction & Woodwork', icon: '🧱', am: 'ሃርድዌር እና ግንባታ', om: 'Meeshaalee Ijaarsaa' },
-        { id: 'Furniture & Home Goods', icon: '🛋️', am: 'የቤት ዕቃዎች', om: 'Meeshaalee Manaa' },
+        { id: 'Furniture & Home Goods', icon: '🪑', am: 'የቤት ዕቃዎች', om: 'Meeshaalee Manaa' },
         { id: 'Beauty, Salons & Cosmetics', icon: '💇', am: 'ውበት ሳሎን እና ኮስሞቲክስ', om: 'Bareedinaafi Saaloonii' },
         { id: 'Stationery, Printing & Bookshops', icon: '📚', am: 'ጽህፈት መሳሪያ እና ህትመት', om: 'Meeshaalee Barnootaa' },
         { id: 'Auto Parts, Mechanics & Transport', icon: '🚗', am: 'የመኪና ዕቃ እና ትራንስፖርት', om: 'Meeshaalee Konkolaataa' },
@@ -1417,9 +1651,6 @@
         { id: 'Event Decor, Photography & Catering', icon: '🎉', am: 'ዲኮር እና ዝግጅት', om: 'Qophii fi Suuraa' },
         { id: '__CUSTOM__', icon: '✨', am: 'ሌላ / የራስዎ ምድብ', om: 'Kan Biraa (Barreessaa)' }
       ];
-
-      var SHOP_EMOJIS = ['🏪', '☕', '🍲', '🏨', '🥬', '🍯', '👗', '📱', '💊', '🧱', '🛋️', '💇', '📚', '🚗', '📦', '🥤'];
-      var PRODUCT_EMOJIS = ['🛍️', '☕', '🍯', '🌾', '🥖', '👗', '👟', '📱', '☀️', '💊', '🧱', '🛋️', '📓', '🥤', '🧴', '🎁'];
 
       var WORKER_TRADES = [
         'Electrician', 'Plumber', 'Bajaj / Delivery Driver', 'Carpenter', 'Mason / Builder',
@@ -1452,7 +1683,7 @@
           dashOrdersBtn: 'Dashboard & Orders',
           loginBtn: 'Sign In',
           heroTitle: "Bedele City's Local Marketplace & Delivery",
-          heroSub: 'Order from any Bedele shop, cafe, pharmacy, or hardware store—or open your own shop in 4 easy steps.',
+          heroSub: 'Order from any Bedele shop, cafe, restaurant, pharmacy, or boutique—or open your own shop in 4 easy steps.',
           allCatsBtn: 'All Categories',
           merchantsHead: '🏪 Bedele Shops & Businesses',
           listingsHead: '🛍️ Products & Offers',
@@ -1546,10 +1777,10 @@
         }
       };
 
-      /* ==================== 2. SEED DATA & LOCAL STORAGE ==================== */
-      var STORAGE_KEY = 'buno_marketplace_v6_data';
-      var SESSION_KEY = 'buno_marketplace_v6_uid';
-      var GUEST_ORDERS_KEY = 'buno_marketplace_v6_guest_orders';
+      /* ==================== 3. SEED DATA & LOCAL STORAGE ==================== */
+      var STORAGE_KEY = 'buno_marketplace_v7_data';
+      var SESSION_KEY = 'buno_marketplace_v7_uid';
+      var GUEST_ORDERS_KEY = 'buno_marketplace_v7_guest_orders';
 
       var DEFAULT_PLATFORM_SETTINGS = {
         id: 'main',
@@ -1598,12 +1829,12 @@
           { id: 'l_2', merchantId: 'm_2', merchantName: 'Bedele Highland Hotel', merchantPhone: '+251917223344', category: 'Hotels, Lodges & Guest Houses', title: 'Deluxe Double Room (1 Night)', price: 1600, available: true, emoji: '🛏️', location: 'Stadium Area', description: 'Clean room with hot shower, Wi-Fi, and morning breakfast.' },
           { id: 'l_3', merchantId: 'm_3', merchantName: 'Sor Valley Fresh Mart', merchantPhone: '+251917334455', category: 'Groceries, Supermarkets & Butcheries', title: '5kg White Teff Flour (Magna)', price: 720, available: true, emoji: '🌾', location: 'Bus Station', description: 'Clean, finely milled highland white teff ready for injera.' },
           { id: 'l_4', merchantId: 'm_5', merchantName: 'Bedele Tech & Solar', merchantPhone: '+251917556677', category: 'Electronics, Phones & Solar', title: 'Solar Home Lighting Kit (3 Bulbs + USB)', price: 3200, available: true, emoji: '☀️', location: 'Kebele 01', description: '12W solar panel, 3 LED bulbs, and phone charging ports.' },
-          { id: 'l_5', merchantId: 'm_6', merchantName: 'Tena Pharmacy', merchantPhone: '+251917667788', category: 'Pharmacies, Clinics & Health', title: 'Family First Aid Kit', price: 650, available: true, emoji: '🩹', location: 'Hospital Road', description: 'Bandages, antiseptic, thermometer, and pain relief essentials.' },
+          { id: 'l_5', merchantId: 'm_6', merchantName: 'Tena Pharmacy', merchantPhone: '+251917667788', category: 'Pharmacies, Clinics & Health', title: 'Family First Aid Kit', price: 650, available: true, emoji: '💊', location: 'Hospital Road', description: 'Bandages, antiseptic, thermometer, and pain relief essentials.' },
           { id: 'l_6', merchantId: 'm_7', merchantName: 'Buno Hardware & Building Supply', merchantPhone: '+251917778899', category: 'Hardware, Construction & Woodwork', title: '50kg OPC Cement Bag', price: 1150, available: true, emoji: '🧱', location: 'Kebele 02', description: 'High-strength cement with fast Bajaj/truck delivery in Bedele.' },
           { id: 'l_7', merchantId: 'm_8', merchantName: 'Illubabor Honey & Farm Mart', merchantPhone: '+251917889900', category: 'Agriculture, Honey & Farm Supplies', title: '1kg Pure Buno Forest Honey', price: 950, available: true, emoji: '🍯', location: 'Market Square', description: '100% natural, unfiltered white & amber Buno forest honey.' },
-          { id: 'l_8', merchantId: 'm_9', merchantName: 'Bedele Printing & Stationery', merchantPhone: '+251917990011', category: 'Stationery, Printing & Bookshops', title: 'Student Exercise Book Pack (12 pcs)', price: 480, available: true, emoji: '📓', location: 'Near High School', description: '12 high-quality 50-leaf lined exercise books + 2 pens.' },
+          { id: 'l_8', merchantId: 'm_9', merchantName: 'Bedele Printing & Stationery', merchantPhone: '+251917990011', category: 'Stationery, Printing & Bookshops', title: 'Student Exercise Book Pack (12 pcs)', price: 480, available: true, emoji: '📚', location: 'Near High School', description: '12 high-quality 50-leaf lined exercise books + 2 pens.' },
           { id: 'l_9', merchantId: 'm_4', merchantName: 'Abba Gadaa Fashion Boutique', merchantPhone: '+251917445566', category: 'Fashion, Boutiques & Tailors', title: 'Traditional Oromo Cultural Scarf', price: 600, available: true, emoji: '👗', location: 'Main Road', description: 'Handwoven cotton scarf with vibrant highland colors.' },
-          { id: 'l_10', merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', category: 'Cafes, Coffee & Bakeries', title: 'Fresh Morning Pastry Box (6 pcs)', price: 320, available: true, emoji: '🥖', location: 'Kebele 01', description: 'Warm croissants and sweet buns baked every morning in Bedele.' }
+          { id: 'l_10', merchantId: 'm_1', merchantName: 'Buno Coffee & Roastery', merchantPhone: '+251917112233', category: 'Cafes, Coffee & Bakeries', title: 'Fresh Morning Pastry Box (6 pcs)', price: 320, available: true, emoji: '🥐', location: 'Kebele 01', description: 'Warm croissants and sweet buns baked every morning in Bedele.' }
         ],
         workers: [
           { id: 'w_1', ownerId: 'u_work', name: 'Gemechu Tadesse', trade: 'Electrician', rate: 400, location: 'Kebele 01', phone: '+251921112233', available: true, featured: true, verified: true, bio: 'Home wiring, breaker repair, and solar inverter installation across Bedele.', paymentConfig: {}, customPayments: [] },
@@ -1625,7 +1856,7 @@
           }
         ],
         notifications: [
-          { id: 'n_1', title: 'Welcome to Buno Marketplace!', message: 'Anyone in Bedele can now tap "Open Shop & Sell" to launch a shop and post goods in 4 easy steps.', createdAt: Date.now() }
+          { id: 'n_1', title: 'Welcome to Buno Marketplace!', message: 'Anyone in Bedele can tap "Open Shop & Sell" to launch a shop with 65+ merchant icons in 4 easy steps.', createdAt: Date.now() }
         ],
         paymentMethods: DEFAULT_PAYMENT_METHODS,
         platformSettings: DEFAULT_PLATFORM_SETTINGS,
@@ -1698,7 +1929,7 @@
         firestore: null,
         wizard: {
           step: 1,
-          mode: 'new', // 'existing' or 'new'
+          mode: 'new',
           existingMerchantId: '',
           shopName: '',
           shopCategory: 'Wholesale & General Shops',
@@ -1708,10 +1939,12 @@
           ownerPhone: '',
           shopDesc: '',
           shopEmoji: '🏪',
+          shopIconCat: 'all',
           skipProduct: false,
           prodTitle: '',
           prodPrice: '',
           prodEmoji: '🛍️',
+          prodIconCat: 'all',
           prodCategory: '',
           prodAvailable: true,
           prodDesc: '',
@@ -1742,7 +1975,7 @@
         } catch (e) {}
       }
 
-      /* ==================== 3. HELPERS ==================== */
+      /* ==================== 4. HELPERS ==================== */
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
@@ -1866,7 +2099,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      /* ==================== 4. CLOUD SYNC (NON-BLOCKING FIREBASE) ==================== */
+      /* ==================== 5. CLOUD SYNC (NON-BLOCKING FIREBASE) ==================== */
       function setCloudBadge(isLive) {
         var pill = document.getElementById('cloud-status-pill');
         var text = document.getElementById('cloud-status-text');
@@ -1971,7 +2204,51 @@
         }
       }
 
-      /* ==================== 5. 4-STEP "OPEN SHOP & SELL" WIZARD ==================== */
+      /* ==================== 6. CATEGORIZED ICON PICKER RENDERER ==================== */
+      function renderCategorizedIconPicker(targetType, selectedEmoji, activeCatId) {
+        var isShop = targetType === 'shop';
+        var selectAction = isShop ? 'wiz-shop-emoji' : 'wiz-prod-emoji';
+        var tabAction = isShop ? 'wiz-shop-icon-cat' : 'wiz-prod-icon-cat';
+        var customInputId = isShop ? 'wiz-custom-shop-emoji' : 'wiz-custom-prod-emoji';
+        var applyAction = isShop ? 'wiz-apply-custom-shop-emoji' : 'wiz-apply-custom-prod-emoji';
+
+        var tabsHtml = '<button type="button" class="icon-cat-tab' + (activeCatId === 'all' ? ' active' : '') + '" data-action="' + tabAction + '" data-cat="all">🌍 All Icons</button>' +
+          MERCHANT_ICON_GROUPS.map(function (g) {
+            return '<button type="button" class="icon-cat-tab' + (activeCatId === g.id ? ' active' : '') + '" data-action="' + tabAction + '" data-cat="' + esc(g.id) + '">' + esc(g.label) + '</button>';
+          }).join('');
+
+        var groupsToShow = activeCatId === 'all'
+          ? MERCHANT_ICON_GROUPS
+          : MERCHANT_ICON_GROUPS.filter(function (g) { return g.id === activeCatId; });
+
+        var groupsHtml = groupsToShow.map(function (g) {
+          return '<div class="icon-group-title">' + esc(g.title) + '</div>' +
+            '<div class="emoji-grid">' +
+              g.icons.map(function (ic) {
+                var sel = selectedEmoji === ic.e ? ' selected' : '';
+                return '<button type="button" class="emoji-opt' + sel + '" title="' + esc(ic.l) + '" data-action="' + selectAction + '" data-emoji="' + esc(ic.e) + '">' +
+                  '<span class="em-char">' + ic.e + '</span>' +
+                  '<span class="em-lbl">' + esc(ic.l) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>';
+        }).join('');
+
+        return '<div class="icon-picker-box">' +
+          '<div class="icon-picker-header">' +
+            '<span class="form-label" style="margin-bottom:0;">' + (isShop ? 'Choose Shop Icon (65+ Merchant Icons)' : 'Choose Product Icon') + '</span>' +
+            '<span class="icon-selected-preview">Selected: <span class="big-em">' + esc(selectedEmoji) + '</span></span>' +
+          '</div>' +
+          '<div class="icon-cat-tabs">' + tabsHtml + '</div>' +
+          '<div class="icon-scroll-area">' + groupsHtml + '</div>' +
+          '<div class="custom-emoji-row">' +
+            '<input id="' + customInputId + '" type="text" class="form-control" style="flex:1;padding:7px 10px;" placeholder="Or type any custom emoji (e.g. 🥐, 🍔, 👗)..." />' +
+            '<button type="button" class="btn btn-sm btn-outline" data-action="' + applyAction + '">Use Emoji</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      /* ==================== 7. 4-STEP "OPEN SHOP & SELL" WIZARD ==================== */
       function initShopWizard(startStep, forceMerchantId) {
         var u = state.currentUser;
         var myShops = getUserShops(u);
@@ -1988,6 +2265,8 @@
         w.prodPrice = '';
         w.prodDesc = '';
         w.prodAvailable = true;
+        w.shopIconCat = 'all';
+        w.prodIconCat = 'all';
 
         if (existingShop) {
           w.mode = 'existing';
@@ -2116,7 +2395,6 @@
         var w = state.wizard;
         var finalCat = w.shopCategory === '__CUSTOM__' ? (w.shopCustomCategory || 'General Business') : w.shopCategory;
 
-        // 1. Auto-create & log in user if guest
         if (!state.currentUser) {
           var cleanPhone = w.ownerPhone.replace(/\s+/g, '');
           var existingUser = state.users.find(function (u) { return u.phone === cleanPhone; });
@@ -2140,7 +2418,6 @@
           try { localStorage.setItem(SESSION_KEY, state.currentUser.id); } catch (e) {}
         }
 
-        // 2. Build payment config
         var payConfig = {};
         w.selectedPayments.forEach(function (pmId) {
           payConfig[pmId] = {
@@ -2191,7 +2468,6 @@
           syncSet('merchants', merchantObj.id, merchantObj);
         }
 
-        // 3. Publish product listing if not skipped
         if (!w.skipProduct && w.prodTitle) {
           var newListing = {
             id: 'l_' + Date.now(),
@@ -2215,7 +2491,7 @@
 
         w.publishedShopName = merchantObj.name;
         w.publishedMerchantId = merchantObj.id;
-        w.step = 5; // Success screen
+        w.step = 5;
         renderAll();
         renderShopWizard();
         showToast('🎉 Published "' + merchantObj.name + '" live!');
@@ -2250,7 +2526,7 @@
           }
 
           body.innerHTML = progressHtml + existingBanner +
-            '<div class="form-group"><label class="form-label">Shop / Business Name *</label><input id="wiz-shop-name" class="form-control" value="' + esc(w.shopName) + '" placeholder="e.g., Bedele Fresh Coffee &amp; Snacks" /></div>' +
+            '<div class="form-group"><label class="form-label">Shop / Business Name *</label><input id="wiz-shop-name" class="form-control" value="' + esc(w.shopName) + '" placeholder="e.g., Bedele Fast Food, Coffee House, Fashion Boutique..." /></div>' +
             '<div class="form-group"><label class="form-label">Business Category *</label><select id="wiz-shop-cat" class="form-control">' +
               MERCHANT_CATEGORIES.map(function (c) {
                 return '<option value="' + esc(c.id) + '"' + (w.shopCategory === c.id ? ' selected' : '') + '>' + c.icon + ' ' + esc(getCategoryLabel(c.id)) + '</option>';
@@ -2263,11 +2539,7 @@
               '<div class="form-group"><label class="form-label">Phone Number *</label><input id="wiz-owner-phone" type="tel" class="form-control" value="' + esc(w.ownerPhone) + '" placeholder="+2519..." /></div>' +
             '</div>' +
             '<div class="form-group"><label class="form-label">Short Shop Description</label><input id="wiz-shop-desc" class="form-control" value="' + esc(w.shopDesc) + '" placeholder="What do you sell or offer?" /></div>' +
-            '<div class="form-group"><label class="form-label">Choose Shop Icon</label><div class="emoji-grid">' +
-              SHOP_EMOJIS.map(function (em) {
-                return '<button type="button" class="emoji-opt' + (w.shopEmoji === em ? ' selected' : '') + '" data-action="wiz-shop-emoji" data-emoji="' + em + '">' + em + '</button>';
-              }).join('') +
-            '</div></div>' +
+            '<div class="form-group">' + renderCategorizedIconPicker('shop', w.shopEmoji, w.shopIconCat) + '</div>' +
             '<div class="wiz-footer"><span></span><button type="button" class="btn btn-primary" data-action="wiz-next">Next: Post Goods →</button></div>';
         } else if (w.step === 2) {
           var defaultCat = w.shopCategory === '__CUSTOM__' ? (w.shopCustomCategory || 'General') : w.shopCategory;
@@ -2277,18 +2549,14 @@
               '<span>Only open my shop for now (skip adding a product)</span>' +
             '</label>' +
             '<div id="wiz-prod-fields" style="display:' + (w.skipProduct ? 'none' : 'block') + ';">' +
-              '<div class="form-group"><label class="form-label">Product / Item Name *</label><input id="wiz-prod-title" class="form-control" value="' + esc(w.prodTitle) + '" placeholder="e.g., 1kg Forest Honey, Solar Lamp, Macchiato..." /></div>' +
+              '<div class="form-group"><label class="form-label">Product / Item Name *</label><input id="wiz-prod-title" class="form-control" value="' + esc(w.prodTitle) + '" placeholder="e.g., Special Burger, 1kg Honey, Habesha Dress..." /></div>' +
               '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
                 '<div class="form-group"><label class="form-label">Price (ETB) *</label><input id="wiz-prod-price" type="number" min="1" class="form-control" value="' + esc(w.prodPrice) + '" placeholder="e.g., 500" /></div>' +
                 '<div class="form-group"><label class="form-label">Availability</label><select id="wiz-prod-avail" class="form-control"><option value="true"' + (w.prodAvailable ? ' selected' : '') + '>🟢 In Stock</option><option value="false"' + (!w.prodAvailable ? ' selected' : '') + '>⚪ Sold Out</option></select></div>' +
               '</div>' +
               '<div class="form-group"><label class="form-label">Product Category</label><input id="wiz-prod-cat" class="form-control" value="' + esc(w.prodCategory || defaultCat) + '" /></div>' +
               '<div class="form-group"><label class="form-label">Product Description</label><input id="wiz-prod-desc" class="form-control" value="' + esc(w.prodDesc) + '" placeholder="Size, quality, or delivery details..." /></div>' +
-              '<div class="form-group"><label class="form-label">Choose Product Icon</label><div class="emoji-grid">' +
-                PRODUCT_EMOJIS.map(function (em) {
-                  return '<button type="button" class="emoji-opt' + (w.prodEmoji === em ? ' selected' : '') + '" data-action="wiz-prod-emoji" data-emoji="' + em + '">' + em + '</button>';
-                }).join('') +
-              '</div></div>' +
+              '<div class="form-group">' + renderCategorizedIconPicker('prod', w.prodEmoji, w.prodIconCat) + '</div>' +
             '</div>' +
             '<div class="wiz-footer">' +
               '<button type="button" class="btn btn-outline" data-action="wiz-back">← Back</button>' +
@@ -2323,7 +2591,7 @@
 
           body.innerHTML = progressHtml +
             '<div class="panel" style="background:var(--cream);">' +
-              '<h3>🏪 Shop Preview</h3>' +
+              '<h3>🏪 Shop Card Preview</h3>' +
               '<div class="card-top">' +
                 '<div class="emoji-box">' + esc(w.shopEmoji) + '</div>' +
                 '<div><div class="card-title">' + esc(w.shopName) + '</div>' +
@@ -2364,7 +2632,7 @@
         }
       }
 
-      /* ==================== 6. PAYMENT OPTIONS HELPER ==================== */
+      /* ==================== 8. PAYMENT OPTIONS HELPER ==================== */
       function getCheckoutPaymentOptions(merchant) {
         var opts = [];
         var cfg = (merchant && merchant.paymentConfig) ? merchant.paymentConfig : {};
@@ -2426,7 +2694,7 @@
         }
       }
 
-      /* ==================== 7. RENDERERS ==================== */
+      /* ==================== 9. RENDERERS ==================== */
       function renderAll() {
         renderAdBanner();
         renderCategoryBar();
@@ -2684,7 +2952,7 @@
         }
       }
 
-      /* ==================== 8. CART & CHECKOUT MODAL ==================== */
+      /* ==================== 10. CART & CHECKOUT MODAL ==================== */
       function updateCheckoutTotals() {
         var subtotal = state.cart.reduce(function (s, item) { return s + item.price * item.qty; }, 0);
         var fulfillEl = document.getElementById('checkout-fulfillment');
@@ -2739,7 +3007,7 @@
         }
       }
 
-      /* ==================== 9. ORDER TRACKER & UNIVERSAL DASHBOARD ==================== */
+      /* ==================== 11. ORDER TRACKER & UNIVERSAL DASHBOARD ==================== */
       function renderOrderTrackerCard(o, canManageAsBuyer) {
         var steps = ['Pending', 'Confirmed', 'Preparing / On Way', 'Delivered'];
         var idx = steps.indexOf(o.status);
@@ -3063,7 +3331,7 @@
         } else if (state.adminTab === 'merchants') {
           bodyHtml = '<div class="panel"><div class="table-wrap"><table><thead><tr><th>Business</th><th>Category</th><th>Badges</th><th>Monetization Toggles</th></tr></thead><tbody>' +
             state.merchants.map(function (m) {
-              return '<tr><td><strong>' + esc(m.name) + '</strong><div class="card-meta">📍 ' + esc(m.location) + '</div></td>' +
+              return '<tr><td><strong>' + esc(m.icon || '🏪') + ' ' + esc(m.name) + '</strong><div class="card-meta">📍 ' + esc(m.location) + '</div></td>' +
                 '<td>' + esc(getCategoryLabel(m.category)) + '</td>' +
                 '<td>' + (m.featured ? '<span class="badge-featured">⭐ Featured</span> ' : '') + (m.verified ? '<span class="badge-verified">✓ Verified</span>' : '') + (!m.featured && !m.verified ? '—' : '') + '</td>' +
                 '<td class="card-actions-flex">' +
@@ -3112,7 +3380,7 @@
         } else if (state.adminTab === 'listings') {
           bodyHtml = '<div class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Merchant</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
             state.listings.map(function (l) {
-              return '<tr><td><strong>' + esc(l.title) + '</strong></td><td>' + esc(l.merchantName) + '</td><td>' + l.price + ' ETB</td>' +
+              return '<tr><td><strong>' + esc(l.emoji || '🛍️') + ' ' + esc(l.title) + '</strong></td><td>' + esc(l.merchantName) + '</td><td>' + l.price + ' ETB</td>' +
                 '<td><button type="button" class="btn btn-sm btn-danger" data-action="delete-listing" data-id="' + esc(l.id) + '">🗑️</button></td></tr>';
             }).join('') + '</tbody></table></div></div>';
         }
@@ -3137,7 +3405,7 @@
           }).join('') + '</div>' + bodyHtml;
       }
 
-      /* ==================== 10. POPULATE AUTH DROPDOWNS ==================== */
+      /* ==================== 12. POPULATE AUTH DROPDOWNS ==================== */
       function populateAuthSelects() {
         var catSel = document.getElementById('auth-biz-cat');
         if (catSel) {
@@ -3153,7 +3421,7 @@
         }
       }
 
-      /* ==================== 11. GLOBAL EVENT DELEGATION ==================== */
+      /* ==================== 13. GLOBAL EVENT DELEGATION ==================== */
       document.addEventListener('click', function (e) {
         if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
           closeAllModals();
@@ -3182,6 +3450,14 @@
             state.wizard.shopDesc = '';
             renderShopWizard();
           }
+        } else if (action === 'wiz-shop-icon-cat') {
+          captureCurrentWizardInputs();
+          state.wizard.shopIconCat = btn.getAttribute('data-cat');
+          renderShopWizard();
+        } else if (action === 'wiz-prod-icon-cat') {
+          captureCurrentWizardInputs();
+          state.wizard.prodIconCat = btn.getAttribute('data-cat');
+          renderShopWizard();
         } else if (action === 'wiz-shop-emoji') {
           captureCurrentWizardInputs();
           state.wizard.shopEmoji = btn.getAttribute('data-emoji');
@@ -3190,6 +3466,22 @@
           captureCurrentWizardInputs();
           state.wizard.prodEmoji = btn.getAttribute('data-emoji');
           renderShopWizard();
+        } else if (action === 'wiz-apply-custom-shop-emoji') {
+          captureCurrentWizardInputs();
+          var cse = document.getElementById('wiz-custom-shop-emoji');
+          var valS = cse ? cse.value.trim() : '';
+          if (!valS) { showToast('Type an emoji first'); return; }
+          state.wizard.shopEmoji = valS;
+          renderShopWizard();
+          showToast('Shop icon set to ' + valS);
+        } else if (action === 'wiz-apply-custom-prod-emoji') {
+          captureCurrentWizardInputs();
+          var cpe = document.getElementById('wiz-custom-prod-emoji');
+          var valP = cpe ? cpe.value.trim() : '';
+          if (!valP) { showToast('Type an emoji first'); return; }
+          state.wizard.prodEmoji = valP;
+          renderShopWizard();
+          showToast('Product icon set to ' + valP);
         } else if (action === 'wiz-next') {
           captureCurrentWizardInputs();
           if (!validateWizardStep(state.wizard.step)) return;
@@ -3697,7 +3989,7 @@
         }
       });
 
-      /* ==================== 12. PWA SERVICE WORKER & BOOT ==================== */
+      /* ==================== 14. PWA SERVICE WORKER & BOOT ==================== */
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         state.deferredPrompt = e;
